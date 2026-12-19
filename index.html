@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2630a0">
+<title>אימון אבחנות DSM-5</title>
+<meta name="claude:search" content="A Hebrew study and practice app for psychology interns learning DSM-5 diagnostic criteria. Browse paraphrased criteria for common and less common disorders, take multiple-choice and open-answer quizzes, and run interactive patient-interview simulations that end in a diagnosis with feedback. White layout with an indigo header and coral accents, like a flashcard and clinical case-simulation trainer. Works on phones with a bottom tab bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10121a);--ink:light-dark(#151826,#eceef6);--mut:light-dark(#596078,#a7adc2);--band:light-dark(#2630a0,#1a2068);--pri:light-dark(#2630a0,#8f9bff);--acc:#ff5d47;--sup:light-dark(#eef0fc,#191d2c);--card:light-dark(#ffffff,#151926);--line:light-dark(#dde0f1,#2a2f44);--ok:light-dark(#0d7347,#5fd39a);--okb:light-dark(#e3f6ec,#12301f);--bad:light-dark(#bd2f1b,#ff8a78);--badb:light-dark(#fdeae6,#3a1a15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Rubik,Assistant,sans-serif;font-weight:500;line-height:1.15;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:var(--band);color:#fff;padding:max(18px,env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) 0 max(4vw,16px,env(safe-area-inset-left))}
+.short,.back{display:none}
+.ans{display:none}
+.top .in,main,.foot{max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(28px,4vw,42px);font-weight:700}
+.top p{margin:4px 0 14px;color:#d9ddff;font-size:16px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#dfe3ff;padding:12px 18px;min-height:48px;border-radius:12px 12px 0 0;font-size:17px;font-weight:600}
+nav button[aria-current=true]{background:var(--bg);color:var(--ink)}
+main{padding:24px max(4vw,16px) 40px}
+.foot{padding:0 max(4vw,16px) 32px;color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.btn{background:var(--pri);color:light-dark(#fff,#0f1230);border:0;border-radius:10px;min-height:44px;padding:10px 20px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+.btn.hot{background:var(--acc);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.mut{color:var(--mut)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--sup);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.seg button.on{background:var(--pri);color:light-dark(#fff,#0f1230);border-color:var(--pri);font-weight:700}
+input[type=search],select,textarea{width:100%;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+/* learn */
+.learn{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr);gap:22px;align-items:start}
+.side{display:grid;gap:12px;position:sticky;top:12px}
+.list{max-height:calc(100vh - 210px);overflow:auto;border:1px solid var(--line);border-radius:14px;padding:6px 8px 10px;background:var(--card)}
+.list h3{font-size:14px;color:var(--mut);margin:14px 8px 4px;font-family:Assistant,sans-serif;font-weight:700}
+.li{display:flex;align-items:center;gap:8px;width:100%;text-align:start;border:0;background:none;padding:9px 10px;min-height:44px;border-radius:9px;font-size:16px}
+.li span{flex:1}
+.li em{font-style:normal;font-size:12px;color:var(--acc);font-weight:700;white-space:nowrap}
+.li.on{background:var(--sup);font-weight:700;color:var(--pri)}
+.li:hover{background:var(--sup)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+.dh{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.det h2{font-size:clamp(28px,3.6vw,44px);font-weight:700}
+.cat{margin:0 0 6px;color:var(--acc);font-weight:700;font-size:15px}
+.en{margin:6px 0 0;color:var(--mut);text-align:right}
+.sum{font-size:18px;margin:18px 0}
+.figs{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 10px}
+.figs div{background:var(--sup);border-radius:12px;padding:12px 16px;flex:1 1 200px}
+.figs b{display:block;font-family:Rubik,sans-serif;font-weight:700;font-size:22px;color:var(--pri);line-height:1.2}
+.figs span{font-size:14px;color:var(--mut)}
+.det h4{font-size:19px;margin:22px 0 8px}
+.cr{padding-inline-start:22px;margin:0}
+.cr li{margin-bottom:8px;padding-inline-start:4px}
+.cr li::marker{color:var(--pri);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--sup);border-radius:999px;padding:6px 14px;font-size:15px;min-height:38px;display:inline-flex;align-items:center}
+button.chip{color:var(--pri);font-weight:600}
+.tip{margin-top:22px;border-inline-start:5px solid var(--acc);background:var(--sup);border-radius:10px;padding:12px 16px}
+.tip p{margin:4px 0 0}
+/* quiz */
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:22px;align-items:start}
+.setup h2,.qcard h2{font-size:clamp(26px,3vw,36px);font-weight:700}
+.setup label{display:block;font-weight:700;margin:20px 0 8px}
+.bar{height:10px;border-radius:99px;background:var(--sup);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri)}
+.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:15px;margin-bottom:8px;flex-wrap:wrap}
+.stem{font-size:19px;margin:16px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--sup);color:var(--pri);border-radius:6px;padding:2px 8px}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 16px;min-height:52px;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.bad{border-color:var(--bad);background:var(--badb)}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--sup)}
+.fb.ok{background:var(--okb)}.fb.bad{background:var(--badb)}
+.fb b.r{font-family:Rubik,sans-serif;font-size:19px}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.kw{font-size:14px;border-radius:6px;padding:2px 8px;border:1px solid var(--line)}
+.kw.y{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.kw.n{color:var(--mut);text-decoration:line-through}
+.model{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-top:10px}
+.model ol{margin:6px 0;padding-inline-start:22px}
+.big{font-family:Rubik,sans-serif;font-weight:700;font-size:clamp(46px,7vw,76px);line-height:1;color:var(--pri)}
+.rev{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.rev li{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rev .ok{color:var(--ok);font-weight:700}.rev .bad{color:var(--bad);font-weight:700}
+.statbox{display:grid;gap:12px}
+.statbox .card h3{font-size:18px;margin-bottom:8px}
+/* sim */
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;margin-top:18px}
+.case{text-align:start;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;display:grid;gap:8px;align-content:start}
+.case:hover{border-color:var(--pri)}
+.case h3{font-size:21px}
+.case q{font-style:italic;color:var(--mut)}
+.case .sc{font-weight:700;color:var(--ok);font-size:14px}
+.pt{display:flex;gap:16px;align-items:center}
+.av{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 26px Rubik,sans-serif;color:#fff;background:var(--acc)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none}
+.steps li{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--sup);color:var(--mut)}
+.steps li.on{background:var(--pri);color:light-dark(#fff,#0f1230);font-weight:700}
+.steps li.dn{color:var(--pri);font-weight:600}
+.quote{font-size:clamp(20px,2.6vw,26px);font-family:Rubik,sans-serif;font-weight:500;line-height:1.3;margin:18px 0;padding-inline-start:16px;border-inline-start:5px solid var(--acc)}
+.mse{background:var(--sup);border-radius:12px;padding:14px 16px}
+.iv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.grp h4{font-size:15px;color:var(--mut);margin:16px 0 6px;font-family:Assistant,sans-serif;font-weight:700}
+.qb{display:block;width:100%;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;min-height:44px;margin-bottom:6px;font-size:16px}
+.qb:hover:not(:disabled){border-color:var(--pri)}
+.qb:disabled{opacity:1;color:var(--mut);background:var(--sup);cursor:default}
+.ans{margin:-2px 0 10px;padding:8px 12px;border-inline-start:3px solid var(--acc);font-size:16px}
+.file{position:sticky;top:12px;max-height:calc(100vh - 40px);overflow:auto}
+.file h3{font-size:20px;margin-bottom:6px}
+.log{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.log li{border-bottom:1px solid var(--line);padding-bottom:10px}
+.log .q{font-weight:700;color:var(--pri);font-size:15px}
+.chk{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:48px;cursor:pointer;background:var(--card)}
+.chk input{width:20px;height:20px;accent-color:var(--pri);flex:none}
+.chk.ok{border-color:var(--ok);background:var(--okb)}.chk.bad{border-color:var(--bad);background:var(--badb)}
+.chks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin:12px 0}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:16px 0}
+.scores div{background:var(--sup);border-radius:12px;padding:12px 14px}
+.scores b{display:block;font:700 28px Rubik,sans-serif;color:var(--pri)}
+.scores span{font-size:14px;color:var(--mut)}
+.miss li{margin-bottom:8px}
+/* progress */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.kpis div{background:var(--band);color:#fff;border-radius:16px;padding:18px}
+.kpis b{display:block;font:700 40px Rubik,sans-serif;line-height:1.1}
+.kpis span{color:#d9ddff;font-size:15px}
+.bars{display:grid;gap:10px;margin-top:10px}
+.br{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
+.br .bar{height:14px}
+.br .bar i.lo{background:var(--acc)}
+@media(max-width:860px){.learn,.qwrap,.iv{grid-template-columns:minmax(0,1fr)}.side,.file{position:static}.list{max-height:46vh}.br{grid-template-columns:minmax(0,1fr) 56px}.br .bar{grid-column:1/-1;grid-row:2}}
+@media(max-width:700px){
+.top{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:12px}
+.top h1{font-size:24px}.top p{display:none}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--band);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-shadow:0 -2px 12px rgba(0,0,0,.18)}
+nav button{border-radius:10px;min-height:50px;font-size:15px;padding:6px 2px}
+.full{display:none}.short{display:inline}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+main{padding:16px max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}
+.card{border-radius:14px}
+.det h2{font-size:28px}.sum{font-size:17px}
+.steps{flex-wrap:nowrap;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}.steps li{flex:none;font-size:13px}
+.act{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom));background:var(--card);margin:12px -16px -16px;padding:10px 16px;border-top:1px solid var(--line);border-radius:0 0 14px 14px;z-index:5}
+.act .btn.hot{flex:1}.act .btn.ghost{flex:none;padding-inline:14px}
+.big{font-size:52px}
+.pt .av{width:52px;height:52px;font-size:22px}
+.quote{font-size:20px}
+}
+@media(max-width:860px){
+.learn:not(.md) .det{display:none}.learn.md .side{display:none}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--pri);font-weight:700;font-size:16px;min-height:44px;padding:0;margin-bottom:6px}
+.list{max-height:none;overflow:visible}
+.ans{display:block}.file.f1{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<h1>אימון אבחנות DSM-5</h1>
+<p>לימוד קריטריונים, מבחנים וסימולציות ראיון קליני למתמחים בפסיכולוגיה</p>
+<nav id="tabs" aria-label="ניווט">
+<button data-act="tab:learn"><span class="full">לימוד אבחנות</span><span class="short">לימוד</span></button>
+<button data-act="tab:quiz"><span class="full">מבחנים</span><span class="short">מבחנים</span></button>
+<button data-act="tab:sim"><span class="full">סימולציית מטופל</span><span class="short">סימולציה</span></button>
+<button data-act="tab:progress"><span class="full">ההתקדמות שלי</span><span class="short">התקדמות</span></button>
+</nav></div></header>
+<main id="app"><p>טוען…</p></main>
+<footer class="foot">הקריטריונים מוצגים בניסוח מקוצר ומעובד בעברית לצורכי לימוד בלבד, ואינם מחליפים את הטקסט הרשמי של DSM-5-TR (APA, 2022) או הדרכה קלינית. המקרים בסימולציה בדויים. ההתקדמות נשמרת בדפדפן שלך בלבד.</footer>
+
+<script>
+{
+const CATS=["הפרעות דיכאון","הפרעות דו-קוטביות","הפרעות חרדה","טורדני-כפייתי ונלוות","טראומה ודחק","ספקטרום הסכיזופרניה ופסיכוזה","נוירו-התפתחותיות","התנהגות משבשת וויסות","הפרעות אכילה","חומרים והתמכרויות","הפרעות אישיות","תסמינים סומטיים","דיסוציאטיביות","נוירו-קוגניטיביות","שינה"];
+
+const D=[
+{id:"mdd",he:"הפרעה דיכאונית מז׳ורית",en:"Major Depressive Disorder",cat:"הפרעות דיכאון",f:"c",al:["דיכאון מזורי","דיכאון מגורי","דיכאון מז׳ורי","הפרעה דיכאונית מזורית","דיכאון קליני","דיכאון מרכזי","mdd","major depression","major depressive disorder"],
+sum:"אפיזודה של שבועיים לפחות של מצב רוח ירוד או אובדן הנאה, עם תסמינים נוספים הפוגעים בתפקוד, ללא היסטוריה של מאניה או היפומאניה.",
+cr:["חמישה תסמינים לפחות מתוך תשעה, באותה תקופה של שבועיים, המהווים שינוי מהתפקוד הקודם.","לפחות אחד מהם הוא מצב רוח ירוד או אובדן עניין/הנאה.","התסמינים: מצב רוח ירוד רוב היום כמעט כל יום; ירידה בעניין או בהנאה; שינוי משמעותי במשקל או בתיאבון; נדודי שינה או שינה מוגברת; האטה או אי-שקט פסיכומוטורי שנצפים על ידי אחרים; עייפות וחוסר אנרגיה; תחושת חוסר ערך או אשמה מופרזת; ירידה בריכוז או בהחלטיות; מחשבות חוזרות על מוות, מחשבות אובדניות, תוכנית או ניסיון.","מצוקה משמעותית או פגיעה בתפקוד.","לא מיוחס להשפעת חומר או למצב רפואי.","לא מוסבר טוב יותר על ידי הפרעה בספקטרום הסכיזופרניה.","מעולם לא הייתה אפיזודה מאנית או היפומאנית (שאינה מושרית חומר או מצב רפואי)."],
+dur:"שבועיים",n:"5 מתוך 9",sp:"אפיזודה בודדת / חוזרת; חומרה (קלה, בינונית, חמורה); עם מאפיינים חרדתיים, מעורבים, מלנכוליים, אטיפיים, פסיכוטיים, קטטוניה; הופעה סביב לידה; דפוס עונתי; רמיסיה חלקית או מלאה.",
+dd:["bp2","pdd","adj","pgd","גורם רפואי (תת-פעילות בלוטת התריס)","דיכאון מושרה חומר או תרופה"],
+tip:"בכל הערכה של דיכאון שאלו תמיד על אובדנות ועל תקופות היפומאניות בעבר, גם אם המטופל לא מעלה אותן. אבל על אדם קרוב אינו שולל אבחנה אם הקריטריונים מתקיימים.",
+vig:"אישה בת 34, מזה שלושה שבועות מתעוררת בארבע לפנות בוקר, איבדה עניין בעבודה ובילדים, ירדה במשקל, מרגישה חסרת ערך ומתקשה להתרכז. מעולם לא היו לה תקופות של מצב רוח מרומם.",
+kw:["שבועיים","5|חמישה","מצב רוח","עניין|הנאה","שינה","משקל|תיאבון","אשמה|ערך","ריכוז","אובדנ|מוות","פסיכומוטור","תפקוד","מאני"]},
+
+{id:"pdd",he:"הפרעה דיכאונית מתמשכת (דיסתימיה)",en:"Persistent Depressive Disorder",cat:"הפרעות דיכאון",f:"c",al:["דיסתימיה","דיסטימיה","הפרעה דיכאונית מתמשכת","דיכאון מתמשך","dysthymia","pdd","persistent depressive disorder"],
+sum:"מצב רוח ירוד כרוני, רוב היום ברוב הימים, במשך שנתיים לפחות, עם תסמינים נלווים ובלי הפוגה ממושכת.",
+cr:["מצב רוח ירוד רוב היום, ברוב הימים, שנתיים לפחות (בילדים ובמתבגרים: שנה, ומצב הרוח יכול להיות רגזני).","בזמן מצב הרוח הירוד, שניים לפחות מתוך: תיאבון ירוד או אכילת יתר; נדודי שינה או שינה מוגברת; אנרגיה נמוכה; דימוי עצמי נמוך; קשיי ריכוז או החלטה; תחושת חוסר תקווה.","לאורך התקופה לא הייתה הפוגה של יותר מחודשיים ברציפות.","הקריטריונים ל-MDD יכולים להתקיים ברציפות לאורך השנתיים, ואז מציינים זאת.","מעולם לא הייתה אפיזודה מאנית או היפומאנית, ולא התקיימו קריטריונים לציקלותימיה.","לא מוסבר על ידי הפרעה פסיכוטית, חומר או מצב רפואי; גורם מצוקה או פגיעה."],
+dur:"שנתיים (שנה בילדים)",n:"2 מתוך 6",sp:"עם תסמונת דיסתימית טהורה / עם אפיזודה מז׳ורית מתמשכת / עם אפיזודות מז׳וריות לסירוגין; הופעה מוקדמת (לפני גיל 21) או מאוחרת.",
+dd:["mdd","cyclo","הפרעת אישיות","דיכאון מושרה חומר"],
+tip:"מטופלים רבים חווים את התסמינים כ״כך אני תמיד״. שאלו: ״מתי הרגשת טוב בפעם האחרונה, ולכמה זמן?״",
+vig:"גבר בן 41 מתאר שכבר שנים הוא מרגיש ״אפור״. עייף, בטחון עצמי נמוך, מתקשה להחליט ומרגיש חסר תקווה. לא זוכר תקופה של יותר מחודש שבה הרגיש טוב. מתפקד בעבודה אך בלי חיות.",
+kw:["שנתיים","מצב רוח|דיכאון","2|שניים","אנרגיה|עייפות","דימוי|ערך","תקווה","חודשיים","שינה","תיאבון"]},
+
+{id:"pmdd",he:"הפרעה דיספורית קדם-וסתית",en:"Premenstrual Dysphoric Disorder",cat:"הפרעות דיכאון",f:"r",al:["pmdd","קדם וסתית","הפרעה דיספורית קדם וסתית","premenstrual dysphoric disorder"],
+sum:"תסמינים רגשיים וגופניים משמעותיים בשבוע שלפני הווסת, שמשתפרים עם תחילתה ונעלמים כמעט לגמרי אחריה.",
+cr:["ברוב המחזורים בשנה האחרונה מופיעים חמישה תסמינים לפחות בשבוע שלפני הווסת, משתפרים בימים הראשונים שלה ומינימליים או נעדרים בשבוע שאחריה.","לפחות תסמין אחד מתוך: חוסר יציבות רגשית ניכר; רגזנות או כעס; מצב רוח ירוד, חוסר תקווה או ביקורת עצמית; חרדה או מתח.","לפחות תסמין אחד נוסף מתוך: ירידה בעניין; קשיי ריכוז; עייפות; שינוי בתיאבון או חשקים; שינויי שינה; תחושת הצפה או אובדן שליטה; תסמינים גופניים (רגישות בשדיים, נפיחות, כאבי מפרקים).","מצוקה או פגיעה בעבודה, בלימודים או ביחסים.","אינו רק החמרה של הפרעה אחרת.","אישור באמצעות דירוג יומי פרוספקטיבי במשך שני מחזורים לפחות.","לא מיוחס לחומר או למצב רפואי."],
+dur:"שבוע לפני הווסת, ברוב המחזורים",n:"5 תסמינים",sp:"",
+dd:["mdd","bpd","הפרעה דיכאונית מוחמרת קדם-וסתית"],
+tip:"דווח רטרוספקטיבי לא מספיק לאבחנה ודאית. בקשו יומן מצב רוח יומי לשני מחזורים.",
+vig:"אישה בת 30 מתארת שבכל חודש, בכשבוע שלפני הווסת, היא בוכה בקלות, מתפרצת על בן הזוג, מרגישה חסרת תקווה ועייפה. כיומיים אחרי תחילת הווסת היא חוזרת לעצמה. יומן יומי לאורך שלושה חודשים מאשר את הדפוס.",
+kw:["לפני הווסת|קדם","5|חמישה","רגזנ|כעס","חרדה|מתח","מצב רוח","יומי|פרוספקטיבי","מחזורים"]},
+
+{id:"bp1",he:"הפרעה דו-קוטבית I",en:"Bipolar I Disorder",cat:"הפרעות דו-קוטביות",f:"c",al:["דו קוטבית 1","דו קוטבית i","דו קוטבית אחת","ביפולרית 1","bipolar 1","bipolar i","bp1","מאניה דיפרסיה"],
+sum:"נדרשת לפחות אפיזודה מאנית אחת. אפיזודות של דיכאון שכיחות אך אינן הכרחיות לאבחנה.",
+cr:["לפחות אפיזודה מאנית אחת; אפיזודות היפומאניות או דיכאוניות יכולות להופיע לפניה או אחריה.","אפיזודה מאנית: תקופה מובחנת של מצב רוח מרומם, מתרחב או רגזני, יחד עם עלייה מתמשכת באנרגיה או בפעילות, שבוע לפחות, רוב היום כמעט כל יום (או כל משך שהוא אם נדרש אשפוז).","שלושה תסמינים לפחות (ארבעה אם מצב הרוח רגזני בלבד): גרנדיוזיות או דימוי עצמי מנופח; ירידה בצורך בשינה; דברנות או לחץ דיבור; מעוף רעיונות או מחשבות דוהרות; הסחת דעת; עלייה בפעילות מכוונת מטרה או אי-שקט פסיכומוטורי; מעורבות מופרזת בפעילויות מסוכנות (הוצאות, מין, השקעות).","פגיעה ניכרת בתפקוד, צורך באשפוז למניעת נזק, או מאפיינים פסיכוטיים.","לא מיוחס לחומר או למצב רפואי; אך מאניה מלאה שמופיעה במהלך טיפול נוגד-דיכאון ונמשכת מעבר להשפעתו הפיזיולוגית נחשבת אפיזודה מאנית.","האפיזודות אינן מוסברות טוב יותר על ידי הפרעה בספקטרום הסכיזופרניה."],
+dur:"שבוע (מאניה)",n:"3 מתוך 7 (4 אם רגזני)",sp:"אפיזודה נוכחית או אחרונה: מאנית, היפומאנית, דיכאונית; עם מאפיינים חרדתיים, מעורבים, פסיכוטיים, קטטוניה; מחזוריות מהירה (4 אפיזודות ומעלה בשנה); הופעה סביב לידה; דפוס עונתי.",
+dd:["bp2","schaff","מאניה מושרית חומר (סטרואידים, סטימולנטים)","adhd","bpd"],
+tip:"אשפוז או תסמינים פסיכוטיים הופכים אפיזודה למאנית מעצם ההגדרה, גם אם נמשכה פחות משבוע.",
+vig:"סטודנט בן 22 הובא על ידי הוריו: כבר עשרה ימים הוא ישן שעתיים בלילה ומרגיש מלא אנרגיה, מדבר בלי הפסקה, לקח הלוואה לקניית רכב ומשוכנע שהמציא אפליקציה שתשנה את העולם. הפסיק להגיע ללימודים.",
+kw:["שבוע","מרומם|רגזנ","אנרגיה|פעילות","3|שלושה","שינה","גרנדיו|מנופח","דיבור|דברנ","מחשבות|רעיונות","הסח","סיכון|מסוכנ","אשפוז|פסיכוט"]},
+
+{id:"bp2",he:"הפרעה דו-קוטבית II",en:"Bipolar II Disorder",cat:"הפרעות דו-קוטביות",f:"c",al:["דו קוטבית 2","דו קוטבית ii","דו קוטבית שתיים","ביפולרית 2","bipolar 2","bipolar ii","bp2"],
+sum:"לפחות אפיזודה היפומאנית אחת ולפחות אפיזודה דיכאונית מז׳ורית אחת, ומעולם לא אפיזודה מאנית.",
+cr:["לפחות אפיזודה היפומאנית אחת ולפחות אפיזודה דיכאונית מז׳ורית אחת.","מעולם לא הייתה אפיזודה מאנית.","היפומאניה: אותם תסמינים כמו במאניה (3 מתוך 7, או 4 אם רגזני) במשך ארבעה ימים רצופים לפחות, רוב היום כמעט כל יום.","השינוי בהיפומאניה ברור ונצפה על ידי אחרים, אך אין פגיעה תפקודית חמורה, אין צורך באשפוז ואין פסיכוזה.","הדיכאון או המעברים התכופים בין מצבים גורמים למצוקה או לפגיעה בתפקוד.","לא מוסבר טוב יותר על ידי הפרעה בספקטרום הסכיזופרניה."],
+dur:"4 ימים (היפומאניה) + שבועיים (דיכאון)",n:"3 מתוך 7 (4 אם רגזני)",sp:"אפיזודה נוכחית: היפומאנית או דיכאונית; עם מאפיינים חרדתיים, מעורבים; מחזוריות מהירה; הופעה סביב לידה; דפוס עונתי.",
+dd:["mdd","bp1","cyclo","bpd"],
+tip:"מטופלים מגיעים כמעט תמיד בזמן דיכאון, וההיפומאניה נזכרת כ״תקופה טובה״. שאלו גם בני משפחה. לאבחנה יש משמעות טיפולית: נוגד-דיכאון לבדו עלול לעורר מאניה.",
+vig:"אישה בת 29 פונה בגלל דיכאון שלישי בחייה. בשיחה עם בן זוגה עולה שפעם בשנה בערך יש לה כחמישה ימים של אנרגיה רבה, צורך מועט בשינה, דיבור מהיר ויצירתיות. היא ממשיכה לעבוד בתקופות האלה ומעולם לא אושפזה.",
+kw:["היפומאני","4|ארבעה","דיכאון|דיכאונית","מאני","אשפוז","פסיכוט","אחרים|נצפה","שבועיים"]},
+
+{id:"cyclo",he:"הפרעה ציקלותימית",en:"Cyclothymic Disorder",cat:"הפרעות דו-קוטביות",f:"r",al:["ציקלותימיה","ציקלותימית","הפרעה ציקלותימית","cyclothymia","cyclothymic disorder"],
+sum:"תנודות כרוניות בין תסמינים היפומאניים ודיכאוניים שאינם מגיעים לסף של אפיזודה מלאה, במשך שנתיים לפחות.",
+cr:["במשך שנתיים לפחות (שנה בילדים): תקופות רבות של תסמינים היפומאניים שאינם עומדים בקריטריונים לאפיזודה היפומאנית, ותקופות רבות של תסמינים דיכאוניים שאינם עומדים בקריטריונים לאפיזודה דיכאונית מז׳ורית.","התקופות התסמיניות נוכחות לפחות מחצית מהזמן, ואין הפוגה של יותר מחודשיים.","מעולם לא התקיימו קריטריונים לאפיזודה מאנית, היפומאנית או דיכאונית מז׳ורית.","לא מוסבר על ידי הפרעה פסיכוטית, חומר או מצב רפואי; גורם מצוקה או פגיעה."],
+dur:"שנתיים (שנה בילדים)",n:"",sp:"עם מאפיינים חרדתיים.",
+dd:["bp2","pdd","bpd"],
+tip:"אם בשלב כלשהו מתקיימת אפיזודה מלאה, האבחנה משתנה בהתאם (למשל לדו-קוטבית II).",
+vig:"גבר בן 26 מתאר שמאז גיל 23 הוא עובר שוב ושוב בין שבועות של מצב רוח גבוה, דברנות ושינה מועטת לבין שבועות של עצבות ועייפות. אף תקופה לא הייתה חמורה מספיק לאפיזודה מלאה, ואין לו הפוגות של יותר מחודש.",
+kw:["שנתיים","היפומאני","דיכאוני","מחצית","חודשיים","אפיזודה"]},
+
+{id:"gad",he:"הפרעת חרדה מוכללת",en:"Generalized Anxiety Disorder",cat:"הפרעות חרדה",f:"c",al:["חרדה מוכללת","הפרעת חרדה מוכללת","gad","generalized anxiety","generalized anxiety disorder"],
+sum:"דאגה מופרזת וקשה לשליטה לגבי נושאים רבים, ברוב הימים במשך חצי שנה לפחות, עם תסמינים גופניים וקוגניטיביים.",
+cr:["חרדה ודאגה מופרזות לגבי מגוון אירועים או פעילויות, ברוב הימים, שישה חודשים לפחות.","קושי לשלוט בדאגה.","שלושה תסמינים לפחות מתוך שישה (בילדים: אחד): אי-שקט או תחושת ״על הקצה״; עייפות מהירה; קשיי ריכוז או ״ריק בראש״; רגזנות; מתח שרירים; הפרעות שינה.","מצוקה או פגיעה בתפקוד.","לא מיוחס לחומר (קפאין, סטימולנטים) או למצב רפואי (פעילות-יתר של בלוטת התריס).","לא מוסבר טוב יותר על ידי הפרעה אחרת (פאניקה, חרדה חברתית, OCD, PTSD, חרדת מחלה ועוד)."],
+dur:"6 חודשים",n:"3 מתוך 6 (1 בילדים)",sp:"",
+dd:["ocd","panic","adj","mdd","iad","חרדה עקב מצב רפואי"],
+tip:"דאגות ב-GAD עוסקות בנושאים יומיומיים ועוברות מנושא לנושא. מחשבות ב-OCD חוויות כחודרניות וזרות, ולרוב מלוות בטקסים.",
+vig:"גבר בן 45 דואג ״כל הזמן״ לבריאות הילדים, לכסף, לעבודה ולכך שיאחר. זה נמשך כבר כשנה. הוא מתוח בשרירים, ישן רע, עצבני ומתקשה להתרכז. יודע שהדאגה מוגזמת אך לא מצליח לעצור אותה.",
+kw:["6|שישה","חודשים","דאגה","שליטה|לשלוט","3|שלושה","שרירים","שינה","עייפ","ריכוז","רגזנ|עצבנ","אי שקט|על הקצה"]},
+
+{id:"panic",he:"הפרעת פאניקה",en:"Panic Disorder",cat:"הפרעות חרדה",f:"c",al:["פאניקה","הפרעת פאניקה","panic","panic disorder","התקפי חרדה"],
+sum:"התקפי פאניקה חוזרים ובלתי צפויים, שאחריהם דאגה מתמשכת מהתקפים נוספים או שינוי התנהגותי לא-מסתגל.",
+cr:["התקפי פאניקה חוזרים ובלתי צפויים.","התקף פאניקה: גל פתאומי של פחד או אי-נוחות עזים, המגיע לשיא תוך דקות, עם ארבעה תסמינים לפחות מתוך 13: דפיקות לב; הזעה; רעד; קוצר נשימה; תחושת חנק; כאב או לחץ בחזה; בחילה או אי-נוחות בבטן; סחרחורת; צמרמורת או גלי חום; נימול; דה-ריאליזציה או דה-פרסונליזציה; פחד לאבד שליטה או ״להשתגע״; פחד למות.","אחרי לפחות אחד ההתקפים, חודש או יותר של דאגה מתמשכת מהתקפים נוספים או מהשלכותיהם, ו/או שינוי התנהגותי לא-מסתגל (כמו הימנעות).","לא מיוחס לחומר או למצב רפואי (פעילות-יתר של בלוטת התריס, הפרעות קצב).","לא מוסבר טוב יותר על ידי הפרעה אחרת (למשל התקפים רק במצבים חברתיים או מול אובייקט פובי)."],
+dur:"חודש של דאגה או הימנעות",n:"4 מתוך 13 (בהתקף)",sp:"",
+dd:["agora","social","phobia","gad","iad","מצב רפואי (לב, בלוטת התריס)","שימוש בקפאין או סטימולנטים"],
+tip:"״התקף פאניקה״ הוא גם מציין שאפשר להוסיף לכל הפרעה. הפרעת פאניקה דורשת שלפחות חלק מההתקפים יופיעו ״משום מקום״.",
+vig:"אישה בת 27 הגיעה שלוש פעמים למיון בחשד להתקף לב: דפיקות לב, קוצר נשימה, רעד ופחד למות, שמגיעים לשיא תוך דקות ובלי סיבה ברורה. בדיקות הלב תקינות. מאז היא דואגת כל הזמן מההתקף הבא.",
+kw:["בלתי צפוי|לא צפוי|משום מקום","חוזר","דקות","4|ארבעה","חודש","דאגה","הימנע","לב","נשימה","למות|מוות","רפואי"]},
+
+{id:"agora",he:"אגורפוביה",en:"Agoraphobia",cat:"הפרעות חרדה",f:"c",al:["אגורפוביה","agoraphobia"],
+sum:"פחד והימנעות ממצבים שבהם יהיה קשה להימלט או לקבל עזרה אם יופיעו תסמיני פאניקה או תסמינים מביכים.",
+cr:["פחד או חרדה ניכרים בשניים לפחות מתוך חמישה מצבים: תחבורה ציבורית; מרחבים פתוחים (חניונים, גשרים); מקומות סגורים (חנויות, אולמות); עמידה בתור או בהמון; יציאה מהבית לבד.","הפחד נובע מהמחשבה שיהיה קשה להימלט או לקבל עזרה אם יופיעו תסמינים דמויי פאניקה או תסמינים משתקים או מביכים (נפילה, אובדן שליטה על סוגרים).","המצבים כמעט תמיד מעוררים חרדה, ונמנעים מהם, דורשים מלווה או נסבלים במצוקה עזה.","הפחד אינו פרופורציונלי לסכנה הממשית.","שישה חודשים לפחות; מצוקה או פגיעה.","מאובחנת בנפרד מהפרעת פאניקה; אם מתקיימים קריטריונים לשתיהן, מאבחנים את שתיהן."],
+dur:"6 חודשים",n:"2 מתוך 5 מצבים",sp:"",
+dd:["panic","social","phobia","ptsd","mdd"],
+tip:"שאלו מה המטופל חושש שיקרה במצב. ״אולי יקרה לי משהו ולא אוכל לצאת״ מכוון לאגורפוביה, ״יראו שאני לחוץ ויצחקו עלי״ מכוון לחרדה חברתית.",
+vig:"אישה בת 38 כבר שנה לא נוסעת באוטובוס, לא נכנסת לקניון ולא עומדת בתור בסופר אלא אם בעלה איתה. היא חוששת ״שיקרה לי משהו ולא אוכל לצאת או לקבל עזרה״.",
+kw:["2|שניים","תחבורה","פתוחים","סגורים","תור|המון","לבד","להימלט|עזרה","6|שישה","הימנע"]},
+
+{id:"social",he:"הפרעת חרדה חברתית",en:"Social Anxiety Disorder",cat:"הפרעות חרדה",f:"c",al:["חרדה חברתית","הפרעת חרדה חברתית","פוביה חברתית","social anxiety","social phobia","social anxiety disorder"],
+sum:"פחד ממצבים חברתיים שבהם האדם עלול להיות מוערך שלילית, עם הימנעות או סבל ניכר.",
+cr:["פחד או חרדה ניכרים ממצב חברתי אחד או יותר שבו האדם חשוף לבחינה אפשרית של אחרים (שיחה, אכילה מול אחרים, הרצאה).","פחד לפעול או להראות סימני חרדה באופן שיוערך שלילית: השפלה, מבוכה, דחייה או פגיעה באחרים.","המצבים כמעט תמיד מעוררים חרדה, ונמנעים מהם או שהם נסבלים בפחד עז.","בילדים: החרדה מופיעה גם מול בני גיל ולא רק מול מבוגרים; יכולה להתבטא בבכי, קפיאה או היצמדות.","הפחד אינו פרופורציונלי ונמשך שישה חודשים לפחות; מצוקה או פגיעה.","לא מוסבר על ידי חומר, מצב רפואי או הפרעה אחרת. אם קיים מצב רפואי (גמגום, השמנה, פרקינסון), הפחד אינו קשור אליו או מופרז."],
+dur:"6 חודשים",n:"",sp:"ביצוע בלבד (כשהפחד מוגבל לדיבור או הופעה מול קהל).",
+dd:["agora","panic","avpd","asd","mdd"],
+tip:"ההבדל המרכזי מהפרעת אישיות נמנעת הוא בהיקף ובעומק, ולעיתים קרובות שתיהן מתקיימות יחד.",
+vig:"סטודנט בן 20 נמנע מלהשתתף בשיעורים, לא אוכל בקפטריה ומוותר על מצגות גם במחיר ציון נמוך. הוא חושש שיראו שהוא מסמיק ורועד ויחשבו שהוא ״מוזר״. זה נמשך מאז התיכון.",
+kw:["חברתי","הערכה שלילית|ביקורת|מבוכה|השפלה","הימנע","6|שישה","פרופורציונ","בני גיל"]},
+
+{id:"phobia",he:"פוביה ספציפית",en:"Specific Phobia",cat:"הפרעות חרדה",f:"c",al:["פוביה ספציפית","פוביה","specific phobia"],
+sum:"פחד מיידי ומופרז מאובייקט או ממצב מוגדר, עם הימנעות.",
+cr:["פחד או חרדה ניכרים מאובייקט או ממצב מסוים (טיסה, גבהים, בעלי חיים, זריקות, מראה דם).","החשיפה כמעט תמיד מעוררת פחד מיידי.","נמנעים מהאובייקט או מהמצב, או סובלים אותו בפחד עז.","הפחד אינו פרופורציונלי לסכנה הממשית ולהקשר.","שישה חודשים לפחות; מצוקה או פגיעה.","לא מוסבר טוב יותר על ידי הפרעה אחרת."],
+dur:"6 חודשים",n:"",sp:"סוג: בעלי חיים; סביבה טבעית (גבהים, מים, סערות); דם-זריקה-פציעה; מצבי (מטוס, מעלית); אחר.",
+dd:["agora","social","ocd","ptsd"],
+tip:"בסוג דם-זריקה-פציעה יש תגובה וזו-וגאלית: ירידה בדופק ובלחץ הדם ולעיתים עילפון, בניגוד לשאר הפוביות.",
+vig:"מהנדסת בת 33 ויתרה על קידום כי הוא כלל טיסות לחו״ל. גם המחשבה על טיסה מעוררת אצלה דפיקות לב והזעה, והיא יודעת שהפחד מוגזם. אין לה התקפי חרדה במצבים אחרים.",
+kw:["אובייקט|מצב","מיידי","הימנע","6|שישה","פרופורציונ"]},
+
+{id:"sep",he:"הפרעת חרדת נטישה (חרדת פרידה)",en:"Separation Anxiety Disorder",cat:"הפרעות חרדה",f:"c",al:["חרדת נטישה","חרדת פרידה","separation anxiety"],
+sum:"פחד מופרז ולא תואם גיל מפרידה מדמויות התקשרות, בילדים וגם במבוגרים.",
+cr:["פחד או חרדה מופרזים ולא תואמי גיל מפרידה מדמויות התקשרות, עם שלושה מתוך שמונה לפחות:","מצוקה חוזרת בציפייה לפרידה או בזמן פרידה; דאגה מתמשכת שיקרה לדמות ההתקשרות משהו רע; דאגה מאירוע שיגרום לפרידה (חטיפה, תאונה); סירוב לצאת מהבית (למשל לבית הספר) בגלל הפרידה.","פחד להיות לבד; סירוב לישון מחוץ לבית או בלי דמות ההתקשרות; סיוטים חוזרים על פרידה; תלונות גופניות (כאבי ראש או בטן) בציפייה לפרידה.","משך: ארבעה שבועות לפחות בילדים ובמתבגרים, ובדרך כלל שישה חודשים או יותר במבוגרים.","מצוקה או פגיעה; לא מוסבר טוב יותר על ידי הפרעה אחרת (למשל סירוב לשנות שגרה באוטיזם)."],
+dur:"4 שבועות בילדים, 6 חודשים במבוגרים",n:"3 מתוך 8",sp:"",
+dd:["gad","panic","agora","asd","ptsd"],
+tip:"סירוב ללכת לבית הספר דורש בירור: חרדת פרידה, חרדה חברתית, בריונות או דיכאון.",
+vig:"ילדה בת 8, מאז שאביה עבר ניתוח לפני חודשיים, מסרבת ללכת לבית הספר, מתלוננת על כאבי בטן בבקרים, לא מוכנה לישון לבד ומתקשרת לאמה שוב ושוב כדי לוודא שהיא בסדר.",
+kw:["פרידה","התקשרות","3|שלושה","4|ארבעה","שבועות","בית ספר","לבד","סיוטים","גופני"]},
+
+{id:"mutism",he:"אילמות סלקטיבית",en:"Selective Mutism",cat:"הפרעות חרדה",f:"r",al:["אילמות סלקטיבית","מוטיזם סלקטיבי","selective mutism"],
+sum:"כישלון עקבי לדבר במצבים חברתיים מסוימים, למרות דיבור תקין במצבים אחרים.",
+cr:["כישלון עקבי לדבר במצבים חברתיים שבהם מצופה לדבר (כמו בית הספר), למרות דיבור במצבים אחרים (בבית).","פוגע בהישגים לימודיים, תעסוקתיים או בתקשורת החברתית.","חודש אחד לפחות, שאינו החודש הראשון בבית הספר.","אינו נובע מחוסר ידיעה או חוסר נוחות עם השפה הנדרשת.","לא מוסבר טוב יותר על ידי הפרעת תקשורת (גמגום), אוטיזם או הפרעה פסיכוטית."],
+dur:"חודש (לא החודש הראשון בבית הספר)",n:"",sp:"",
+dd:["social","asd","ילד שעלה לאחרונה ושפה חדשה"],
+tip:"במשפחות שעלו לאחרונה, בדקו אם הילד פשוט עוד לא שולט בשפה.",
+vig:"ילד בן 6, בכיתה א׳ כבר ארבעה חודשים, לא אומר מילה בכיתה ובחצר, גם לא לחברים. בבית הוא מדבר בחופשיות ובשטף, בעברית שהיא שפת האם שלו.",
+kw:["עקבי","מצבים מסוימים|בית ספר","בבית|מצבים אחרים","חודש","שפה"]},
+
+{id:"ocd",he:"הפרעה טורדנית-כפייתית (OCD)",en:"Obsessive-Compulsive Disorder",cat:"טורדני-כפייתי ונלוות",f:"c",al:["ocd","אובססיבית קומפולסיבית","טורדנית כפייתית","הפרעה טורדנית כפייתית","obsessive compulsive","obsessive compulsive disorder"],
+sum:"אובססיות (מחשבות חודרניות מעוררות חרדה) ו/או קומפולסיות (טקסים לנטרול החרדה) שגוזלות זמן או פוגעות בתפקוד.",
+cr:["נוכחות אובססיות, קומפולסיות או שתיהן.","אובססיות: מחשבות, דחפים או דימויים חוזרים ומתמשכים, הנחווים כחודרניים ולא רצויים וגורמים לחרדה; האדם מנסה להתעלם מהם, לדכא אותם או לנטרל אותם.","קומפולסיות: התנהגויות (שטיפה, סידור, בדיקה) או פעולות מנטליות (ספירה, תפילה, חזרה על מילים) שהאדם מרגיש מונע לבצע בתגובה לאובססיה או לפי כללים נוקשים; הן נועדו להפחית חרדה או למנוע אירוע מפחיד, אך אינן קשורות אליו באופן מציאותי או מופרזות.","גוזלות זמן (למשל יותר משעה ביום) או גורמות למצוקה או לפגיעה.","לא מיוחס לחומר או למצב רפואי ולא מוסבר טוב יותר על ידי הפרעה אחרת."],
+dur:"",n:"יותר משעה ביום (או מצוקה)",sp:"תובנה טובה או סבירה; תובנה ירודה; תובנה נעדרת או אמונות דלוזיונליות. קשור לטיקים.",
+dd:["gad","bdd","hoard","ocpd","פסיכוזה"],
+tip:"תובנה נעדרת אינה הופכת את התמונה לפסיכוטית: מאבחנים OCD עם המציין ״עם תובנה נעדרת או אמונות דלוזיונליות״.",
+vig:"גבר בן 28 נוטל ידיים עשרות פעמים ביום עד שהעור נסדק, כי הוא נתקף מחשבות שידביק את בתו במחלה. הוא יודע שזה מוגזם, אבל אם לא ישטוף החרדה בלתי נסבלת. הטקסים לוקחים לו שלוש שעות ביום.",
+kw:["אובססי","קומפולסי","חודרני","חרדה","לנטרל|להפחית","שעה","תובנה","מצוקה|פגיעה"]},
+
+{id:"bdd",he:"הפרעת דימוי גוף (BDD)",en:"Body Dysmorphic Disorder",cat:"טורדני-כפייתי ונלוות",f:"r",al:["דימוי גוף","הפרעת דימוי גוף","דיסמורפיה","bdd","body dysmorphic","body dysmorphic disorder"],
+sum:"עיסוק מתמשך בפגם נתפס במראה שאינו נראה או נראה קל בעיני אחרים, עם התנהגויות חוזרות.",
+cr:["עיסוק בפגם או בפגמים נתפסים במראה החיצוני, שאינם נראים לאחרים או נראים קלים.","בשלב כלשהו הופיעו התנהגויות חוזרות (בדיקה במראה, טיפוח מופרז, קטיפת עור, חיפוש הרגעה) או פעולות מנטליות (השוואה לאחרים).","מצוקה או פגיעה בתפקוד.","אינו מוסבר טוב יותר על ידי עיסוק בשומן או במשקל אצל מי שעומד בקריטריונים להפרעת אכילה."],
+dur:"",n:"",sp:"עם דיסמורפיית שרירים; רמת תובנה (טובה, ירודה, נעדרת).",
+dd:["ocd","an","social","mdd"],
+tip:"שאלו על ניתוחים וטיפולים קוסמטיים. לרוב הם אינם מקלים, ולעיתים מחמירים את המצב.",
+vig:"צעירה בת 19 בטוחה שהאף שלה ״מעוות״, אף שכל מי שסביבה אומר שהוא רגיל. היא בודקת את עצמה במראה שעות, מצלמת מכל זווית ומשווה לחברות, ונמנעת מצילומים ומיציאות.",
+kw:["פגם","מראה","אחרים","חוזרות|בדיקה","השוואה","מצוקה"]},
+
+{id:"hoard",he:"הפרעת אגרנות",en:"Hoarding Disorder",cat:"טורדני-כפייתי ונלוות",f:"r",al:["אגרנות","הפרעת אגרנות","hoarding","hoarding disorder"],
+sum:"קושי מתמשך להיפטר מחפצים, שמוביל להצטברות שחוסמת את מרחבי המחיה.",
+cr:["קושי מתמשך להיפטר מחפצים או להיפרד מהם, ללא קשר לערכם הממשי.","הקושי נובע מצורך נתפס לשמור אותם וממצוקה בהשלכתם.","ההצטברות גודשת את מרחבי המגורים עד שלא ניתן להשתמש בהם כמתוכנן (אלא אם אחרים התערבו).","מצוקה או פגיעה, כולל סכנה בטיחותית לאדם ולסובבים.","לא מיוחס למצב רפואי ולא מוסבר טוב יותר על ידי הפרעה אחרת (OCD, דיכאון, ירידה קוגניטיבית)."],
+dur:"",n:"",sp:"עם רכישה מופרזת; רמת תובנה.",
+dd:["ocd","ncd","mdd","scz"],
+tip:"בקשו תמונות של הבית או ביקור בית. מטופלים נוטים להמעיט בהיקף הבעיה.",
+vig:"גבר בן 62 שומר עיתונים, שקיות ואריזות. המטבח והחדר הנוסף מלאים עד התקרה, ואי אפשר להשתמש בכיריים. כל ניסיון של בתו לזרוק משהו מעורר בו מצוקה עזה.",
+kw:["להיפטר","לשמור","הצטברות|גודש","מרחבי|מגורים","מצוקה"]},
+
+{id:"ptsd",he:"הפרעת דחק פוסט-טראומטית (PTSD)",en:"Posttraumatic Stress Disorder",cat:"טראומה ודחק",f:"c",al:["ptsd","פוסט טראומה","פוסט טראומטית","הפרעת דחק פוסט טראומטית","הלם קרב","posttraumatic stress disorder","post traumatic stress disorder"],
+sum:"אחרי חשיפה לאירוע טראומטי: חודרנות, הימנעות, שינויים שליליים בקוגניציה ובמצב הרוח, ועוררות-יתר, יותר מחודש.",
+cr:["A. חשיפה למוות ממשי או מאיים, פציעה קשה או אלימות מינית: בחוויה ישירה; כעד לאירוע; בשמיעה שאירוע כזה (אלים או תאונתי) קרה לאדם קרוב; או בחשיפה חוזרת לפרטים קשים במסגרת העבודה (אנשי חירום). חשיפה דרך מדיה אינה נחשבת, אלא אם היא חלק מהעבודה.","B. חודרנות, תסמין אחד לפחות: זיכרונות חודרניים; חלומות מטרידים; פלאשבקים; מצוקה בחשיפה לתזכורות; תגובה גופנית לתזכורות.","C. הימנעות, תסמין אחד לפחות: מזיכרונות, מחשבות ורגשות; מתזכורות חיצוניות (אנשים, מקומות, מצבים).","D. שינויים שליליים בקוגניציה ובמצב הרוח, שני תסמינים לפחות: חוסר יכולת לזכור חלק חשוב מהאירוע; אמונות שליליות מוגזמות על העצמי או העולם; האשמה עצמית או של אחרים מעוותת; רגשות שליליים מתמשכים (פחד, אשמה, בושה); ירידה בעניין; תחושת ניתוק מאחרים; קושי מתמשך לחוות רגש חיובי.","E. שינויים בעוררות ובתגובתיות, שני תסמינים לפחות: רגזנות או התפרצויות; התנהגות פזיזה או הרסנית; דריכות-יתר; תגובת בהלה מוגברת; קשיי ריכוז; הפרעות שינה.","F. משך של יותר מחודש. G. מצוקה או פגיעה. H. לא מיוחס לחומר או למצב רפואי."],
+dur:"יותר מחודש",n:"1 + 1 + 2 + 2",sp:"עם תסמינים דיסוציאטיביים (דה-פרסונליזציה או דה-ריאליזציה); עם ביטוי מאוחר (כשהקריטריונים מתמלאים 6 חודשים ומעלה אחרי האירוע). לילדים עד גיל 6 יש קריטריונים נפרדים.",
+dd:["acute","adj","mdd","pgd","panic","פגיעת ראש"],
+tip:"ההבחנה מהפרעת דחק חריפה היא לפי משך: 3 ימים עד חודש. אירוע שאינו עומד בקריטריון A (פיטורין, גירושין) יכול להוביל להפרעת הסתגלות ולא ל-PTSD.",
+vig:"נהג בן 24 שהיה מעורב לפני חמישה חודשים בתאונה שבה חברו נהרג. הוא חולם עליה, נמנע מנהיגה, מאשים את עצמו, מרגיש מנותק מחברים, קופץ מכל רעש ומתקשה לישון.",
+kw:["חשיפה|טראומ","חודרנ|פלאשבק|חלומות","הימנע","קוגניציה|אשמה|שלילי","עוררות|דריכות|בהלה","חודש"]},
+
+{id:"acute",he:"הפרעת דחק חריפה",en:"Acute Stress Disorder",cat:"טראומה ודחק",f:"c",al:["דחק חריף","הפרעת דחק חריפה","תגובת דחק חריפה","acute stress","acute stress disorder"],
+sum:"תסמינים פוסט-טראומטיים מיד אחרי האירוע, בין שלושה ימים לחודש.",
+cr:["חשיפה לאירוע טראומטי כמו בקריטריון A של PTSD.","תשעה תסמינים לפחות מתוך 14, מחמש קבוצות: חודרנות; מצב רוח שלילי; דיסוציאציה (תחושת ״חוסר מציאות״, חוסר יכולת לזכור חלק מהאירוע); הימנעות; עוררות.","משך: שלושה ימים עד חודש לאחר הטראומה.","מצוקה או פגיעה; לא מיוחס לחומר או למצב רפואי ולא מוסבר טוב יותר על ידי הפרעה פסיכוטית קצרה."],
+dur:"3 ימים עד חודש",n:"9 מתוך 14",sp:"",
+dd:["ptsd","adj","brief","panic"],
+tip:"אם התסמינים נמשכים מעבר לחודש ועומדים בקריטריונים, האבחנה עוברת ל-PTSD.",
+vig:"אישה בת 40 שנכחה בשוד מזוין לפני עשרה ימים מרגישה ״כמו בסרט״, לא זוכרת חלקים מהאירוע, רואה את הפנים של השודד בעיניים עצומות, לא מסוגלת לחזור לסניף, ישנה מעט וקופצת מכל רעש.",
+kw:["3|שלושה ימים","חודש","9|תשעה","דיסוציא","חודרנ","הימנע","עוררות"]},
+
+{id:"adj",he:"הפרעת הסתגלות",en:"Adjustment Disorder",cat:"טראומה ודחק",f:"c",al:["הסתגלות","הפרעת הסתגלות","adjustment","adjustment disorder"],
+sum:"תסמינים רגשיים או התנהגותיים בתגובה לגורם דחק מזוהה, שאינם עומדים בקריטריונים להפרעה אחרת.",
+cr:["תסמינים רגשיים או התנהגותיים בתגובה לגורם דחק מזוהה, שמופיעים תוך שלושה חודשים מהופעתו.","מצוקה שאינה פרופורציונלית לגורם הדחק (בהתחשב בהקשר ובתרבות) ו/או פגיעה משמעותית בתפקוד.","לא עומד בקריטריונים להפרעה אחרת ואינו רק החמרה של הפרעה קיימת.","אינו תגובת אבל רגילה ואינו מוסבר על ידי הפרעת אבל מתמשך.","לאחר שגורם הדחק או השלכותיו הסתיימו, התסמינים אינם נמשכים יותר משישה חודשים."],
+dur:"הופעה תוך 3 חודשים; לא יותר מ-6 חודשים אחרי סיום הדחק",n:"",sp:"עם מצב רוח מדוכא; עם חרדה; עם חרדה ומצב רוח מדוכא; עם הפרעת התנהגות; עם הפרעה מעורבת של רגש והתנהגות; לא מוגדר. חריפה (פחות מ-6 חודשים) או מתמשכת.",
+dd:["mdd","ptsd","acute","gad","pgd"],
+tip:"זו אבחנה ״שיורית״: אם מתקיימים קריטריונים ל-MDD, מאבחנים MDD גם אם יש גורם דחק ברור.",
+vig:"גבר בן 50 פוטר לפני חודשיים. מאז הוא מתוח, ישן פחות, מסתגר ומתקשה לחפש עבודה. מצב רוחו ירוד חלק מהזמן, אבל הוא עדיין נהנה מהנכדים ואין לו מספיק תסמינים לדיכאון מז׳ורי.",
+kw:["דחק","3|שלושה","חודשים","6|שישה","פרופורציונ","הפרעה אחרת|קריטריונים"]},
+
+{id:"pgd",he:"הפרעת אבל מתמשך",en:"Prolonged Grief Disorder",cat:"טראומה ודחק",f:"r",al:["אבל מתמשך","הפרעת אבל מתמשך","אבל מורכב","אבל פתולוגי","prolonged grief","prolonged grief disorder"],
+sum:"נוספה ב-DSM-5-TR (2022): תגובת אבל עזה ומשבשת שנמשכת שנה לפחות אחרי המוות וחורגת מהנורמות התרבותיות.",
+cr:["מוות של אדם קרוב לפחות 12 חודשים קודם לכן (בילדים ובמתבגרים: 6 חודשים).","מאז המוות, תגובת אבל מתמשכת הכוללת געגוע עז לנפטר ו/או עיסוק במחשבות או בזיכרונות עליו, כמעט כל יום, לפחות בחודש האחרון.","שלושה תסמינים לפחות מתוך שמונה: שיבוש זהות (כאילו חלק מהעצמי מת); תחושה ניכרת של חוסר אמונה במוות; הימנעות מתזכורות לכך שהאדם מת; כאב רגשי עז (כעס, מרירות, צער); קושי להשתלב מחדש בחיים; קהות רגשית; תחושה שהחיים חסרי משמעות; בדידות עזה.","מצוקה או פגיעה בתפקוד.","משך התגובה ועוצמתה חורגים בבירור מהנורמות החברתיות, התרבותיות או הדתיות.","לא מוסבר טוב יותר על ידי MDD, PTSD או הפרעה אחרת."],
+dur:"12 חודשים (6 בילדים)",n:"3 מתוך 8",sp:"",
+dd:["mdd","ptsd","adj","אבל נורמלי"],
+tip:"באבל המוקד הוא הגעגוע לנפטר. בדיכאון המוקד הוא תחושת חוסר ערך כללית ואנהדוניה רחבה.",
+vig:"אישה בת 58 שבעלה נפטר לפני שנה וחצי עדיין מבלה שעות ביום בהתבוננות בתמונות שלו, מרגישה ש״חלק ממנה מת״, לא מסוגלת להיכנס לחדר שלו ולא חזרה לחוג ולחברות. המשפחה והקהילה מודאגים שהאבל ״לא נגמר״.",
+kw:["12|שנה","געגוע|עיסוק","3|שלושה","זהות","הימנע","משמעות","נורמות|תרבות"]},
+
+{id:"scz",he:"סכיזופרניה",en:"Schizophrenia",cat:"ספקטרום הסכיזופרניה ופסיכוזה",f:"c",al:["סכיזופרניה","סכיזופרנית","schizophrenia"],
+sum:"תסמינים פסיכוטיים פעילים לפחות חודש, עם סימני הפרעה מתמשכים במשך שישה חודשים לפחות וירידה בתפקוד.",
+cr:["A. שניים לפחות מתוך חמישה, כל אחד נוכח חלק משמעותי מחודש אחד (פחות אם טופל בהצלחה), ולפחות אחד מהשלושה הראשונים: מחשבות שווא (דלוזיות); הזיות; דיבור לא מאורגן; התנהגות לא מאורגנת באופן בולט או קטטונית; תסמינים שליליים (רגש שטוח, אבוליציה).","B. ירידה משמעותית בתפקוד (עבודה, יחסים, טיפול עצמי) לעומת הרמה שלפני ההופעה.","C. סימני הפרעה מתמשכים שישה חודשים לפחות, כולל חודש של תסמינים פעילים; בשאר הזמן יכולים להיות תסמינים פרודרומליים או שאריתיים (תסמינים שליליים או צורה מוחלשת של תסמיני A).","D. שלילה של הפרעה סכיזואפקטיבית ושל הפרעת מצב רוח עם מאפיינים פסיכוטיים.","E. לא מיוחס לחומר או למצב רפואי.","F. אם יש היסטוריה של אוטיזם או של הפרעת תקשורת מילדות, נדרשות דלוזיות או הזיות בולטות."],
+dur:"6 חודשים (חודש פעיל)",n:"2 מתוך 5",sp:"אפיזודה ראשונה או אפיזודות מרובות; כרגע באפיזודה חריפה, ברמיסיה חלקית או מלאה; רציפה; עם קטטוניה; חומרה נוכחית.",
+dd:["scf","brief","schaff","delus","bp1","mdd","subpsy"],
+tip:"השעון קובע: פחות מחודש: הפרעה פסיכוטית קצרה. חודש עד שישה חודשים: סכיזופרניפורמית. שישה חודשים ומעלה: סכיזופרניה.",
+vig:"גבר בן 24 שהתחיל להסתגר לפני כשנה ופרש מהלימודים. בחודשיים האחרונים הוא שומע קולות שמדברים עליו ומשוכנע שהמשטרה שתלה שבב במוחו. אפקט שטוח, הזנחה עצמית. בדיקות לחומרים שליליות, ואין אפיזודות של מצב רוח.",
+kw:["2|שניים","דלוזי|מחשבות שווא","הזיות","דיבור","לא מאורגנ","שליליים","חודש","6|שישה","תפקוד","מצב רוח|סכיזואפקטיב"]},
+
+{id:"scf",he:"הפרעה סכיזופרניפורמית",en:"Schizophreniform Disorder",cat:"ספקטרום הסכיזופרניה ופסיכוזה",f:"c",al:["סכיזופרניפורמית","הפרעה סכיזופרניפורמית","schizophreniform","schizophreniform disorder"],
+sum:"תמונה כמו בסכיזופרניה, אבל משך כולל של חודש עד פחות משישה חודשים.",
+cr:["קריטריון A של סכיזופרניה מתקיים (שניים מתוך חמישה, לפחות אחד מהשלושה הראשונים).","האפיזודה נמשכת חודש לפחות ופחות משישה חודשים.","אין דרישה לירידה בתפקוד.","שלילה של הפרעה סכיזואפקטיבית ושל הפרעת מצב רוח עם מאפיינים פסיכוטיים.","לא מיוחס לחומר או למצב רפואי."],
+dur:"חודש עד פחות מ-6 חודשים",n:"2 מתוך 5",sp:"״זמנית״ אם האבחנה ניתנת לפני ההחלמה; עם או בלי מאפיינים פרוגנוסטיים טובים; עם קטטוניה.",
+dd:["scz","brief","schaff","bp1","subpsy"],
+tip:"כשהמטופל עדיין חולה ולא ידוע אם יחלים לפני חצי שנה, מאבחנים סכיזופרניפורמית ״זמנית״.",
+vig:"צעיר בן 20, שלפני שלושה חודשים תפקד היטב כסטודנט, החל לשמוע קולות ומשוכנע שהשכנים משדרים לו מחשבות. בדיקת שתן לחומרים שלילית ואין תסמיני מצב רוח בולטים.",
+kw:["חודש","6|שישה","2|שניים","דלוזי|הזיות","זמנית","תפקוד"]},
+
+{id:"brief",he:"הפרעה פסיכוטית קצרה",en:"Brief Psychotic Disorder",cat:"ספקטרום הסכיזופרניה ופסיכוזה",f:"c",al:["פסיכוטית קצרה","הפרעה פסיכוטית קצרה","פסיכוזה קצרה","brief psychotic","brief psychotic disorder"],
+sum:"פסיכוזה פתאומית שנמשכת בין יום אחד לפחות מחודש, עם חזרה מלאה לתפקוד הקודם.",
+cr:["לפחות תסמין אחד מתוך: דלוזיות; הזיות; דיבור לא מאורגן; התנהגות לא מאורגנת או קטטונית. לפחות אחד מהשלושה הראשונים.","משך של יום אחד לפחות ופחות מחודש, עם חזרה מלאה לרמת התפקוד הקודמת.","לא מוסבר טוב יותר על ידי הפרעת מצב רוח עם מאפיינים פסיכוטיים, הפרעה פסיכוטית אחרת, חומר או מצב רפואי."],
+dur:"יום עד פחות מחודש",n:"1 מתוך 4",sp:"עם גורם דחק בולט; ללא גורם דחק בולט; עם הופעה סביב לידה; עם קטטוניה.",
+dd:["scf","acute","bp1","subpsy","delirium"],
+tip:"התנהגות מקובלת בתרבות (למשל חוויות דתיות בטקס) אינה פסיכוזה.",
+vig:"אישה בת 32, יומיים אחרי שגילתה שבעלה בגד בה, החלה לטעון שהשכנים מתכננים להרעיל אותה ושמעה קולות מאיימים. אחרי עשרה ימים התסמינים חלפו לגמרי והיא חזרה לעבודה.",
+kw:["יום","חודש","חזרה|מלאה","דלוזי|הזיות","דחק"]},
+
+{id:"schaff",he:"הפרעה סכיזואפקטיבית",en:"Schizoaffective Disorder",cat:"ספקטרום הסכיזופרניה ופסיכוזה",f:"r",al:["סכיזואפקטיבית","הפרעה סכיזואפקטיבית","schizoaffective","schizoaffective disorder"],
+sum:"אפיזודות של מצב רוח במקביל לתסמיני סכיזופרניה, ובנוסף תקופה של שבועיים לפחות של פסיכוזה בלי אפיזודת מצב רוח.",
+cr:["תקופת מחלה רציפה שבה אפיזודת מצב רוח מז׳ורית (דיכאון או מאניה) מתקיימת במקביל לקריטריון A של סכיזופרניה.","דלוזיות או הזיות במשך שבועיים לפחות ללא אפיזודת מצב רוח, בשלב כלשהו של המחלה.","תסמיני מצב רוח מז׳וריים נוכחים ברוב המשך הכולל של המחלה (הפעילה והשאריתית).","לא מיוחס לחומר או למצב רפואי."],
+dur:"שבועיים של פסיכוזה ללא מצב רוח",n:"",sp:"סוג דו-קוטבי; סוג דיכאוני; עם קטטוניה.",
+dd:["scz","bp1","mdd","subpsy"],
+tip:"השאלה המכרעת: האם היו שבועיים של פסיכוזה בלי אפיזודת מצב רוח? אם הפסיכוזה מופיעה רק בזמן האפיזודות, האבחנה היא הפרעת מצב רוח עם מאפיינים פסיכוטיים.",
+vig:"אישה בת 35 עם אפיזודות מאניה חוזרות. גם בתקופות שבהן מצב רוחה יציב לגמרי, היא שומעת קולות ומאמינה שהיא נשלטת על ידי ״כוח חיצוני״, לפעמים במשך חודש. תסמיני מצב הרוח נוכחים ברוב שנות המחלה.",
+kw:["שבועיים","מצב רוח","ללא|בלי","מקביל|במקביל","רוב|מרבית","דלוזי|הזיות"]},
+
+{id:"delus",he:"הפרעה דלוזיונלית",en:"Delusional Disorder",cat:"ספקטרום הסכיזופרניה ופסיכוזה",f:"r",al:["דלוזיונלית","הפרעה דלוזיונלית","הפרעת מחשבות שווא","delusional disorder"],
+sum:"דלוזיה אחת או יותר במשך חודש לפחות, בלי שאר תמונת הסכיזופרניה, ועם תפקוד שמור יחסית.",
+cr:["דלוזיה אחת או יותר במשך חודש לפחות.","מעולם לא התקיים קריטריון A של סכיזופרניה; הזיות, אם קיימות, אינן בולטות וקשורות לנושא הדלוזיה.","מלבד השלכות הדלוזיה, התפקוד אינו פגוע באופן ניכר וההתנהגות אינה מוזרה במיוחד.","אפיזודות מצב רוח, אם היו, קצרות ביחס למשך הדלוזיות.","לא מיוחס לחומר או למצב רפואי ולא מוסבר טוב יותר על ידי הפרעה אחרת (כמו BDD או OCD עם תובנה נעדרת)."],
+dur:"חודש",n:"",sp:"סוג: ארוטומני; גרנדיוזי; קנאה; רדיפה; סומטי; מעורב; לא מוגדר. עם תוכן מוזר (bizarre).",
+dd:["scz","bdd","ocd","npd","ncd"],
+tip:"מטופלים עם דלוזיה של קנאה עלולים להיות מסוכנים לבן הזוג. שאלו תמיד על כוונות ועל פעולות.",
+vig:"גבר בן 55, רואה חשבון שממשיך לעבוד היטב, משוכנע כבר שנה שאשתו בוגדת בו עם השכן. הוא בודק את הטלפון שלה ומחפש סימנים על הבגדים. אין הזיות, ואין הפרעה בדיבור או בהתנהגות.",
+kw:["חודש","דלוזי|מחשבות שווא","תפקוד","הזיות","סכיזופרני"]},
+
+{id:"catatonia",he:"קטטוניה",en:"Catatonia",cat:"ספקטרום הסכיזופרניה ופסיכוזה",f:"r",al:["קטטוניה","קטטוני","catatonia"],
+sum:"תסמונת פסיכומוטורית שיכולה להופיע בהפרעות נפשיות שונות או במצב רפואי. מצב שעלול להיות מסכן חיים.",
+cr:["שלושה סימנים לפחות מתוך 12: סטופור; קטלפסיה (שמירה פסיבית על תנוחה); גמישות שעווה; מוטיזם; נגטיביזם; תנוחות; מנייריזם; סטריאוטיפיה; אי-שקט שאינו מושפע מגירויים חיצוניים; העוויות; אקולליה (חזרה על דיבור); אקופרקסיה (חיקוי תנועות).","מאבחנים כמציין להפרעה אחרת (סכיזופרניה, דו-קוטבית, דיכאון), כ״קטטוניה עקב מצב רפואי״, או כקטטוניה לא מוגדרת."],
+dur:"",n:"3 מתוך 12",sp:"",
+dd:["scz","mdd","bp1","delirium","תסמונת נוירולפטית ממאירה"],
+tip:"קטטוניה שכיחה יותר בהפרעות מצב רוח מאשר בסכיזופרניה, ולרוב מגיבה לבנזודיאזפינים. סכנה להתייבשות ולתסחיפים.",
+vig:"אישה בת 45 עם דיכאון קשה שוכבת ללא תנועה כבר יומיים, אינה מדברת ואינה אוכלת, ושומרת על תנוחות משונות שהבודק מעמיד אותה בהן. כשמנסים להזיז את ידה היא מתנגדת.",
+kw:["3|שלושה","סטופור","מוטיזם","קטלפסיה|גמישות","נגטיביזם","מציין|מצב רפואי"]},
+
+{id:"adhd",he:"הפרעת קשב וריכוז (ADHD)",en:"Attention-Deficit/Hyperactivity Disorder",cat:"נוירו-התפתחותיות",f:"c",al:["adhd","הפרעת קשב","הפרעת קשב וריכוז","הפרעת קשב והיפראקטיביות","add","attention deficit"],
+sum:"דפוס מתמשך של קשב לקוי ו/או היפראקטיביות ואימפולסיביות, עם הופעה לפני גיל 12 ופגיעה בשתי מסגרות לפחות.",
+cr:["קשב: שישה תסמינים לפחות מתוך תשעה (מגיל 17: חמישה): טעויות של חוסר תשומת לב; קושי לשמור על קשב; לא נראה מקשיב; לא מסיים משימות; קושי בארגון; נמנע ממשימות הדורשות מאמץ מנטלי ממושך; מאבד חפצים; מוסח בקלות; שכחני בפעילויות יומיומיות.","היפראקטיביות ואימפולסיביות: שישה תסמינים לפחות מתוך תשעה (מגיל 17: חמישה): מתנועע או מתופף; קם ממקומו; מתרוצץ או חסר מנוחה; קושי בפעילות שקטה; פועל ״כאילו מונע על ידי מנוע״; מדבר הרבה; עונה לפני סוף השאלה; קושי לחכות לתור; מתפרץ ומפריע לאחרים.","התסמינים נמשכים שישה חודשים לפחות ואינם תואמים את רמת ההתפתחות.","כמה תסמינים היו נוכחים לפני גיל 12.","כמה תסמינים מופיעים בשתי מסגרות לפחות (בית, בית ספר, עבודה, חברים).","עדות ברורה לפגיעה בתפקוד.","לא מוסבר טוב יותר על ידי הפרעה נפשית אחרת ולא מופיע רק במהלך פסיכוזה."],
+dur:"6 חודשים; הופעה לפני גיל 12",n:"6 מתוך 9 (5 מגיל 17)",sp:"מצגת: משולבת; קשבית בעיקר; היפראקטיבית-אימפולסיבית בעיקר. ברמיסיה חלקית. חומרה: קלה, בינונית, חמורה.",
+dd:["mdd","gad","bp1","asd","odd","שימוש בחומרים","הפרעות שינה"],
+tip:"במבוגרים חפשו עדות להופעה בילדות: תעודות, דיווח הורים. קשיי ריכוז שמופיעים לראשונה בבגרות מכוונים יותר לדיכאון, לחרדה או לחומרים.",
+vig:"ילד בן 9: המורה מתלוננת שהוא קם מהכיסא, מפריע, עונה לפני שסיימו לשאול ולא מסיים משימות. גם בבית הוא שוכח, מאבד דברים ולא מצליח לחכות לתורו. זה כך מאז הגן.",
+kw:["6|שישה","9|תשעה","5|חמישה","17","קשב","היפראקטיב|אימפולסיב","12","מסגרות|שתי","6 חודשים|שישה חודשים","תפקוד"]},
+
+{id:"asd",he:"הפרעה על הרצף האוטיסטי",en:"Autism Spectrum Disorder",cat:"נוירו-התפתחותיות",f:"c",al:["אוטיזם","רצף האוטיסטי","הרצף האוטיסטי","אספרגר","asd","autism","autism spectrum disorder"],
+sum:"קשיים מתמשכים בתקשורת ובאינטראקציה חברתית, יחד עם דפוסי התנהגות ותחומי עניין מוגבלים וחזרתיים, מתקופת ההתפתחות המוקדמת.",
+cr:["A. קשיים מתמשכים בתקשורת ובאינטראקציה חברתית, בכל שלושת התחומים: הדדיות רגשית-חברתית; תקשורת לא מילולית (קשר עין, מחוות, הבעות פנים); פיתוח, שמירה והבנה של קשרים.","B. דפוסי התנהגות, עניין או פעילות מוגבלים וחזרתיים, לפחות שניים מתוך ארבעה: תנועות, דיבור או שימוש בחפצים סטריאוטיפיים; עמידה על אחידות ונוקשות בשגרה; תחומי עניין מצומצמים ועזים במיוחד; תגובתיות-יתר או תגובתיות-חסר לגירויים חושיים.","C. התסמינים נוכחים מתקופת ההתפתחות המוקדמת, גם אם מתגלים במלואם רק כשהדרישות החברתיות עולות.","D. פגיעה משמעותית בתפקוד.","E. לא מוסבר טוב יותר על ידי מוגבלות שכלית."],
+dur:"מתקופת ההתפתחות המוקדמת",n:"3 מתוך 3 + 2 מתוך 4",sp:"רמת תמיכה נדרשת (1 עד 3) לכל תחום; עם או בלי לקות שכלית; עם או בלי לקות שפה; קשור למצב גנטי או רפואי; עם קטטוניה.",
+dd:["adhd","social","ocd","מוגבלות שכלית","הפרעת תקשורת חברתית (פרגמטית)","stpd"],
+tip:"נשים ומבוגרים עם רמת תפקוד גבוהה מאובחנים לעיתים מאוחר, בגלל ״הסוואה״ חברתית. שאלו על ההתפתחות המוקדמת.",
+vig:"ילד בן 5 כמעט אינו יוצר קשר עין, לא משתף בהנאה ולא משחק עם בני גילו. הוא מסדר מכוניות בשורות, נסער מאוד מכל שינוי במסלול לגן, מתעניין רק ברכבות ומכסה אוזניים מרעש של שואב אבק.",
+kw:["תקשורת|חברתי","הדדיות","לא מילולית|קשר עין","קשרים","חזרתי|סטריאוטיפ","שגרה|אחידות","עניין","חושי","מוקדמת|ילדות","3|שלושה","2|שניים"]},
+
+{id:"tic",he:"הפרעת טורט",en:"Tourette's Disorder",cat:"נוירו-התפתחותיות",f:"r",al:["טורט","תסמונת טורט","הפרעת טורט","tourette","tourettes"],
+sum:"טיקים מוטוריים מרובים ולפחות טיק קולי אחד, יותר משנה, עם הופעה לפני גיל 18.",
+cr:["טיקים מוטוריים מרובים ולפחות טיק קולי אחד, בשלב כלשהו של המחלה (לא בהכרח במקביל).","הטיקים יכולים להתגבר ולהיחלש, אך נמשכים יותר משנה מאז הופעת הטיק הראשון.","הופעה לפני גיל 18.","לא מיוחס לחומר או למצב רפואי."],
+dur:"יותר משנה; הופעה לפני גיל 18",n:"",sp:"",
+dd:["ocd","adhd","הפרעת טיקים חולפת"],
+tip:"טיקים פחות משנה: הפרעת טיקים זמנית. רק מוטוריים או רק קוליים יותר משנה: הפרעת טיקים מוטורית או קולית מתמשכת.",
+vig:"ילד בן 10 ממצמץ בחוזקה, מעווה את הפנים ומושך בכתף, ומדי פעם משמיע קולות כחכוך וניחור. הטיקים התחילו בגיל 7, משתנים בעוצמתם ומחמירים בלחץ.",
+kw:["מוטורי","קולי","שנה","18"]},
+
+{id:"odd",he:"הפרעה מרדנית-מתריסה (ODD)",en:"Oppositional Defiant Disorder",cat:"התנהגות משבשת וויסות",f:"c",al:["מרדנית","מתריסה","מרדנית מתריסה","odd","oppositional defiant"],
+sum:"דפוס של מצב רוח כועס או רגזני, התנהגות מתריסה ונקמנות, לפחות חצי שנה.",
+cr:["דפוס של מצב רוח כועס או רגזני, התנהגות ויכוחית ומתריסה או נקמנות, שישה חודשים לפחות, עם ארבעה תסמינים לפחות מתוך שמונה, מול לפחות אדם אחד שאינו אח או אחות.","כעס ורגזנות: מאבד את העשתונות לעיתים קרובות; רגיש ומתרגז בקלות; כועס וממורמר.","ויכוחיות והתרסה: מתווכח עם דמויות סמכות; מסרב לבקשות ולכללים; מרגיז אחרים בכוונה; מאשים אחרים בטעויותיו.","נקמנות: נקמני או מרושע לפחות פעמיים בחצי השנה האחרונה.","תדירות: מתחת לגיל 5 רוב הימים; מגיל 5 לפחות פעם בשבוע.","מצוקה או פגיעה; לא מופיע רק במהלך פסיכוזה, שימוש בחומרים, דיכאון או דו-קוטביות; לא מתקיימים קריטריונים ל-DMDD."],
+dur:"6 חודשים",n:"4 מתוך 8",sp:"חומרה לפי מספר המסגרות: קלה (אחת), בינונית (שתיים), חמורה (שלוש ומעלה).",
+dd:["cd","dmdd","adhd","mdd"],
+tip:"ב-ODD אין תוקפנות חמורה כלפי אנשים או בעלי חיים, הרס רכוש או גניבות. אלה מכוונים להפרעת התנהגות.",
+vig:"ילד בן 8 מתווכח עם הוריו ומוריו כמעט על כל בקשה, מסרב לכללים, מתרגז בקלות ומרגיז את אחותו בכוונה. זה נמשך כבר שנה. אין אלימות קשה או גניבות.",
+kw:["6|שישה","4|ארבעה","כועס|רגזנ","מתווכח|ויכוח","סמכות","נקמנ","מתריס|מסרב"]},
+
+{id:"cd",he:"הפרעת התנהגות",en:"Conduct Disorder",cat:"התנהגות משבשת וויסות",f:"c",al:["הפרעת התנהגות","הפרעת התנהגות חמורה","conduct disorder"],
+sum:"דפוס חוזר של פגיעה בזכויות אחרים ובנורמות חברתיות מהותיות.",
+cr:["דפוס חוזר ומתמשך של פגיעה בזכויות הבסיסיות של אחרים או בנורמות חברתיות מרכזיות, עם שלושה מתוך 15 לפחות ב-12 החודשים האחרונים, ולפחות אחד ב-6 החודשים האחרונים.","תוקפנות כלפי אנשים ובעלי חיים: בריונות ואיומים; פתיחה בקטטות; שימוש בנשק; אכזריות כלפי אנשים; אכזריות כלפי בעלי חיים; גניבה תוך עימות; כפייה מינית.","הרס רכוש: הצתה מכוונת; הרס רכוש מכוון.","רמאות או גניבה: פריצה; שקרים לשם השגת טובות; גניבה ללא עימות.","הפרות חמורות של כללים: נשאר בחוץ בלילה למרות איסור (לפני גיל 13); בריחה מהבית; היעדרויות מבית הספר (לפני גיל 13).","פגיעה בתפקוד. מגיל 18 ומעלה, אם מתקיימים קריטריונים להפרעת אישיות אנטיסוציאלית, מאבחנים אותה."],
+dur:"12 חודשים",n:"3 מתוך 15",sp:"הופעה בילדות (לפני גיל 10), בגיל ההתבגרות או לא ידועה; עם רגשות פרו-חברתיים מוגבלים (חוסר חרטה, חוסר אמפתיה, אדישות לביצועים, רגש שטחי); חומרה.",
+dd:["odd","adhd","aspd","bp1"],
+tip:"המציין ״רגשות פרו-חברתיים מוגבלים״ מזהה תת-קבוצה עם פרוגנוזה קשה יותר. הוא דורש מידע מכמה מקורות.",
+vig:"נער בן 14 נתפס פעמיים בגניבה מחנויות, פורץ ללוקרים בבית הספר, מאיים על ילדים צעירים ופתח בכמה קטטות בשנה האחרונה. הוא לא מביע חרטה.",
+kw:["3|שלושה","15","12","תוקפנות","רכוש","גניבה|רמאות","כללים","זכויות"]},
+
+{id:"dmdd",he:"הפרעת ויסות מצב רוח משבשת (DMDD)",en:"Disruptive Mood Dysregulation Disorder",cat:"התנהגות משבשת וויסות",f:"r",al:["dmdd","ויסות מצב רוח","הפרעת ויסות מצב רוח משבשת","disruptive mood dysregulation"],
+sum:"התפרצויות זעם חמורות ותכופות עם רגזנות מתמשכת בין ההתפרצויות, בילדים. מסווגת בין הפרעות הדיכאון ב-DSM-5.",
+cr:["התפרצויות זעם חמורות וחוזרות (מילוליות או התנהגותיות), שאינן פרופורציונליות למצב ואינן תואמות את שלב ההתפתחות.","ההתפרצויות מופיעות בממוצע שלוש פעמים בשבוע או יותר.","בין ההתפרצויות מצב הרוח רגזני או כועס רוב היום, כמעט כל יום, ונצפה על ידי אחרים.","12 חודשים לפחות, בלי תקופה של שלושה חודשים רצופים או יותר ללא התסמינים.","בשתיים לפחות מתוך שלוש מסגרות (בית, בית ספר, חברים), וחמור לפחות באחת.","אבחנה ראשונה רק בגילאי 6 עד 18; הופעה לפני גיל 10.","לא מאובחנת יחד עם ODD או עם הפרעה דו-קוטבית; אם מתקיימים קריטריונים ל-DMDD ול-ODD, מאבחנים DMDD בלבד."],
+dur:"12 חודשים; הופעה לפני גיל 10",n:"3 התפרצויות בשבוע",sp:"",
+dd:["odd","bp1","adhd","mdd"],
+tip:"האבחנה נוצרה כדי לצמצם אבחון-יתר של הפרעה דו-קוטבית בילדים. רגזנות כרונית ללא אפיזודות מובחנות אינה דו-קוטביות.",
+vig:"ילד בן 9 מתפרץ בזעם, צורח וזורק חפצים ארבע או חמש פעמים בשבוע, בבית ובבית הספר, על דברים קטנים. גם בין ההתפרצויות הוא עצבני כמעט כל הזמן. זה נמשך מאז גיל 7.",
+kw:["התפרצויות|זעם","3|שלוש","שבוע","רגזנ|כועס","12","10","6|18","מסגרות"]},
+
+{id:"an",he:"אנורקסיה נרבוזה",en:"Anorexia Nervosa",cat:"הפרעות אכילה",f:"c",al:["אנורקסיה","אנורקסיה נרבוזה","anorexia","anorexia nervosa"],
+sum:"הגבלת אכילה שמובילה למשקל נמוך משמעותית, עם פחד מעלייה במשקל והפרעה בתפיסת הגוף.",
+cr:["הגבלה של צריכה אנרגטית ביחס לצורך, שמובילה למשקל גוף נמוך משמעותית ביחס לגיל, למין, להתפתחות ולבריאות.","פחד עז מעלייה במשקל או מהשמנה, או התנהגות מתמשכת שמונעת עלייה במשקל, למרות המשקל הנמוך.","הפרעה בחוויית המשקל או צורת הגוף, השפעה מופרזת שלהם על ההערכה העצמית, או חוסר הכרה מתמשך בחומרת המשקל הנמוך."],
+dur:"",n:"3 מתוך 3",sp:"סוג: מגביל, או אכילה בולמוסית וטיהור (לפי שלושת החודשים האחרונים). חומרה לפי BMI במבוגרים: קלה 17 ומעלה; בינונית 16 עד 16.99; חמורה 15 עד 15.99; קיצונית מתחת ל-15. רמיסיה חלקית או מלאה.",
+dd:["bn","arfid","bdd","mdd","מצב רפואי (תת-ספיגה, סוכרת, ממאירות)"],
+tip:"היעדר וסת (אמנוריאה) הוסר כקריטריון ב-DSM-5. סימנים חיוניים (דופק איטי, לחץ דם נמוך) ואלקטרוליטים קובעים את הצורך באשפוז.",
+vig:"נערה בת 16 ירדה בחצי שנה ל-BMI של 15.8. היא אוכלת ארוחה אחת ביום, סופרת קלוריות, רצה כל יום ואומרת שהירכיים שלה ״עדיין שמנות״. היא מפחדת מאוד לעלות אפילו קילו.",
+kw:["הגבלה|מגביל","משקל נמוך","פחד","עלייה במשקל|השמנה","דימוי|תפיסת הגוף|צורת הגוף","הערכה עצמית","bmi"]},
+
+{id:"bn",he:"בולימיה נרבוזה",en:"Bulimia Nervosa",cat:"הפרעות אכילה",f:"c",al:["בולימיה","בולימיה נרבוזה","bulimia","bulimia nervosa"],
+sum:"אכילה בולמוסית חוזרת והתנהגויות מפצות (הקאות, משלשלים, צום, ספורט מופרז), עם משקל לרוב תקין.",
+cr:["אפיזודות חוזרות של אכילה בולמוסית: אכילת כמות גדולה בבירור בפרק זמן מוגבל (למשל שעתיים), עם תחושת אובדן שליטה.","התנהגויות מפצות חוזרות למניעת עלייה במשקל: הקאה יזומה, משלשלים או משתנים, צום, פעילות גופנית מופרזת.","הבולמוסים וההתנהגויות המפצות מתרחשים בממוצע פעם בשבוע לפחות, במשך שלושה חודשים.","ההערכה העצמית מושפעת באופן מופרז ממשקל ומצורת הגוף.","לא מתרחש רק במהלך אפיזודות של אנורקסיה נרבוזה."],
+dur:"3 חודשים, פעם בשבוע",n:"",sp:"חומרה לפי מספר ההתנהגויות המפצות בשבוע: קלה 1 עד 3; בינונית 4 עד 7; חמורה 8 עד 13; קיצונית 14 ומעלה.",
+dd:["an","bed","mdd","bpd"],
+tip:"שאלו ישירות על הקאות ומשלשלים. יש בושה רבה. בדקו אשלגן בדם: הקאות חוזרות עלולות לגרום להפרעות קצב.",
+vig:"סטודנטית בת 21 במשקל תקין אוכלת בערבים כמויות גדולות במהירות ומרגישה שאינה יכולה לעצור, ואחר כך מקיאה. זה קורה שלוש פעמים בשבוע כבר חצי שנה. היא מרגישה שערכה תלוי במשקל.",
+kw:["בולמוס","אובדן שליטה","מפצות|הקאה|משלשל","שבוע","3|שלושה","חודשים","הערכה עצמית|משקל"]},
+
+{id:"bed",he:"הפרעת אכילה בולמוסית",en:"Binge-Eating Disorder",cat:"הפרעות אכילה",f:"c",al:["אכילה בולמוסית","הפרעת אכילה בולמוסית","binge eating","binge eating disorder","bed"],
+sum:"אפיזודות חוזרות של אכילה בולמוסית עם מצוקה, ללא התנהגויות מפצות קבועות.",
+cr:["אפיזודות חוזרות של אכילה בולמוסית (כמות גדולה בפרק זמן מוגבל, עם תחושת אובדן שליטה).","לפחות שלושה מתוך חמישה: אכילה מהירה מהרגיל; אכילה עד תחושת מלאות לא נוחה; אכילת כמויות גדולות בלי רעב; אכילה לבד בגלל מבוכה; תחושת גועל, דיכאון או אשמה אחרי האכילה.","מצוקה ניכרת בנוגע לבולמוסים.","בממוצע פעם בשבוע לפחות, במשך שלושה חודשים.","ללא התנהגויות מפצות קבועות כמו בבולימיה, ולא רק במהלך בולימיה או אנורקסיה."],
+dur:"3 חודשים, פעם בשבוע",n:"3 מתוך 5",sp:"חומרה לפי מספר הבולמוסים בשבוע: קלה 1 עד 3; בינונית 4 עד 7; חמורה 8 עד 13; קיצונית 14 ומעלה.",
+dd:["bn","mdd","bpd","השמנה ללא הפרעת אכילה"],
+tip:"זו הפרעת האכילה השכיחה ביותר במבוגרים, והיא מתקיימת בכל טווח משקל.",
+vig:"גבר בן 40 אוכל בלילות כמויות גדולות מאוד, מהר ובלי רעב, לבד כדי שלא יראו, ואחר כך מרגיש גועל ואשמה. זה קורה פעמיים בשבוע כבר שנה. הוא לא מקיא, לא צם ולא מתעמל כדי לפצות.",
+kw:["בולמוס","אובדן שליטה","3|שלושה","מצוקה","שבוע","חודשים","מפצות"]},
+
+{id:"arfid",he:"הפרעת אכילה נמנעת-מגבילה (ARFID)",en:"Avoidant/Restrictive Food Intake Disorder",cat:"הפרעות אכילה",f:"r",al:["arfid","אכילה נמנעת","נמנעת מגבילה","avoidant restrictive"],
+sum:"הימנעות או הגבלה באכילה שאינה נובעת מעיסוק במשקל או בצורת הגוף, ומובילה לפגיעה גופנית או תפקודית.",
+cr:["הפרעה באכילה, כמו חוסר עניין באוכל, הימנעות על רקע תכונות חושיות של המזון (מרקם, ריח), או פחד מהשלכות (חנק, הקאה), עם אחד או יותר מאלה: ירידה משמעותית במשקל או כשל בגדילה; חסר תזונתי; תלות בתוספי תזונה או בהזנה; פגיעה ניכרת בתפקוד הפסיכו-סוציאלי.","לא מוסבר על ידי חוסר זמינות של מזון או מנהג תרבותי.","אינו מתרחש במהלך אנורקסיה או בולימיה, ואין הפרעה בחוויית המשקל או צורת הגוף.","לא מוסבר טוב יותר על ידי מצב רפואי או הפרעה נפשית אחרת."],
+dur:"",n:"",sp:"",
+dd:["an","asd","phobia","מצב רפואי במערכת העיכול"],
+tip:"ההבדל המרכזי מאנורקסיה: אין פחד מהשמנה ואין הפרעה בדימוי הגוף.",
+vig:"ילד בן 11, אחרי שנחנק מחתיכת תפוח לפני שנה, אוכל רק מחית ונוזלים. ירד במשקל ונזקק לתוספי תזונה. אין לו שום עיסוק במראה או במשקל, והוא רוצה לחזור לאכול כרגיל.",
+kw:["הימנע|הגבלה","חושי|חנק|הקאה","משקל|גדילה","חסר תזונתי|תוספ","דימוי|צורת הגוף"]},
+
+{id:"aud",he:"הפרעת שימוש באלכוהול",en:"Alcohol Use Disorder",cat:"חומרים והתמכרויות",f:"c",al:["הפרעת שימוש באלכוהול","התמכרות לאלכוהול","אלכוהוליזם","aud","alcohol use disorder"],
+sum:"דפוס בעייתי של שתייה המוביל למצוקה או לפגיעה, עם שני תסמינים לפחות מתוך 11 בשנה האחרונה.",
+cr:["דפוס בעייתי של שימוש שמוביל למצוקה או לפגיעה, עם שני תסמינים לפחות מתוך 11 במהלך 12 חודשים.","שליטה לקויה: שתייה בכמות גדולה או לאורך זמן רב מהמתוכנן; רצון מתמשך או ניסיונות כושלים להפחית; זמן רב מושקע בהשגה, בשתייה ובהתאוששות; תשוקה (craving).","פגיעה חברתית: כישלון בחובות מרכזיים (עבודה, בית); המשך השתייה למרות בעיות חברתיות או בין-אישיות; ויתור על פעילויות חשובות.","שימוש מסוכן: שתייה חוזרת במצבים מסוכנים פיזית (נהיגה); המשך למרות בעיה גופנית או נפשית שהשתייה מחמירה.","קריטריונים פרמקולוגיים: סבילות; תסמיני גמילה, או שתייה כדי להימנע מהם."],
+dur:"12 חודשים",n:"2 מתוך 11",sp:"חומרה: קלה 2 עד 3 תסמינים; בינונית 4 עד 5; חמורה 6 ומעלה. רמיסיה מוקדמת (3 עד 12 חודשים) או מתמשכת (12 חודשים ומעלה); בסביבה מבוקרת; בטיפול תחזוקתי.",
+dd:["mdd","gad","insomnia","bp1","הפרעות מושרות אלכוהול"],
+tip:"ב-DSM-5 הוסר הקריטריון של ״בעיות משפטיות״ ונוסף ״תשוקה״. גמילה מאלכוהול עלולה להיות מסכנת חיים (פרכוסים, דליריום טרמנס) ודורשת הערכה רפואית.",
+vig:"גבר בן 52 שותה חצי בקבוק וודקה כל ערב. ניסה להפסיק ולא הצליח, קיבל אזהרה בעבודה, נוהג אחרי שתייה, ובבקרים ידיו רועדות עד שהוא שותה. בעבר בירה אחת הספיקה לו.",
+kw:["2|שניים","11","12","שליטה|להפחית","תשוקה|קרייבינג|craving","חובות|תפקוד","מסוכנ|נהיגה","סבילות","גמילה"]},
+
+{id:"bpd",he:"הפרעת אישיות גבולית",en:"Borderline Personality Disorder",cat:"הפרעות אישיות",f:"c",al:["גבולית","אישיות גבולית","הפרעת אישיות גבולית","בורדרליין","bpd","borderline"],
+sum:"דפוס נרחב של חוסר יציבות ביחסים, בדימוי העצמי ובוויסות הרגשי, עם אימפולסיביות ניכרת, מתחילת הבגרות.",
+cr:["דפוס נרחב, מתחילת הבגרות ובמגוון הקשרים, עם חמישה מאפיינים לפחות מתוך תשעה:","מאמצים נואשים להימנע מנטישה ממשית או מדומיינת.","יחסים בין-אישיים לא יציבים ועזים, הנעים בין אידיאליזציה לדה-ולואציה.","הפרעת זהות: דימוי עצמי או תחושת עצמי לא יציבים באופן ניכר.","אימפולסיביות בשני תחומים לפחות שעלולים להזיק (הוצאות, מין, חומרים, נהיגה פזיזה, אכילה בולמוסית).","התנהגות, מחוות או איומים אובדניים חוזרים, או פגיעה עצמית.","חוסר יציבות רגשית בגלל תגובתיות מוגברת של מצב הרוח (בדרך כלל שעות, לעיתים ימים ספורים).","תחושת ריקנות כרונית.","כעס עז ולא הולם, או קושי לשלוט בכעס.","מחשבות פרנואידיות חולפות בזמן לחץ, או תסמינים דיסוציאטיביים חמורים."],
+dur:"מתחילת הבגרות, דפוס יציב",n:"5 מתוך 9",sp:"",
+dd:["bp2","mdd","ptsd","npd","adhd","שינוי אישיות עקב מצב רפואי"],
+tip:"תנודות מצב הרוח ב-BPD נמשכות שעות ומגיבות לאירועים בין-אישיים. בהפרעה דו-קוטבית הן נמשכות ימים עד שבועות, ולעיתים בלי טריגר.",
+vig:"אישה בת 23 הגיעה למיון אחרי שחתכה את ידיה כשבן הזוג לא ענה לטלפון. יש לה היסטוריה של פגיעה עצמית מגיל 15, מערכות יחסים סוערות שבהן ״מעריצה ואז שונאת״, תחושת ריקנות, התקפי זעם ומצבי רוח שמשתנים כמה פעמים ביום.",
+kw:["5|חמישה","נטישה","יחסים","זהות","אימפולסיב","אובדנ|פגיעה עצמית","רגשי|מצב רוח","ריקנות","כעס","פרנואיד|דיסוציא"]},
+
+{id:"aspd",he:"הפרעת אישיות אנטיסוציאלית",en:"Antisocial Personality Disorder",cat:"הפרעות אישיות",f:"c",al:["אנטיסוציאלית","אישיות אנטיסוציאלית","פסיכופתיה","סוציופתיה","aspd","antisocial"],
+sum:"דפוס נרחב של התעלמות מזכויות אחרים ופגיעה בהן מגיל 15, באדם בן 18 לפחות עם היסטוריה של הפרעת התנהגות.",
+cr:["דפוס נרחב של התעלמות מזכויות אחרים ופגיעה בהן, מאז גיל 15, עם שלושה מאפיינים לפחות מתוך שבעה: אי-ציות לחוק; רמאות ושקרים; אימפולסיביות וחוסר תכנון; רגזנות ותוקפנות; התעלמות פזיזה מביטחון עצמי ושל אחרים; חוסר אחריות עקבי; חוסר חרטה.","גיל 18 לפחות.","עדות להפרעת התנהגות עם הופעה לפני גיל 15.","אינה מופיעה רק במהלך סכיזופרניה או הפרעה דו-קוטבית."],
+dur:"מגיל 15; גיל 18 לפחות",n:"3 מתוך 7",sp:"",
+dd:["cd","npd","bpd","aud","bp1"],
+tip:"בלי היסטוריה של הפרעת התנהגות לפני גיל 15 לא ניתן לאבחן אנטיסוציאלית, גם אם ההתנהגות הנוכחית מתאימה.",
+vig:"גבר בן 30 עם עבר פלילי של הונאות וקטטות, שמחליף עבודות בתדירות גבוהה, לא משלם מזונות ומספר בשלווה כיצד ״עקץ״ אנשים. כבר בגיל 12 נתפס בגניבות והצית פח אשפה בבית הספר.",
+kw:["15","18","3|שלושה","חוק","רמאות|שקר","אימפולסיב","תוקפנ","אחריות","חרטה","הפרעת התנהגות"]},
+
+{id:"npd",he:"הפרעת אישיות נרקיסיסטית",en:"Narcissistic Personality Disorder",cat:"הפרעות אישיות",f:"c",al:["נרקיסיסטית","אישיות נרקיסיסטית","נרקיסיזם","npd","narcissistic"],
+sum:"דפוס נרחב של גרנדיוזיות, צורך בהערצה וחוסר אמפתיה, מתחילת הבגרות.",
+cr:["דפוס נרחב, מתחילת הבגרות ובמגוון הקשרים, עם חמישה מאפיינים לפחות מתוך תשעה:","תחושה גרנדיוזית של חשיבות עצמית; עיסוק בפנטזיות על הצלחה, כוח, יופי או אהבה אידיאלית בלתי מוגבלים; אמונה שהוא מיוחד ויכול להיות מובן רק על ידי אנשים או מוסדות מיוחדים.","צורך מופרז בהערצה; תחושת זכאות; ניצול של אחרים ביחסים.","חוסר אמפתיה; קנאה באחרים או אמונה שאחרים מקנאים בו; התנהגות יהירה ומתנשאת."],
+dur:"מתחילת הבגרות, דפוס יציב",n:"5 מתוך 9",sp:"",
+dd:["bpd","aspd","bp1","הפרעות מושרות חומר"],
+tip:"מאחורי הגרנדיוזיות יש לעיתים קרובות דימוי עצמי פגיע. ביקורת עלולה לעורר זעם או דיכאון, ופגיעה נרקיסיסטית היא רגע של סיכון.",
+vig:"עורך דין בן 45 מגיע לטיפול ״כי אשתו התעקשה״. הוא מסביר שרוב העמיתים ״בינוניים ומקנאים בו״, מצפה ליחס מיוחד בכל מקום, מנצל קשרים בלי היסוס ולא מבין מדוע אשתו נפגעת.",
+kw:["5|חמישה","גרנדיוז","הערצה","זכאות","ניצול","אמפתיה","קנאה","מיוחד","יהיר"]},
+
+{id:"avpd",he:"הפרעת אישיות נמנעת",en:"Avoidant Personality Disorder",cat:"הפרעות אישיות",f:"c",al:["נמנעת","אישיות נמנעת","הפרעת אישיות נמנעת","avpd","avoidant personality"],
+sum:"דפוס נרחב של עכבה חברתית, תחושת חוסר מסוגלות ורגישות-יתר להערכה שלילית.",
+cr:["דפוס נרחב, מתחילת הבגרות, עם ארבעה מאפיינים לפחות מתוך שבעה:","נמנע מעיסוקים הכוללים מגע בין-אישי משמעותי מחשש לביקורת או לדחייה; לא מוכן להתקשר עם אנשים אלא אם בטוח שיחבבו אותו; מאופק ביחסים קרובים מחשש לבושה או ללעג.","עסוק בחשש מביקורת או מדחייה במצבים חברתיים; מעוכב במצבים חדשים בגלל תחושת חוסר מסוגלות.","רואה את עצמו כחסר כישורים חברתיים, לא מושך או נחות; נרתע במיוחד מלקחת סיכונים אישיים או לנסות פעילויות חדשות מחשש למבוכה."],
+dur:"מתחילת הבגרות",n:"4 מתוך 7",sp:"",
+dd:["social","stpd","asd","ptsd"],
+tip:"בניגוד לאישיות סכיזואידית, האדם רוצה קשרים אבל מפחד מדחייה.",
+vig:"גבר בן 30 שתמיד חלם על זוגיות אבל כמעט לא יצא לדייטים, כי ״ממילא יגלו כמה אני משעמם״. בעבודה סירב לקידום שכלל ניהול צוות. יש לו חבר אחד מהילדות, ורק איתו הוא מרגיש בטוח.",
+kw:["4|ארבעה","ביקורת|דחייה","נמנע","נחות|חוסר מסוגלות","מבוכה|בושה"]},
+
+{id:"stpd",he:"הפרעת אישיות סכיזוטיפלית",en:"Schizotypal Personality Disorder",cat:"הפרעות אישיות",f:"r",al:["סכיזוטיפלית","סכיזוטיפית","אישיות סכיזוטיפלית","schizotypal"],
+sum:"דפוס של קושי ביחסים קרובים, יחד עם עיוותים קוגניטיביים ותפיסתיים והתנהגות מוזרה, בלי פסיכוזה מלאה.",
+cr:["דפוס נרחב, מתחילת הבגרות, עם חמישה מאפיינים לפחות מתוך תשעה:","רעיונות יחס (לא ברמה של דלוזיה); אמונות מוזרות או חשיבה מאגית שמשפיעות על ההתנהגות; חוויות תפיסתיות חריגות; חשיבה ודיבור מוזרים (מעורפלים, מטפוריים מאוד).","חשדנות או רעיונות פרנואידיים; רגש מצומצם או לא הולם; התנהגות או הופעה מוזרות.","היעדר חברים קרובים מלבד קרובי משפחה מדרגה ראשונה; חרדה חברתית מופרזת שאינה פוחתת עם ההיכרות ונובעת מחששות פרנואידיים.","לא מופיע רק במהלך סכיזופרניה, הפרעת מצב רוח עם פסיכוזה או אוטיזם."],
+dur:"מתחילת הבגרות",n:"5 מתוך 9",sp:"",
+dd:["scz","delus","asd","avpd"],
+tip:"ב-DSM-5 היא מופיעה גם בפרק ספקטרום הסכיזופרניה. היא קשורה גנטית לסכיזופרניה.",
+vig:"גבר בן 27, לבוש באופן חריג, מאמין שהוא יכול לחוש מה אנשים חושבים ושצבע מסוים במכוניות ״מסמן לו משהו״. אין לו חברים, הוא מדבר בצורה מעורפלת ומשונה ונשאר חשדן גם כלפי עמיתים שמכיר שנים. אין הזיות מלאות או דלוזיות מקובעות.",
+kw:["5|חמישה","יחס","מאגי|מוזר","תפיסתי","חשדנ|פרנואיד","חברים","חרדה חברתית"]},
+
+{id:"ssd",he:"הפרעת תסמין סומטי",en:"Somatic Symptom Disorder",cat:"תסמינים סומטיים",f:"c",al:["תסמין סומטי","הפרעת תסמין סומטי","סומטיזציה","somatic symptom","somatic symptom disorder"],
+sum:"תסמין גופני מטריד, יחד עם מחשבות, רגשות או התנהגויות מופרזים סביבו. התסמין לא חייב להיות בלתי מוסבר רפואית.",
+cr:["תסמין גופני אחד או יותר שגורם למצוקה או משבש את חיי היומיום.","מחשבות, רגשות או התנהגויות מופרזים הקשורים לתסמין, באחד לפחות מאלה: מחשבות לא פרופורציונליות ומתמשכות על חומרת התסמין; רמת חרדה גבוהה ומתמשכת לגבי הבריאות או התסמין; זמן ואנרגיה מופרזים שמוקדשים לתסמין.","התסמינות מתמשכת, בדרך כלל יותר משישה חודשים (גם אם תסמין מסוים משתנה)."],
+dur:"בדרך כלל 6 חודשים",n:"1 מתוך 3 (תגובה מופרזת)",sp:"עם כאב בולט; מתמשך; חומרה (קלה, בינונית, חמורה).",
+dd:["iad","fnd","panic","mdd","gad","factitious"],
+tip:"השינוי המרכזי ב-DSM-5: אין דרישה שהתסמין יהיה ״בלתי מוסבר רפואית״. המוקד הוא התגובה המופרזת.",
+vig:"אישה בת 46 עם כאבי גב כרוניים שאובחנו כקלים. היא משוכנעת שמדובר במשהו חמור, מבקרת אצל רופאים כמה פעמים בחודש, הפסיקה לעבוד ומקדישה את רוב היום לבדיקה ולחיפוש מידע. זה נמשך שנתיים.",
+kw:["גופני","מחשבות","חרדה","זמן|אנרגיה","מופרז","6|שישה"]},
+
+{id:"iad",he:"הפרעת חרדת מחלה",en:"Illness Anxiety Disorder",cat:"תסמינים סומטיים",f:"c",al:["חרדת מחלה","הפרעת חרדת מחלה","היפוכונדריה","היפוכונדר","illness anxiety","hypochondriasis"],
+sum:"עיסוק בחשש שיש או שתהיה מחלה קשה, כשהתסמינים הגופניים נעדרים או קלים.",
+cr:["עיסוק בכך שיש לאדם, או שתהיה לו, מחלה קשה.","תסמינים גופניים נעדרים או קלים מאוד; אם יש מצב רפואי או סיכון גבוה, העיסוק מופרז בבירור.","רמת חרדה גבוהה לגבי הבריאות, והאדם נבהל בקלות מכל מידע על בריאותו.","התנהגויות מופרזות הקשורות לבריאות (בדיקות חוזרות של הגוף) או הימנעות לא-מסתגלת (מרופאים ומבתי חולים).","שישה חודשים לפחות (המחלה המדאיגה יכולה להשתנות).","לא מוסבר טוב יותר על ידי הפרעה אחרת."],
+dur:"6 חודשים",n:"",sp:"סוג מחפש טיפול; סוג נמנע מטיפול.",
+dd:["ssd","gad","ocd","panic","delus"],
+tip:"ההבדל מהפרעת תסמין סומטי: כאן המוקד הוא החרדה מלהיות חולה, ולא תסמין גופני מטריד.",
+vig:"גבר בן 35 בטוח כבר שנה שיש לו גידול במוח, למרות שאין לו תסמינים ממשיים. הוא ביצע שלוש בדיקות הדמיה תקינות, אבל ההרגעה מחזיקה כמה ימים בלבד. הוא קורא על המחלה כל לילה.",
+kw:["מחלה קשה","תסמינים|קלים|נעדרים","חרדה","בדיקות|הימנעות","6|שישה"]},
+
+{id:"fnd",he:"הפרעת תסמין נוירולוגי תפקודי (קונברסיה)",en:"Functional Neurological Symptom Disorder (Conversion Disorder)",cat:"תסמינים סומטיים",f:"r",al:["קונברסיה","הפרעת קונברסיה","תפקודי","תסמין נוירולוגי תפקודי","הפרעת המרה","conversion","fnd","functional neurological"],
+sum:"תסמין מוטורי או תחושתי שאינו תואם מצב נוירולוגי מוכר, לפי ממצאים חיוביים בבדיקה.",
+cr:["תסמין אחד או יותר של שינוי בתפקוד מוטורי או תחושתי רצוני.","ממצאים קליניים מראים חוסר התאמה בין התסמין לבין מצבים נוירולוגיים או רפואיים מוכרים.","התסמין לא מוסבר טוב יותר על ידי הפרעה רפואית או נפשית אחרת.","מצוקה או פגיעה בתפקוד, או צורך בהערכה רפואית."],
+dur:"",n:"",sp:"סוג התסמין: חולשה או שיתוק; תנועות לא תקינות; קשיי בליעה; דיבור; התקפים לא-אפילפטיים; הרדמה או אובדן תחושה; ראייה, שמיעה או ריח; מעורב. חריף (פחות מ-6 חודשים) או מתמשך; עם או בלי גורם דחק פסיכולוגי.",
+dd:["ssd","factitious","מחלה נוירולוגית (טרשת נפוצה, אפילפסיה)","did"],
+tip:"האבחנה מבוססת על ממצאים חיוביים (למשל סימן הובר, התקף עם עיניים עצומות), ולא רק על שלילה. אין צורך בגורם פסיכולוגי מזוהה.",
+vig:"אישה בת 28 פיתחה חולשה ברגל ימין יום אחרי ויכוח קשה. בבדיקה הנוירולוגית יש סימן הובר חיובי ודפוס חולשה שאינו מתאים לפגיעה עצבית. MRI תקין. היא אינה מזייפת ומודאגת מאוד.",
+kw:["מוטורי|תחושתי","חוסר התאמה","נוירולוגי","ממצאים|הובר","מצוקה"]},
+
+{id:"factitious",he:"הפרעה בדויה (Factitious)",en:"Factitious Disorder",cat:"תסמינים סומטיים",f:"r",al:["הפרעה בדויה","בדויה","מינכהאוזן","מינכהאוזן","factitious","munchausen"],
+sum:"זיוף או גרימה של תסמינים או מחלה תוך הטעיה, גם ללא תגמול חיצוני ברור.",
+cr:["זיוף של סימנים או תסמינים גופניים או נפשיים, או גרימה של פציעה או מחלה, בהקשר של הטעיה מזוהה.","האדם מציג את עצמו לאחרים כחולה, פגוע או פצוע.","ההתנהגות המטעה ניכרת גם בהיעדר תגמול חיצוני ברור.","לא מוסבר טוב יותר על ידי הפרעה אחרת, כמו הפרעה דלוזיונלית."],
+dur:"",n:"",sp:"כלפי העצמי, או כלפי אחר (בעבר: מינכהאוזן על ידי שליח), ואז האבחנה ניתנת למבצע ולא לקורבן. אפיזודה בודדת או חוזרת.",
+dd:["ssd","fnd","התחזות (Malingering)"],
+tip:"ב״התחזות״ (Malingering) יש תמריץ חיצוני (כסף, פטור, תרופות), והיא אינה הפרעה נפשית אלא ״מצב לתשומת לב קלינית״.",
+vig:"אחות בת 31 מאושפזת בפעם הרביעית השנה בגלל ירידות סוכר בלתי מוסברות. בבדיקות נמצא אינסולין חיצוני בדם, אף שאינה סוכרתית. אין לה תביעת ביטוח או רווח כספי, והיא מבקשת בדיקות נוספות.",
+kw:["זיוף|גרימה","הטעיה","חולה","תגמול חיצוני|תמריץ"]},
+
+{id:"did",he:"הפרעת זהות דיסוציאטיבית",en:"Dissociative Identity Disorder",cat:"דיסוציאטיביות",f:"r",al:["זהות דיסוציאטיבית","הפרעת זהות דיסוציאטיבית","פיצול אישיות","אישיות מרובה","did","dissociative identity"],
+sum:"שני מצבי אישיות מובחנים או יותר, עם פערי זיכרון חוזרים שחורגים משכחה רגילה.",
+cr:["שיבוש בזהות הכולל שני מצבי אישיות מובחנים או יותר (בתרבויות מסוימות מתואר כחוויית דיבוק), עם אי-רציפות בתחושת העצמי והסוכנות ושינויים ברגש, בהתנהגות, בזיכרון, בתפיסה או בקוגניציה.","פערים חוזרים בזיכרון לאירועים יומיומיים, למידע אישי חשוב או לאירועים טראומטיים, שאינם תואמים שכחה רגילה.","מצוקה או פגיעה בתפקוד.","אינו חלק מנוהג תרבותי או דתי מקובל; בילדים אינו מוסבר על ידי חבר דמיוני או משחק.","לא מיוחס לחומר (״בלאקאאוט״ באלכוהול) או למצב רפואי (פרכוסים)."],
+dur:"",n:"",sp:"",
+dd:["ptsd","bpd","dpdr","factitious","אפילפסיה"],
+tip:"לרוב קשורה לטראומה מוקדמת וחמורה. מטופלים רבים מגיעים עם תלונות אחרות (דיכאון, ״קולות״ פנימיים) ולא מספרים על פערי הזיכרון.",
+vig:"אישה בת 33 מוצאת בארון בגדים שאינה זוכרת שקנתה, אנשים פונים אליה בשם אחר, ובן זוגה מתאר ״גרסה ילדותית״ שלה שמופיעה בלחץ. יש פערי זיכרון של שעות. בילדותה עברה התעללות קשה.",
+kw:["מצבי אישיות|זהות","פערים|זיכרון","שכחה","מצוקה","תרבות"]},
+
+{id:"dpdr",he:"הפרעת דה-פרסונליזציה / דה-ריאליזציה",en:"Depersonalization/Derealization Disorder",cat:"דיסוציאטיביות",f:"r",al:["דה פרסונליזציה","דה ריאליזציה","דפרסונליזציה","דריאליזציה","depersonalization","derealization"],
+sum:"חוויות מתמשכות של ניתוק מהעצמי או מהסביבה, עם בדיקת מציאות תקינה.",
+cr:["חוויות מתמשכות או חוזרות של דה-פרסונליזציה (ניתוק מהמחשבות, מהגוף או מהפעולות, כמו צופה מבחוץ) ו/או דה-ריאליזציה (הסביבה נחווית כחלומית, מעורפלת או לא אמיתית).","בזמן החוויות בדיקת המציאות תקינה: האדם יודע שזו תחושה.","מצוקה או פגיעה בתפקוד.","לא מיוחס לחומר (קנאביס, הלוצינוגנים) או למצב רפואי (אפילפסיה).","לא מוסבר טוב יותר על ידי הפרעה אחרת (פאניקה, PTSD, דיכאון, סכיזופרניה)."],
+dur:"",n:"",sp:"",
+dd:["panic","ptsd","scz","mdd","שימוש בחומרים"],
+tip:"בדקו תמיד שימוש בקנאביס. תחושות אלה יכולות להתחיל אחרי ״טריפ רע״ ולהימשך זמן רב.",
+vig:"סטודנט בן 22 מתאר שכבר חצי שנה הוא מרגיש כאילו הוא ״צופה בעצמו מבחוץ, כמו בסרט״ והעולם ״מאחורי זכוכית״. הוא יודע שזו רק תחושה ושהעולם אמיתי. אין שימוש בחומרים, ובדיקות נוירולוגיות תקינות.",
+kw:["ניתוק","מבחוץ|צופה","חלומי|לא אמיתי","בדיקת מציאות","חומר"]},
+
+{id:"delirium",he:"דליריום",en:"Delirium",cat:"נוירו-קוגניטיביות",f:"r",al:["דליריום","בלבול חריף","delirium"],
+sum:"הפרעה חריפה ותנודתית בקשב ובמודעות שנגרמת ממצב רפואי, מחומר או מתרופה. מצב חירום רפואי.",
+cr:["A. הפרעה בקשב (יכולת למקד, לשמור ולהעביר קשב) ובמודעות (התמצאות בסביבה).","B. התפתחות בזמן קצר (שעות עד ימים), שינוי ברור ממצב הבסיס, ונטייה לתנודות בחומרה במהלך היממה.","C. הפרעה קוגניטיבית נוספת: זיכרון, התמצאות, שפה, יכולת חזותית-מרחבית או תפיסה.","D. לא מוסבר טוב יותר על ידי הפרעה נוירו-קוגניטיבית קיימת, ולא מתרחש בירידה חמורה בעירנות כמו תרדמת.","E. עדות מהאנמנזה, מהבדיקה או מהמעבדה לכך שזו תוצאה פיזיולוגית ישירה של מצב רפואי, הרעלה או גמילה מחומר, תרופה, או שילוב של גורמים."],
+dur:"שעות עד ימים, תנודתי",n:"",sp:"סוג: הרעלה מחומר; גמילה מחומר; מושרה תרופה; עקב מצב רפואי; אטיולוגיות מרובות. חריף או מתמשך. היפראקטיבי, היפואקטיבי או מעורב.",
+dd:["ncd","brief","scz","mdd","catatonia"],
+tip:"בקשיש שמגיע עם ״פסיכוזה חדשה״ או ״דיכאון״ שלילת דליריום היא בראש סדר העדיפויות: זיהום בדרכי השתן, תרופות אנטיכולינרגיות, התייבשות, הפרעות מלחים. דליריום היפואקטיבי מאובחן בטעות כדיכאון.",
+vig:"אישה בת 82, שעד לפני שלושה ימים הייתה עצמאית, מבולבלת, לא מתמצאת בזמן ורואה ילדים בחדר. בבוקר היא צלולה יחסית ובערב מבולבלת מאוד. יש לה חום וזיהום בדרכי השתן.",
+kw:["קשב","מודעות","חריף|קצר|שעות|ימים","תנודתי|תנודות","קוגניטיבי","רפואי|חומר|תרופה"]},
+
+{id:"ncd",he:"הפרעה נוירו-קוגניטיבית מז׳ורית (דמנציה)",en:"Major Neurocognitive Disorder",cat:"נוירו-קוגניטיביות",f:"r",al:["דמנציה","שיטיון","נוירו קוגניטיבית","הפרעה נוירו קוגניטיבית","אלצהיימר","major neurocognitive","dementia"],
+sum:"ירידה קוגניטיבית משמעותית מרמה קודמת, שפוגעת בעצמאות בפעולות היומיום.",
+cr:["ירידה קוגניטיבית משמעותית מרמה קודמת בתחום אחד או יותר: קשב מורכב; תפקודים ניהוליים; למידה וזיכרון; שפה; תפיסה ומוטוריקה; קוגניציה חברתית.","העדות מבוססת גם על דאגה של האדם, של מקור מידע או של הקלינאי, וגם על ליקוי מתועד במבחן נוירופסיכולוגי סטנדרטי או בהערכה קלינית מובנית.","הליקוי פוגע בעצמאות בפעולות היומיום (לפחות פעולות מורכבות כמו ניהול כספים ותרופות).","לא מתרחש רק בהקשר של דליריום.","לא מוסבר טוב יותר על ידי הפרעה נפשית אחרת (דיכאון מז׳ורי, סכיזופרניה)."],
+dur:"הדרגתי, מתמשך",n:"",sp:"אטיולוגיה: אלצהיימר; פרונטו-טמפורלית; גופי לוי; וסקולרית; פגיעת ראש; חומרים או תרופות; HIV; פריון; פרקינסון; הנטינגטון ועוד. עם או בלי הפרעה התנהגותית. חומרה: קלה, בינונית, חמורה. ״הפרעה נוירו-קוגניטיבית מינורית״: ירידה מתונה ללא פגיעה בעצמאות.",
+dd:["delirium","mdd","הזדקנות נורמלית","הפרעה נוירו-קוגניטיבית מינורית"],
+tip:"דיכאון בקשישים יכול להיראות כמו דמנציה (״פסאודו-דמנציה״): התחלה מהירה יותר, תשובות של ״לא יודע״ ומודעות גבוהה לקשיים.",
+vig:"גבר בן 76 שוכח שיחות שהתקיימו לפני שעה, הלך לאיבוד פעמיים בשכונה מוכרת והפסיק לנהל את חשבון הבנק. המצב הולך ומחמיר בהדרגה כבר שנתיים. ב-MoCA קיבל 17, ואין סימני בלבול חריף.",
+kw:["ירידה","תחום|תחומים","זיכרון","מבחן|מתועד","עצמאות|יומיום","דליריום"]},
+
+{id:"insomnia",he:"הפרעת נדודי שינה (אינסומניה)",en:"Insomnia Disorder",cat:"שינה",f:"c",al:["אינסומניה","נדודי שינה","הפרעת נדודי שינה","insomnia"],
+sum:"חוסר שביעות רצון מכמות השינה או מאיכותה, לפחות שלושה לילות בשבוע במשך שלושה חודשים, למרות הזדמנות מספקת לישון.",
+cr:["תלונה על כמות שינה או איכות שינה, עם קושי להירדם, קושי לשמור על רצף שינה, או יקיצה מוקדמת בלי יכולת לחזור לישון.","מצוקה או פגיעה בתפקוד היומי.","לפחות שלושה לילות בשבוע.","לפחות שלושה חודשים.","למרות הזדמנות מספקת לשינה.","לא מוסבר טוב יותר על ידי הפרעת שינה אחרת (דום נשימה, הפרעת מקצב) ולא מיוחס לחומר.","הפרעות נפשיות או מצבים רפואיים נלווים אינם מסבירים את התלונה במלואה."],
+dur:"3 חודשים, 3 לילות בשבוע",n:"",sp:"עם הפרעה נפשית נלווית; עם מצב רפואי נלווה; עם הפרעת שינה אחרת. אפיזודית (חודש עד שלושה), מתמשכת (יותר משלושה חודשים), חוזרת.",
+dd:["mdd","gad","aud","דום נשימה בשינה","תסמונת רגליים חסרות מנוחה"],
+tip:"אפשר לאבחן אינסומניה יחד עם דיכאון או חרדה כשהשינה היא מוקד קליני עצמאי. שאלו תמיד על אלכוהול וקפאין.",
+vig:"מורה בת 44 מתקשה להירדם ומתעוררת פעמים רבות בלילה כמעט כל לילה כבר חצי שנה, ומרגישה מותשת בעבודה. אין לה דיכאון או חרדה משמעותיים, היא לא שותה אלכוהול ובן זוגה לא מתאר נחירות או הפסקות נשימה.",
+kw:["להירדם|רצף|יקיצה","3|שלושה","לילות","חודשים","הזדמנות","תפקוד|מצוקה","הפרעת שינה אחרת|דום נשימה"]},
+{id:"ppd",he:"הפרעת אישיות פרנואידית",en:"Paranoid Personality Disorder",cat:"הפרעות אישיות",f:"r",al:["פרנואידית","אישיות פרנואידית","הפרעת אישיות פרנואידית","paranoid personality"],
+sum:"חשדנות וחוסר אמון נרחבים באחרים, שכוונותיהם מתפרשות כזדוניות, מתחילת הבגרות.",
+cr:["דפוס נרחב, מתחילת הבגרות ובמגוון הקשרים, עם ארבעה מאפיינים לפחות מתוך שבעה:","חושד ללא בסיס מספיק שאחרים מנצלים, פוגעים או מרמים אותו; עסוק בספקות לא מוצדקים לגבי נאמנות של חברים ועמיתים.","נרתע מלשתף אחרים מחשש שהמידע ישמש נגדו; קורא משמעויות משפילות או מאיימות בהערות או באירועים תמימים.","נוטר טינה לאורך זמן ואינו סולח על עלבונות; רואה התקפות על אופיו שאחרים אינם רואים, ומגיב מהר בכעס או בהתקפת נגד.","חושד שוב ושוב, ללא הצדקה, בנאמנות המינית של בן או בת הזוג.","לא מופיע רק במהלך סכיזופרניה, הפרעת מצב רוח עם פסיכוזה או הפרעה פסיכוטית אחרת."],
+dur:"מתחילת הבגרות",n:"4 מתוך 7",sp:"",dd:["delus","scz","stpd","bpd"],
+tip:"ההבדל מהפרעה דלוזיונלית: החשדנות אינה מקובעת ברמה של דלוזיה, והיא כללית ולא סביב נושא אחד.",
+vig:"גבר בן 48 עבר חמישה מקומות עבודה, כי בכל אחד היה בטוח שהעמיתים ״זוממים נגדו״. הוא לא מספר לאף אחד דבר אישי, זוכר כל עלבון שנים, ומפרש מחמאה מהמנהלת כניסיון לעקוץ. אין הזיות ואין דלוזיות מקובעות.",
+kw:["4|ארבעה","חשד","אמון|נאמנות","טינה|עלבון","משמעות|מאיים","פסיכוט"]},
+
+{id:"szpd",he:"הפרעת אישיות סכיזואידית",en:"Schizoid Personality Disorder",cat:"הפרעות אישיות",f:"r",al:["סכיזואידית","אישיות סכיזואידית","הפרעת אישיות סכיזואידית","schizoid"],
+sum:"ניתוק מקשרים חברתיים וטווח מצומצם של ביטוי רגשי, בלי רצון בקרבה.",
+cr:["דפוס נרחב, מתחילת הבגרות, עם ארבעה מאפיינים לפחות מתוך שבעה:","אינו רוצה ואינו נהנה מקשרים קרובים, כולל במשפחה; בוחר כמעט תמיד בפעילויות לבד.","עניין מועט, אם בכלל, בחוויות מיניות עם אדם אחר; נהנה מפעילויות מעטות, אם בכלל.","אין לו חברים קרובים מלבד קרובי משפחה מדרגה ראשונה; אדיש לשבח ולביקורת.","קרירות רגשית, ניתוק או רגש שטוח.","לא מופיע רק במהלך סכיזופרניה, הפרעת מצב רוח עם פסיכוזה או אוטיזם."],
+dur:"מתחילת הבגרות",n:"4 מתוך 7",sp:"",dd:["avpd","stpd","asd","scz"],
+tip:"בניגוד לאישיות נמנעת, האדם אינו רוצה קשרים ואינו סובל מהיעדרם. בניגוד לסכיזוטיפלית, אין עיוותים תפיסתיים או חשיבה מוזרה.",
+vig:"גבר בן 40, מתכנת שעובד מהבית, גר לבד, אין לו חברים ואינו מעוניין בזוגיות. הוא פנה רק בגלל לחץ של אחותו. הוא אדיש למחמאות ולביקורת ואינו מרגיש בודד. אין חשיבה מוזרה או חוויות תפיסתיות חריגות.",
+kw:["4|ארבעה","קשרים|קרובים","לבד","אדיש|שבח|ביקורת","רגש|קרירות|שטוח"]},
+
+{id:"hpd",he:"הפרעת אישיות היסטריונית",en:"Histrionic Personality Disorder",cat:"הפרעות אישיות",f:"r",al:["היסטריונית","אישיות היסטריונית","הפרעת אישיות היסטריונית","histrionic"],
+sum:"רגשיות מופרזת וחיפוש נרחב של תשומת לב, מתחילת הבגרות.",
+cr:["דפוס נרחב, מתחילת הבגרות, עם חמישה מאפיינים לפחות מתוך שמונה:","אי-נוחות כשאינו במרכז תשומת הלב; התנהגות מפתה או פרובוקטיבית מינית שאינה הולמת את המצב.","רגשות שטחיים שמשתנים במהירות; שימוש עקבי במראה החיצוני כדי למשוך תשומת לב.","דיבור שמבוסס על רושם כללי וחסר פרטים; דרמטיות ותיאטרליות בביטוי הרגש.","מושפע בקלות מאחרים או מנסיבות; תופס קשרים כאינטימיים יותר ממה שהם באמת."],
+dur:"מתחילת הבגרות",n:"5 מתוך 8",sp:"",dd:["bpd","npd","dpd","ssd"],
+tip:"בהיסטריונית, תשומת הלב היא המטרה. ב-BPD יש בנוסף ריקנות, פגיעה עצמית וחוסר יציבות בזהות. בנרקיסיסטית מחפשים הערצה לגדולה.",
+vig:"אישה בת 32 נכנסת לחדר בתלבושת בולטת, מחמיאה לבודק באופן מפתה, ומתארת את סוף השבוע כ״הכי מדהים בעולם״ בלי פרטים. היא נעלבת כשהשיחה עוברת לאחרים, ומספרת על ״חברה הכי קרובה״ שפגשה פעמיים.",
+kw:["5|חמישה","תשומת לב|מרכז","מפתה|פרובוקטיב","שטחי","מראה","דרמטי|תיאטרלי","מושפע|השפעה","אינטימי"]},
+
+{id:"dpd",he:"הפרעת אישיות תלותית",en:"Dependent Personality Disorder",cat:"הפרעות אישיות",f:"r",al:["תלותית","אישיות תלותית","הפרעת אישיות תלותית","dependent personality"],
+sum:"צורך נרחב ומופרז שיטפלו בו, שמוביל להתנהגות כנועה ונצמדת ולפחד מפרידה.",
+cr:["דפוס נרחב, מתחילת הבגרות, עם חמישה מאפיינים לפחות מתוך שמונה:","קושי לקבל החלטות יומיומיות בלי הרבה עצות והרגעה; צורך שאחרים ייקחו אחריות על תחומים מרכזיים בחייו.","קושי להביע אי-הסכמה מחשש לאבד תמיכה; קושי ליזום פרויקטים לבד בגלל חוסר ביטחון ביכולותיו.","מאמצים מופרזים לקבל תמיכה, עד כדי התנדבות לדברים לא נעימים.","אי-נוחות או חוסר אונים כשהוא לבד, מפחד שלא יוכל לטפל בעצמו.","כשקשר קרוב מסתיים, מחפש בדחיפות קשר חדש; עיסוק לא מציאותי בפחד שיישאר לבד לטפל בעצמו."],
+dur:"מתחילת הבגרות",n:"5 מתוך 8",sp:"",dd:["bpd","avpd","hpd","agora"],
+tip:"ב-BPD התגובה לנטישה היא זעם וריקנות. בתלותית היא כניעה וחיפוש מהיר של דמות מטפלת חדשה.",
+vig:"אישה בת 36 לא מחליטה מה ללבוש או מה לבשל בלי להתקשר לאמה או לבעלה. היא מסכימה לכל דבר כדי שלא יכעסו עליה, ואינה מסוגלת להישאר לבד בבית לילה אחד. כשנפרדה מבן זוג קודם, נכנסה לקשר חדש תוך שבועיים.",
+kw:["5|חמישה","החלטות|עצות","אחריות","אי הסכמה","לבד","קשר חדש","כניע|תמיכה"]},
+
+{id:"ocpd",he:"הפרעת אישיות אובססיבית-כפייתית",en:"Obsessive-Compulsive Personality Disorder",cat:"הפרעות אישיות",f:"c",al:["אישיות אובססיבית","אישיות כפייתית","אישיות אובססיבית כפייתית","הפרעת אישיות אובססיבית כפייתית","ocpd"],
+sum:"עיסוק נרחב בסדר, בשלמות ובשליטה, על חשבון גמישות, פתיחות ויעילות.",
+cr:["דפוס נרחב, מתחילת הבגרות, עם ארבעה מאפיינים לפחות מתוך שמונה:","עיסוק בפרטים, בכללים, ברשימות ובסדר, עד שעיקר הפעילות הולך לאיבוד; פרפקציוניזם שמפריע לסיים משימות.","מסירות מופרזת לעבודה על חשבון פנאי וחברויות; מצפוניות ונוקשות מופרזות בענייני מוסר וערכים.","קושי להיפטר מחפצים בלויים וחסרי ערך, גם כשאין להם ערך רגשי; חוסר נכונות להאציל משימות אלא אם יבוצעו בדיוק בדרכו.","קמצנות כלפי עצמו וכלפי אחרים; נוקשות ועקשנות."],
+dur:"מתחילת הבגרות",n:"4 מתוך 8",sp:"",dd:["ocd","hoard","npd","asd"],
+tip:"ב-OCD יש אובססיות וטקסים שנחווים כזרים ולא רצויים (אגו-דיסטוניים). ב-OCPD הדפוס נחווה כחלק מהאישיות (אגו-סינטוני), והאדם רואה בו ״הדרך הנכונה״. שתי ההפרעות יכולות להתקיים יחד.",
+vig:"מנהל בן 44 עובד 70 שעות בשבוע, לא מאציל משימות כי ״אף אחד לא יעשה את זה כמו שצריך״, מגיש פרויקטים באיחור כי הוא מתקן עוד פרטים, ומתעקש על תקציב משפחתי נוקשה. אין לו מחשבות חודרניות או טקסים, והוא רואה בהתנהגותו מעלה.",
+kw:["4|ארבעה","פרטים|כללים|סדר","פרפקציוניזם|שלמות","עבודה","נוקשות|עקשנות","האציל","קמצנ"]},
+
+{id:"trich",he:"טריכוטילומניה (תלישת שיער)",en:"Trichotillomania (Hair-Pulling Disorder)",cat:"טורדני-כפייתי ונלוות",f:"r",al:["טריכוטילומניה","תלישת שיער","trichotillomania","hair pulling"],
+sum:"תלישה חוזרת של שיער שגורמת לאובדן שיער, למרות ניסיונות להפסיק.",
+cr:["תלישה חוזרת של שיער, שמובילה לאובדן שיער.","ניסיונות חוזרים להפחית את התלישה או להפסיק אותה.","מצוקה או פגיעה בתפקוד (כולל בושה והימנעות).","לא מיוחס למצב רפואי (כמו מחלת עור).","לא מוסבר טוב יותר על ידי הפרעה אחרת (למשל ניסיון לתקן פגם נתפס ב-BDD)."],
+dur:"",n:"",sp:"",dd:["exc","ocd","bdd","מחלת עור או קרחת"],
+tip:"התלישה יכולה להיות אוטומטית (בזמן קריאה או צפייה) או ממוקדת (בתגובה למתח או לדחף). שאלו גם על בליעת שיער, שעלולה לגרום לחסימת מעיים.",
+vig:"תלמידת תיכון בת 15 תולשת שערות מהקודקוד ומהגבות בזמן שיעורי בית, כמעט בלי לשים לב. נוצרו קרחות שהיא מסתירה בכובע. היא ניסתה להפסיק כמה פעמים ולא הצליחה, ומתביישת ללכת לבריכה.",
+kw:["תלישה","אובדן שיער","להפסיק|להפחית","מצוקה","רפואי"]},
+
+{id:"exc",he:"הפרעת קטיפת עור",en:"Excoriation (Skin-Picking) Disorder",cat:"טורדני-כפייתי ונלוות",f:"r",al:["קטיפת עור","הפרעת קטיפת עור","excoriation","skin picking"],
+sum:"קטיפה חוזרת של העור שגורמת לפצעים, למרות ניסיונות להפסיק.",
+cr:["קטיפה חוזרת של העור, שגורמת לנגעים בעור.","ניסיונות חוזרים להפחית את הקטיפה או להפסיק אותה.","מצוקה או פגיעה בתפקוד.","לא מיוחס לחומר (כמו קוקאין, שגורם לתחושת חרקים מתחת לעור) או למצב רפואי (כמו גרדת).","לא מוסבר טוב יותר על ידי הפרעה אחרת (הזיות מישוש בפסיכוזה, ניסיון לתקן פגם ב-BDD, תנועות סטריאוטיפיות)."],
+dur:"",n:"",sp:"",dd:["trich","bdd","ocd","שימוש בסטימולנטים","מחלת עור"],
+tip:"בדקו שימוש בסטימולנטים ובמתאמפטמין, ושאלו על זיהומים בפצעים.",
+vig:"אישה בת 29 קוטפת פצעונים וגלדים בפנים ובזרועות שעה ויותר ביום, עד שנשארות צלקות. היא לובשת שרוולים ארוכים גם בקיץ, ניסתה שוב ושוב להפסיק, ואינה משתמשת בחומרים. רופא עור שלל מחלת עור.",
+kw:["קטיפה","נגעים|פצעים","להפסיק|להפחית","מצוקה","חומר|רפואי"]},
+
+{id:"gamb",he:"הפרעת הימורים",en:"Gambling Disorder",cat:"חומרים והתמכרויות",f:"c",al:["הימורים","הפרעת הימורים","התמכרות להימורים","gambling","gambling disorder"],
+sum:"דפוס הימורים בעייתי וחוזר, עם ארבעה תסמינים לפחות בשנה האחרונה. זו ההתמכרות ההתנהגותית היחידה בפרק ההתמכרויות.",
+cr:["התנהגות הימורים בעייתית, מתמשכת וחוזרת, שמובילה למצוקה או לפגיעה, עם ארבעה תסמינים לפחות מתוך תשעה במהלך 12 חודשים:","צורך להמר בסכומים הולכים וגדלים כדי להשיג את הריגוש; אי-שקט או רגזנות בניסיון לצמצם או להפסיק; ניסיונות חוזרים וכושלים לשלוט בהימורים.","עיסוק רב בהימורים (שחזור, תכנון, השגת כסף); הימור בזמן מצוקה.","חזרה להמר אחרי הפסד כדי ״להחזיר את הכסף״.","שקרים כדי להסתיר את היקף ההימורים; סיכון או אובדן של קשר, עבודה או הזדמנות לימודית; הסתמכות על אחרים לכסף כדי לצאת ממצוקה כלכלית.","לא מוסבר טוב יותר על ידי אפיזודה מאנית."],
+dur:"12 חודשים",n:"4 מתוך 9",sp:"אפיזודית או מתמשכת; רמיסיה מוקדמת או מתמשכת. חומרה: קלה 4 עד 5 תסמינים; בינונית 6 עד 7; חמורה 8 עד 9.",
+dd:["bp1","aud","aspd","mdd"],
+tip:"שיעור האובדנות בהפרעת הימורים גבוה, במיוחד בתקופות של חובות. שאלו תמיד על מחשבות אובדניות.",
+vig:"גבר בן 38 מהמר באפליקציות ספורט. הוא מגדיל סכומים כדי להרגיש ריגוש, חוזר להמר כדי להחזיר הפסדים, שיקר לאשתו על חובות של 200 אלף שקל ולקח הלוואה מאחיו. ניסה להפסיק שלוש פעמים. אין תקופות של מצב רוח מרומם.",
+kw:["4|ארבעה","12","סכומים|ריגוש","להפסיק|לשלוט","להחזיר|הפסד","שקר","כסף|חובות","מאני"]},
+
+{id:"cud",he:"הפרעת שימוש בקנאביס",en:"Cannabis Use Disorder",cat:"חומרים והתמכרויות",f:"c",al:["הפרעת שימוש בקנאביס","התמכרות לקנאביס","cannabis use disorder"],
+sum:"דפוס בעייתי של שימוש בקנאביס, עם שני תסמינים לפחות מתוך 11 בשנה האחרונה, באותו מבנה כמו בשאר החומרים.",
+cr:["דפוס בעייתי של שימוש בקנאביס שמוביל למצוקה או לפגיעה, עם שני תסמינים לפחות מתוך 11 במהלך 12 חודשים.","שליטה לקויה: שימוש מעבר למתוכנן; ניסיונות כושלים להפחית; זמן רב מושקע בשימוש ובהתאוששות; תשוקה.","פגיעה חברתית: כישלון בחובות; המשך השימוש למרות בעיות בין-אישיות; ויתור על פעילויות.","שימוש מסוכן: שימוש במצבים מסוכנים פיזית; המשך השימוש למרות בעיה גופנית או נפשית שהוא מחמיר (כמו חרדה או פסיכוזה).","קריטריונים פרמקולוגיים: סבילות; גמילה (רגזנות, חרדה, הפרעות שינה, ירידה בתיאבון, אי-שקט, מצב רוח ירוד), או שימוש כדי להימנע ממנה."],
+dur:"12 חודשים",n:"2 מתוך 11",sp:"חומרה: קלה 2 עד 3 תסמינים; בינונית 4 עד 5; חמורה 6 ומעלה. רמיסיה מוקדמת או מתמשכת; בסביבה מבוקרת.",
+dd:["aud","gad","mdd","subpsy","adhd"],
+tip:"גמילה מקנאביס מוכרת ב-DSM-5: רגזנות, נדודי שינה וחלומות חיים, ירידה בתיאבון וחרדה. לעיתים קרובות היא מתפרשת בטעות כהפרעת חרדה. בשימוש רפואי לפי מרשם, סבילות וגמילה לבדן אינן נספרות.",
+vig:"סטודנט בן 23 מעשן קנאביס מהבוקר ועד הערב. ניסה להפסיק לפני מבחנים ולא החזיק יותר מיומיים כי היה עצבני ולא ישן. הוא נכשל בשני קורסים, ויתר על הכדורסל וממשיך לעשן למרות התקפי חרדה אחרי שימוש.",
+kw:["2|שניים","11","12","שליטה|להפחית","תשוקה","חובות","סבילות","גמילה"]},
+
+{id:"subpsy",he:"הפרעה פסיכוטית מושרית חומר או תרופה",en:"Substance/Medication-Induced Psychotic Disorder",cat:"ספקטרום הסכיזופרניה ופסיכוזה",f:"c",al:["פסיכוזה מושרית חומר","פסיכוזה מושרית","פסיכוזה מקנאביס","פסיכוזה מסמים","substance induced psychosis","substance induced psychotic disorder"],
+sum:"דלוזיות או הזיות שהתפתחו בזמן שימוש בחומר, בגמילה ממנו או אחרי חשיפה לתרופה, ואינן מוסברות טוב יותר על ידי הפרעה פסיכוטית עצמאית.",
+cr:["דלוזיות ו/או הזיות.","עדות מהאנמנזה, מהבדיקה או מהמעבדה שהתסמינים התפתחו בזמן שכרות או גמילה מחומר, או זמן קצר אחריהן, או אחרי חשיפה לתרופה, והחומר מסוגל לגרום לתסמינים כאלה.","לא מוסבר טוב יותר על ידי הפרעה פסיכוטית עצמאית. סימנים לעצמאות: התסמינים הופיעו לפני השימוש; הם נמשכים זמן ניכר (בערך חודש) אחרי סוף השכרות או הגמילה החריפה; או שהיו אפיזודות קודמות שלא היו קשורות לחומר.","לא מתרחש רק במהלך דליריום.","מצוקה או פגיעה בתפקוד."],
+dur:"בדרך כלל חולף; חשד לעצמאות אם נמשך כחודש אחרי הפסקה",n:"",sp:"לפי החומר (קנאביס, סטימולנטים, הלוצינוגנים, אלכוהול, סטרואידים ועוד); הופעה בזמן שכרות, בגמילה או אחרי שימוש בתרופה.",
+dd:["scz","scf","brief","delirium","bp1"],
+tip:"אם הפסיכוזה נמשכת יותר מחודש אחרי הפסקה מלאה של החומר, שקלו הפרעה פסיכוטית ראשונית. שימוש כבד בקנאביס מעלה גם את הסיכון לסכיזופרניה.",
+vig:"גבר בן 25, שעישן כמויות גדולות של קנאביס סינתטי בשבוע האחרון, הגיע למיון משוכנע שעוקבים אחריו ושומע קולות מאיימים. בדיקת השתן חיובית. אין היסטוריה פסיכיאטרית, ותוך עשרה ימים בלי שימוש התסמינים חלפו לגמרי.",
+kw:["דלוזי|הזיות","שכרות|גמילה|שימוש","חומר|תרופה","חודש","עצמאית|ראשונית","דליריום"]},
+
+{id:"idd",he:"מוגבלות שכלית (הפרעה התפתחותית שכלית)",en:"Intellectual Developmental Disorder",cat:"נוירו-התפתחותיות",f:"c",al:["מוגבלות שכלית","לקות שכלית","פיגור שכלי","הפרעה התפתחותית שכלית","intellectual disability","intellectual developmental disorder"],
+sum:"ליקוי בתפקודים השכליים ובתפקוד ההסתגלותי, עם הופעה בתקופת ההתפתחות. החומרה נקבעת לפי התפקוד ההסתגלותי, לא לפי ה-IQ.",
+cr:["ליקוי בתפקודים שכליים (חשיבה, פתרון בעיות, תכנון, חשיבה מופשטת, למידה), שמאושר בהערכה קלינית ובמבחן אינטליגנציה סטנדרטי (בערך שתי סטיות תקן מתחת לממוצע, כלומר בערך 65 עד 75 כולל טעות מדידה).","ליקוי בתפקוד ההסתגלותי בתחום אחד לפחות (מושגי, חברתי, מעשי), כך שהאדם אינו עומד בסטנדרטים של עצמאות ואחריות חברתית ביחס לגילו ולתרבותו, ונדרשת תמיכה מתמשכת.","הופעה בתקופת ההתפתחות."],
+dur:"הופעה בתקופת ההתפתחות",n:"",sp:"חומרה: קלה, בינונית, חמורה, עמוקה, לפי התפקוד ההסתגלותי בשלושת התחומים. ״עיכוב התפתחותי כללי״ לילדים מתחת לגיל 5 שאי אפשר להעריך אותם באופן מהימן.",
+dd:["asd","sld","ncd","לקות שמיעה או שפה"],
+tip:"ציון IQ לבדו אינו מספיק לאבחנה. אדם עם IQ של 72 ותפקוד הסתגלותי טוב לא יאובחן.",
+vig:"נער בן 14 שקיבל ציון 62 במבחן אינטליגנציה. הוא מתקשה בחשבון בסיסי ובניהול כסף, לא נוסע לבד בתחבורה ציבורית ומתקשה להבין כללים חברתיים מורכבים. הוריו מתארים עיכוב בהליכה ובדיבור מגיל צעיר.",
+kw:["שכלי|אינטליגנציה|iq","מבחן","הסתגלות|הסתגלותי","מושגי|חברתי|מעשי","התפתחות","חומרה"]},
+
+{id:"sld",he:"לקות למידה ספציפית",en:"Specific Learning Disorder",cat:"נוירו-התפתחותיות",f:"c",al:["לקות למידה","לקות למידה ספציפית","דיסלקציה","דיסקלקוליה","דיסגרפיה","specific learning disorder","dyslexia"],
+sum:"קשיים מתמשכים ברכישת קריאה, כתיבה או חשבון, למרות התערבות, עם הישגים נמוכים משמעותית מהצפוי לגיל.",
+cr:["קשיים בלמידה ובשימוש במיומנויות אקדמיות, עם תסמין אחד לפחות מתוך שישה, שישה חודשים לפחות, למרות התערבות ממוקדת: קריאה לא מדויקת או איטית ומאומצת; קושי בהבנת הנקרא; קושי באיות; קושי בהבעה בכתב; קושי בתחושת מספר ובעובדות חשבון; קושי בחשיבה מתמטית.","הישגים נמוכים משמעותית מהצפוי לגיל, שמאושרים במבחני הישג סטנדרטיים ובהערכה קלינית, ופוגעים בלימודים, בעבודה או בחיי היום-יום (מגיל 17, היסטוריה מתועדת יכולה להחליף מבחן).","הקשיים מתחילים בשנות בית הספר, גם אם מתגלים במלואם רק כשהדרישות עולות.","לא מוסברים טוב יותר על ידי מוגבלות שכלית, ליקוי ראייה או שמיעה, הפרעה נפשית או נוירולוגית, הוראה לא מספקת או חוסר שליטה בשפת ההוראה."],
+dur:"6 חודשים למרות התערבות",n:"1 מתוך 6",sp:"עם ליקוי בקריאה (דיסלקציה); בהבעה בכתב; במתמטיקה (דיסקלקוליה). חומרה: קלה, בינונית, חמורה.",
+dd:["idd","adhd","לקות ראייה או שמיעה","הוראה לא מספקת"],
+tip:"הדרישה ל״פער בין IQ להישגים״ הוסרה. האבחנה מבוססת על קשיים מתמשכים למרות התערבות.",
+vig:"תלמיד בכיתה ד׳ קורא לאט מאוד, מנחש מילים ומשבש איות, למרות שנה של שיעורי עזר בקריאה. בחשבון ובהבנת שיעורים בעל פה הוא מצליח היטב. מבחני ההישג שלו בקריאה נמוכים מאוד ביחס לגיל, והראייה והשמיעה תקינות.",
+kw:["קריאה|כתיבה|חשבון","6|שישה","התערבות","הישג|מבחנ","בית ספר","שכלי|ראייה|שמיעה"]},
+
+{id:"rad",he:"הפרעת התקשרות תגובתית",en:"Reactive Attachment Disorder",cat:"טראומה ודחק",f:"r",al:["התקשרות תגובתית","הפרעת התקשרות תגובתית","reactive attachment disorder","rad"],
+sum:"התנהגות מופנמת ומנותקת רגשית כלפי מטפלים, אצל ילד שגדל בהזנחה קשה או בהחלפה תכופה של מטפלים.",
+cr:["דפוס עקבי של התנהגות מעוכבת ומנותקת רגשית כלפי מטפלים מבוגרים: הילד כמעט אינו מחפש נחמה במצוקה, וכמעט אינו מגיב לנחמה.","הפרעה חברתית ורגשית מתמשכת, עם שניים לפחות מתוך: תגובתיות חברתית ורגשית מינימלית; רגש חיובי מוגבל; אפיזודות של רגזנות, עצב או פחד בלתי מוסברים, גם באינטראקציות לא מאיימות.","הילד חווה טיפול לא מספק באופן קיצוני: הזנחה רגשית, החלפות חוזרות של מטפלים עיקריים, או גידול במסגרת עם מעט מטפלים לילדים רבים.","ככל הנראה הטיפול הלקוי הוא שגרם להתנהגות.","לא מתקיימים קריטריונים לאוטיזם.","ההפרעה ניכרת לפני גיל 5, וגיל ההתפתחות של הילד הוא 9 חודשים לפחות."],
+dur:"ניכרת לפני גיל 5",n:"2 מתוך 3",sp:"מתמשכת (יותר מ-12 חודשים); חמורה.",
+dd:["asd","idd","mdd","הפרעת מעורבות חברתית לא מרוסנת"],
+tip:"ההבדל מאוטיזם: ב-RAD יש היסטוריה של הזנחה קיצונית, ואין דפוסים חזרתיים או תחומי עניין מצומצמים. עם טיפול מספק המצב משתפר לרוב.",
+vig:"ילדה בת 3, שאומצה לפני חצי שנה אחרי שנתיים וחצי במוסד בחו״ל עם מטפלות מתחלפות, לא פונה להוריה כשהיא נפגעת, כמעט לא מחייכת, ויש לה התקפי בכי ופחד בלי סיבה ברורה. אין לה תנועות חזרתיות, והיא יוצרת קשר עין.",
+kw:["נחמה","מנותק|מעוכב","הזנחה|מטפלים","2|שניים","אוטיזם","5|חמש","9"]},
+
+{id:"nightmare",he:"הפרעת סיוטים",en:"Nightmare Disorder",cat:"שינה",f:"r",al:["הפרעת סיוטים","סיוטים","nightmare disorder"],
+sum:"חלומות מפחידים, ארוכים וזכורים היטב שחוזרים ומעירים משינה, עם מצוקה או פגיעה בתפקוד.",
+cr:["חלומות חוזרים, ארוכים, מפחידים מאוד וזכורים היטב, שעוסקים בדרך כלל באיום על החיים, על הביטחון או על שלמות הגוף, ומופיעים בדרך כלל במחצית השנייה של הלילה.","בהתעוררות מהחלום האדם מתמצא וערני במהירות (בניגוד לביעותי לילה).","מצוקה או פגיעה בתפקוד (חרדה לפני השינה, עייפות, ירידה במצב הרוח).","לא מיוחס לחומר או לתרופה.","לא מוסבר במלואו על ידי הפרעה נפשית או רפואית נלווית (כמו PTSD)."],
+dur:"",n:"",sp:"חריפה (עד חודש); תת-חריפה (חודש עד חצי שנה); מתמשכת (חצי שנה ומעלה). חומרה לפי תדירות: קלה (פחות מפעם בשבוע), בינונית (פעם בשבוע או יותר), חמורה (כל לילה). עם הפרעה נלווית.",
+dd:["ptsd","acute","ביעותי לילה","דום נשימה בשינה"],
+tip:"בביעותי לילה הילד צורח, מבולבל וקשה להעיר אותו, ובבוקר אינו זוכר. בסיוטים ההתעוררות צלולה והחלום זכור.",
+vig:"מעצבת בת 27 מתעוררת שלוש או ארבע פעמים בשבוע מחלומות שבהם רודפים אחריה, זוכרת אותם בפרטים ומתמצאת מיד. היא מפחדת ללכת לישון ועייפה בעבודה. היא לא עברה אירוע טראומטי ואינה לוקחת תרופות.",
+kw:["חלומות|סיוט","זכור","מתמצא|ערני","מצוקה","טראומ|ptsd"]}
+
+];
+
+const HQ=[
+{d:["scf","scz","brief"],s:"מטופל עם הזיות ודלוזיות שנמשכות כבר ארבעה חודשים, בלי תסמיני מצב רוח ובלי שימוש בחומרים. מהי האבחנה המתאימה כרגע?",o:["הפרעה פסיכוטית קצרה","הפרעה סכיזופרניפורמית","סכיזופרניה","הפרעה דלוזיונלית"],c:1,e:"קריטריון A מתקיים, והמשך הוא בין חודש לשישה חודשים, ולכן סכיזופרניפורמית (״זמנית״ אם המטופל עדיין לא החלים). סכיזופרניה דורשת שישה חודשים, ופסיכוטית קצרה נמשכת פחות מחודש."},
+{d:["mdd","pgd"],s:"אישה מתארת תסמינים של דיכאון מז׳ורי מלא שלושה שבועות אחרי מות אמה. מה נכון לפי DSM-5?",o:["אסור לאבחן דיכאון בחודשיים הראשונים לאבל","אם הקריטריונים מתקיימים, אפשר לאבחן MDD גם בהקשר של אבל","יש לאבחן הפרעת אבל מתמשך","יש לאבחן הפרעת הסתגלות בלבד"],c:1,e:"DSM-5 ביטל את ״החרגת האבל״. אם הקריטריונים ל-MDD מתקיימים, מאבחנים MDD, תוך שיקול קליני בין אבל לבין דיכאון. הפרעת אבל מתמשך דורשת 12 חודשים לפחות."},
+{d:["bp1","mdd"],s:"מטופל שטופל ב-SSRI פיתח מאניה מלאה, שנמשכה גם שבועיים אחרי הפסקת התרופה. כיצד יש לסווג זאת?",o:["מאניה מושרית חומר בלבד, שאינה נחשבת לאבחנה דו-קוטבית","אפיזודה מאנית שמבססת אבחנה של הפרעה דו-קוטבית I","היפומאניה","תופעת לוואי שאין צורך לאבחן"],c:1,e:"מאניה מלאה שמופיעה בזמן טיפול נוגד-דיכאון ונמשכת מעבר להשפעה הפיזיולוגית של הטיפול נחשבת לאפיזודה מאנית לצורך אבחנה של דו-קוטבית I."},
+{d:["pgd"],s:"איזו אבחנה נוספה לפרק הפרעות הטראומה והדחק ב-DSM-5-TR (2022)?",o:["הפרעת הסתגלות","הפרעת אבל מתמשך","הפרעת דחק חריפה","הפרעת התקשרות מעוכבת"],c:1,e:"הפרעת אבל מתמשך (Prolonged Grief Disorder) נוספה ב-DSM-5-TR. נדרשים לפחות 12 חודשים מהמוות במבוגרים ושישה בילדים."},
+{d:["bp1","bp2"],s:"מה מבדיל אפיזודה מאנית מאפיזודה היפומאנית, מעבר למשך?",o:["מספר התסמינים הנדרש","האם מצב הרוח רגזני או מרומם","פגיעה ניכרת בתפקוד, צורך באשפוז או מאפיינים פסיכוטיים","האם יש ירידה בצורך בשינה"],c:2,e:"רשימת התסמינים והסף זהים (3 מתוך 7, או 4 אם רגזני). מאניה כוללת פגיעה ניכרת, אשפוז או פסיכוזה. היפומאניה היא שינוי שנצפה על ידי אחרים, בלי פגיעה חמורה."},
+{d:["aud"],s:"למטופל יש חמישה תסמינים של הפרעת שימוש באלכוהול. מהי רמת החומרה?",o:["קלה","בינונית","חמורה","לא ניתן לקבוע"],c:1,e:"קלה: 2 עד 3 תסמינים. בינונית: 4 עד 5. חמורה: 6 ומעלה."},
+{d:["an"],s:"איזה מהבאים אינו קריטריון לאנורקסיה נרבוזה ב-DSM-5?",o:["משקל גוף נמוך משמעותית","פחד עז מעלייה במשקל","היעדר וסת שלושה חודשים","הפרעה בחוויית המשקל או צורת הגוף"],c:2,e:"קריטריון האמנוריאה הוסר ב-DSM-5, כדי לאפשר אבחנה גם בגברים, לפני גיל ההתבגרות ובנשים הנוטלות אמצעי מניעה."},
+{d:["gad"],s:"כמה תסמינים גופניים או קוגניטיביים מתוך השישה נדרשים לאבחנת GAD בילדים?",o:["אחד","שניים","שלושה","ארבעה"],c:0,e:"במבוגרים נדרשים שלושה מתוך שישה. בילדים מספיק תסמין אחד, בנוסף לדאגה המופרזת שקשה לשלוט בה."},
+{d:["adhd"],s:"מטופל בן 30 מתאר קשיי קשב. מה נדרש לאבחנת ADHD?",o:["שישה תסמינים בתחום ובלי צורך בהיסטוריה","חמישה תסמינים בתחום, וחלק מהתסמינים נוכחים לפני גיל 12","הופעה לפני גיל 7","תסמינים במסגרת אחת לפחות"],c:1,e:"מגיל 17 נדרשים חמישה תסמינים בתחום. כמה תסמינים צריכים להופיע לפני גיל 12 (ב-DSM-IV היה גיל 7), ובשתי מסגרות לפחות."},
+{d:["factitious"],s:"מטופל מזייף כאבים כדי לקבל אופיאטים ופטור משירות. מה מתאים ביותר?",o:["הפרעה בדויה","התחזות (Malingering)","הפרעת תסמין סומטי","הפרעת קונברסיה"],c:1,e:"כשיש תמריץ חיצוני ברור (תרופות, פטור, כסף) מדובר בהתחזות, שאינה הפרעה נפשית. בהפרעה בדויה ההטעיה ניכרת גם בלי תגמול חיצוני."},
+{d:["schaff","bp1"],s:"מה התנאי המבחין בין הפרעה סכיזואפקטיבית להפרעה דו-קוטבית עם מאפיינים פסיכוטיים?",o:["נוכחות הזיות שמיעה","דלוזיות או הזיות שבועיים לפחות בלי אפיזודת מצב רוח","משך מחלה של יותר משנה","היסטוריה משפחתית של סכיזופרניה"],c:1,e:"בסכיזואפקטיבית יש תקופה של שבועיים לפחות של פסיכוזה בלי אפיזודת מצב רוח. אם הפסיכוזה מופיעה רק בזמן אפיזודות, זו הפרעת מצב רוח עם מאפיינים פסיכוטיים."},
+{d:["delirium","ncd"],s:"איזה מאפיין מבדיל בצורה הטובה ביותר דליריום מדמנציה?",o:["פגיעה בזיכרון","הופעה חריפה ותנודתיות בקשב ובמודעות","גיל מבוגר","הזיות"],c:1,e:"דליריום מתפתח בשעות עד ימים, ופוגע בעיקר בקשב ובמודעות עם תנודות במהלך היממה. דמנציה מתפתחת בהדרגה, והקשב שמור יחסית בשלבים המוקדמים."},
+{d:["bpd","bp2"],s:"מטופלת מתארת ״מצבי רוח קיצוניים״. מה מכוון יותר להפרעת אישיות גבולית מאשר להפרעה דו-קוטבית?",o:["תנודות שנמשכות שעות, בתגובה לאירועים בין-אישיים","תקופות של ארבעה ימים עם צורך מועט בשינה","היסטוריה משפחתית של מאניה","דיכאון חוזר"],c:0,e:"ב-BPD התנודות קצרות (שעות) ותגובתיות לאירועים בין-אישיים. בדו-קוטבית מדובר באפיזודות מובחנות של ימים עד שבועות, עם שינוי באנרגיה ובשינה."},
+{d:["ptsd"],s:"מי מהבאים עומד בקריטריון A של PTSD?",o:["אדם שצפה שעות בסרטוני טבח ברשתות החברתיות","פרמדיק שנחשף שוב ושוב לפצועים קשה","אדם שפוטר בפתאומיות","אישה שבעלה עזב אותה"],c:1,e:"חשיפה חוזרת לפרטים קשים במסגרת העבודה נחשבת. חשיפה דרך מדיה אינה נחשבת, אלא אם היא חלק מהעבודה. פיטורין וגירושין אינם אירועים טראומטיים לפי קריטריון A."},
+{d:["acute","ptsd"],s:"תסמינים פוסט-טראומטיים מלאים הופיעו מיד אחרי האירוע ונמשכים כבר שבועיים. מהי האבחנה?",o:["PTSD","הפרעת דחק חריפה","הפרעת הסתגלות","PTSD עם ביטוי מאוחר"],c:1,e:"הפרעת דחק חריפה מתאימה לתסמינים שנמשכים שלושה ימים עד חודש. אחרי חודש, אם הקריטריונים מתקיימים, האבחנה הופכת ל-PTSD."},
+{d:["dmdd"],s:"מהם תנאי הגיל לאבחנת DMDD?",o:["הופעה לפני גיל 12, אבחנה בכל גיל","הופעה לפני גיל 10, אבחנה ראשונה בגילאי 6 עד 18","הופעה לפני גיל 6","אבחנה רק בגיל 3 עד 10"],c:1,e:"ההופעה לפני גיל 10, והאבחנה הראשונה ניתנת רק בין גיל 6 לגיל 18."},
+{d:["ocd"],s:"מטופל עם OCD משוכנע לחלוטין שאם לא יבדוק את הגז עשרים פעמים הבית יישרף. כיצד מאבחנים?",o:["הפרעה דלוזיונלית","OCD עם תובנה נעדרת או אמונות דלוזיונליות","סכיזופרניה","OCD ובנוסף הפרעה פסיכוטית"],c:1,e:"DSM-5 מאפשר את המציין ״עם תובנה נעדרת או אמונות דלוזיונליות״, ולכן אין צורך באבחנה פסיכוטית נוספת."},
+{d:["adj","mdd"],s:"גבר מפתח תסמינים שעומדים בקריטריונים מלאים ל-MDD חודש אחרי פיטורין. מהי האבחנה?",o:["הפרעת הסתגלות עם מצב רוח מדוכא","הפרעה דיכאונית מז׳ורית","שתיהן","אין אבחנה, זו תגובה נורמלית"],c:1,e:"הפרעת הסתגלות ניתנת רק כשלא מתקיימים קריטריונים להפרעה אחרת. אם הקריטריונים ל-MDD מתקיימים, מאבחנים MDD."},
+{d:["ssd"],s:"מה נכון לגבי הפרעת תסמין סומטי ב-DSM-5?",o:["התסמין חייב להיות בלתי מוסבר רפואית","נדרשים לפחות ארבעה תסמיני כאב","אפשר לאבחן גם כשיש מחלה רפואית מוכחת, אם התגובה מופרזת","נדרשת עדות לזיוף"],c:2,e:"המוקד הוא המחשבות, הרגשות וההתנהגויות המופרזים סביב התסמין, ולא היעדר הסבר רפואי."},
+{d:["asd"],s:"כמה מתחומי קריטריון A (תקשורת חברתית) נדרשים לאבחנת ASD?",o:["אחד מתוך שלושה","שניים מתוך שלושה","שלושה מתוך שלושה","שניים מתוך ארבעה"],c:2,e:"בקריטריון A נדרשים שלושת התחומים: הדדיות, תקשורת לא מילולית ויחסים. בקריטריון B נדרשים שניים מתוך ארבעה."},
+{d:["social"],s:"ילדה בת 7 חרדה מאוד בשיחה עם מבוגרים, אך משחקת בחופשיות עם בני גילה. האם ניתן לאבחן חרדה חברתית?",o:["כן, מספיקה חרדה מול מבוגרים","לא, בילדים החרדה צריכה להופיע גם מול בני גיל","כן, אם נמשך חודש","רק אם יש גם אילמות סלקטיבית"],c:1,e:"בילדים החרדה צריכה להופיע במצבים עם בני גיל, ולא רק באינטראקציה עם מבוגרים."},
+{d:["agora"],s:"בכמה מתוך חמשת המצבים האגורפוביים נדרש פחד ניכר?",o:["אחד","שניים","שלושה","ארבעה"],c:1,e:"שניים לפחות מתוך: תחבורה ציבורית, מרחבים פתוחים, מקומות סגורים, תור או המון, יציאה מהבית לבד."},
+{d:["aspd","cd"],s:"גבר בן 25 עם התנהגות אנטיסוציאלית מובהקת מגיל 20, ללא בעיות התנהגות בילדות. האם ניתן לאבחן הפרעת אישיות אנטיסוציאלית?",o:["כן","לא, נדרשת עדות להפרעת התנהגות לפני גיל 15","רק אם יש עבר פלילי","רק אחרי גיל 30"],c:1,e:"האבחנה דורשת גיל 18 לפחות ועדות להפרעת התנהגות שהחלה לפני גיל 15."},
+{d:["insomnia"],s:"מהי דרישת המשך והתדירות לאבחנת הפרעת נדודי שינה?",o:["לילה אחד בשבוע במשך חודש","שלושה לילות בשבוע במשך שלושה חודשים","כל לילה במשך שבועיים","חמישה לילות בשבוע במשך חצי שנה"],c:1,e:"לפחות שלושה לילות בשבוע, לפחות שלושה חודשים, למרות הזדמנות מספקת לשינה."},
+{d:["catatonia"],s:"כמה סימנים קטטוניים נדרשים לזיהוי קטטוניה?",o:["אחד","שניים","שלושה מתוך 12","חמישה מתוך 12"],c:2,e:"נדרשים שלושה לפחות מתוך 12 סימנים. קטטוניה מאובחנת כמציין להפרעה אחרת, עקב מצב רפואי או כלא מוגדרת."},
+{d:["bn"],s:"מהי התדירות הנדרשת לאבחנת בולימיה נרבוזה?",o:["פעמיים בשבוע במשך שלושה חודשים","פעם בשבוע במשך שלושה חודשים","פעם בחודש במשך חצי שנה","כל יום במשך חודש"],c:1,e:"ב-DSM-IV נדרשו פעמיים בשבוע. ב-DSM-5 הסף ירד לפעם בשבוע בממוצע, במשך שלושה חודשים."},
+{d:["mdd","bp2"],s:"מטופל עם תמונה דיכאונית מלאה מספר על ארבעה ימים לפני שנה של אנרגיה רבה, שינה של שלוש שעות ודברנות, שבני משפחתו הבחינו בהם. מהי האבחנה?",o:["MDD","דו-קוטבית II","דו-קוטבית I","ציקלותימיה"],c:1,e:"ארבעה ימים עם שלושה תסמינים לפחות, שנצפו על ידי אחרים ובלי פגיעה חמורה, הם אפיזודה היפומאנית. יחד עם אפיזודה דיכאונית מז׳ורית, זו דו-קוטבית II. אבחנת MDD אינה אפשרית כשיש היסטוריה של היפומאניה."},
+{d:["panic"],s:"מתי נכון לאבחן הפרעת פאניקה ולא רק להוסיף את המציין ״עם התקפי פאניקה״?",o:["כשההתקפים מופיעים רק מול כלבים","כשיש התקפים חוזרים ובלתי צפויים, ואחריהם חודש של דאגה או הימנעות","כשיש לפחות התקף אחד בשבוע","כשההתקפים מופיעים רק בזמן נאום"],c:1,e:"הפרעת פאניקה דורשת התקפים בלתי צפויים וחוזרים, וחודש של דאגה או של שינוי התנהגותי. התקפים צפויים במצב ספציפי שייכים להפרעה אחרת (פוביה, חרדה חברתית) ומקבלים את המציין."},
+{d:["ocd","ocpd"],s:"מה מבדיל בעיקר בין OCD לבין הפרעת אישיות אובססיבית-כפייתית?",o:["כמות הזמן שהאדם מקדיש לסדר","ב-OCD יש אובססיות וקומפולסיות שנחוות כזרות ולא רצויות, וב-OCPD הדפוס נחווה כחלק מהאישיות","OCPD תמיד חמורה יותר","ב-OCPD יש טקסי שטיפה"],c:1,e:"ב-OCD המחשבות והטקסים נחווים כחודרניים וגורמים מצוקה (אגו-דיסטוניים). ב-OCPD הפרפקציוניזם והנוקשות נחווים כ״הדרך הנכונה״ (אגו-סינטוניים). שתי ההפרעות יכולות להתקיים יחד."},
+{d:["subpsy","scz"],s:"פסיכוזה הופיעה בזמן שימוש בסטימולנטים, ונמשכת כבר שלושה חודשים אחרי הפסקה מלאה. מה הכיוון?",o:["עדיין פסיכוזה מושרית חומר","יש לשקול הפרעה פסיכוטית עצמאית (ראשונית)","דליריום","אין צורך באבחנה"],c:1,e:"תסמינים שנמשכים זמן ניכר (בערך חודש ומעלה) אחרי סוף השכרות או הגמילה מעידים על הפרעה פסיכוטית עצמאית."},
+{d:["gamb","bp1"],s:"מטופל מהמר בסכומים גדולים רק בתקופות של שבוע שבהן הוא כמעט לא ישן ומלא אנרגיה. מה נכון?",o:["הפרעת הימורים חמורה","ההימורים מוסברים טוב יותר על ידי אפיזודה מאנית, ואין לאבחן הפרעת הימורים","הפרעת הימורים והפרעה דו-קוטבית מאובחנות תמיד יחד","הפרעת אישיות אנטיסוציאלית"],c:1,e:"אחד הקריטריונים של הפרעת הימורים הוא שההימורים אינם מוסברים טוב יותר על ידי אפיזודה מאנית."},
+{d:["idd"],s:"מה קובע את רמת החומרה של מוגבלות שכלית ב-DSM-5?",o:["ציון ה-IQ","התפקוד ההסתגלותי בתחום המושגי, החברתי והמעשי","גיל ההופעה","הסיבה הגנטית"],c:1,e:"ב-DSM-5 החומרה נקבעת לפי התפקוד ההסתגלותי, כי הוא שקובע את רמת התמיכה הנדרשת. ציון IQ לבדו אינו קובע לא את האבחנה ולא את החומרה."},
+{d:["sld"],s:"מה נכון לגבי לקות למידה ספציפית ב-DSM-5?",o:["נדרש פער של שתי סטיות תקן בין IQ להישגים","נדרשים קשיים מתמשכים שישה חודשים לפחות, למרות התערבות ממוקדת","אפשר לאבחן רק אחרי גיל 12","האבחנה כוללת גם קשיים שנובעים מהוראה לא מספקת"],c:1,e:"הדרישה לפער בין IQ להישגים הוסרה. נדרשים קשיים שנמשכים שישה חודשים לפחות למרות התערבות, והישגים נמוכים משמעותית מהצפוי לגיל."},
+{d:["rad","asd"],s:"פעוט שגדל במוסד בהזנחה קשה אינו מחפש נחמה ומראה מעט רגש חיובי, אבל אין לו התנהגויות חזרתיות או תחומי עניין מצומצמים. מהי האבחנה הסבירה?",o:["אוטיזם","הפרעת התקשרות תגובתית","מוגבלות שכלית","דיכאון"],c:1,e:"הפרעת התקשרות תגובתית מופיעה אחרי טיפול לא מספק באופן קיצוני, בלי קריטריון B של אוטיזם. האבחנה דורשת שלא יתקיימו קריטריונים לאוטיזם."},
+{d:["nightmare"],s:"מה מבדיל סיוטים מביעותי לילה?",o:["בסיוטים ההתעוררות צלולה והחלום זכור; בביעותי לילה הילד מבולבל ואינו זוכר","ביעותי לילה מופיעים רק במבוגרים","סיוטים מופיעים רק בתחילת הלילה","אין הבדל"],c:0,e:"סיוטים מופיעים בדרך כלל בשנת REM, במחצית השנייה של הלילה, וההתעוררות מהם צלולה. ביעותי לילה מופיעים בשינה עמוקה בתחילת הלילה, עם בלבול, קושי להעיר ושכחה בבוקר."},
+{d:["szpd","avpd"],s:"מה מבדיל הפרעת אישיות סכיזואידית מהפרעת אישיות נמנעת?",o:["בנמנעת האדם רוצה קשרים אבל מפחד מדחייה; בסכיזואידית אין רצון בקשרים","בסכיזואידית יש חרדה חברתית עזה","בנמנעת יש חשיבה מאגית","אין הבדל"],c:0,e:"שתיהן כוללות מיעוט קשרים, אבל המניע שונה. בנמנעת יש כמיהה לקשר ופחד מביקורת. בסכיזואידית יש אדישות ואין סבל מהבדידות."},
+{d:["cud"],s:"מה נכון לגבי גמילה מקנאביס ב-DSM-5?",o:["היא אינה מוכרת","היא מוכרת וכוללת רגזנות, נדודי שינה, ירידה בתיאבון וחרדה","היא כוללת פרכוסים מסכני חיים","היא מופיעה רק אחרי עשר שנות שימוש"],c:1,e:"גמילה מקנאביס מוכרת ב-DSM-5 ונחשבת לאחד הקריטריונים של הפרעת שימוש בקנאביס. היא אינה מסכנת חיים, אבל מקשה מאוד על הפסקה."}
+
+];
+
+const HO=[
+{d:["schaff","bp1"],s:"הסבר/י את ההבדל בין הפרעה סכיזואפקטיבית לבין הפרעה דו-קוטבית או דיכאון עם מאפיינים פסיכוטיים.",m:"בסכיזואפקטיבית יש תקופה של שבועיים לפחות של דלוזיות או הזיות בלי אפיזודת מצב רוח, ובנוסף תסמיני מצב הרוח נוכחים ברוב משך המחלה. בהפרעת מצב רוח עם מאפיינים פסיכוטיים, הפסיכוזה מופיעה רק במהלך אפיזודות המצב רוח.",kw:["שבועיים","ללא|בלי","מצב רוח","רק|במהלך","רוב"]},
+{d:["delirium","ncd"],s:"מה ההבדלים המרכזיים בין דליריום לבין הפרעה נוירו-קוגניטיבית מז׳ורית? ציין/י גם מה תבדוק/י.",m:"דליריום: הופעה חריפה (שעות עד ימים), תנודתיות במהלך היממה, פגיעה בולטת בקשב ובמודעות, וגורם רפואי, תרופתי או חומרי. דמנציה: התפתחות הדרגתית לאורך חודשים ושנים, קשב שמור יחסית בשלבים המוקדמים, פגיעה בעצמאות. בבירור: סימנים חיוניים, בדיקות דם ושתן, רשימת תרופות (אנטיכולינרגיות, בנזודיאזפינים), מקור מידע על מצב הבסיס ומבחן קשב.",kw:["חריף|מהיר","תנודתי|תנודות","קשב","מודעות","הדרגתי","רפואי|זיהום|תרופות","בסיס|קודם"]},
+{d:["bpd","bp2"],s:"מטופלת מתארת ״מצבי רוח משתנים כל הזמן״. אילו שאלות יעזרו להבחין בין הפרעת אישיות גבולית להפרעה דו-קוטבית II?",m:"משך התנודות (שעות לעומת ימים רצופים); האם הן תגובה לאירועים בין-אישיים; האם בתקופות ה״גבוהות״ יש ירידה בצורך בשינה, עלייה באנרגיה ובפעילות מכוונת מטרה במשך ארבעה ימים לפחות; האם השינוי נצפה על ידי אחרים; ריקנות כרונית, פחד מנטישה ופגיעה עצמית; היסטוריה משפחתית; ומהלך אפיזודי לעומת דפוס יציב מתחילת הבגרות.",kw:["שעות|משך","ימים|4|ארבעה","שינה","אנרגיה","בין אישי|טריגר|אירועים","נטישה","ריקנות","משפחתי"]},
+{d:["mdd"],s:"אילו גורמים רפואיים וחומריים חשוב לשלול לפני אבחנה של הפרעה דיכאונית מז׳ורית?",m:"תת-פעילות של בלוטת התריס (TSH), אנמיה, חסר B12 או חומצה פולית, ויטמין D, מחלות נוירולוגיות (פרקינסון, שבץ, טרשת נפוצה), מחלות כרוניות וממאירות, תרופות (סטרואידים, חוסמי בטא, איזוטרטינואין, אמצעי מניעה הורמונליים), אלכוהול, קנאביס, גמילה מסטימולנטים, דום נשימה בשינה.",kw:["תריס|tsh","אנמיה|b12","תרופות|סטרואיד","אלכוהול","חומרים|קנאביס|סטימולנט","נוירולוג"]},
+{d:["ptsd","adj"],s:"מה ההבדל בין PTSD להפרעת הסתגלות מבחינת גורם הדחק והתסמינים?",m:"ב-PTSD נדרש אירוע שעומד בקריטריון A: מוות, איום במוות, פציעה קשה או אלימות מינית. נדרש גם פרופיל תסמינים מלא (חודרנות, הימנעות, שינויים בקוגניציה ובמצב הרוח, עוררות) למשך יותר מחודש. הפרעת הסתגלות מתאימה לכל גורם דחק, טראומטי או לא, כשהתגובה אינה עומדת בקריטריונים להפרעה אחרת. היא מופיעה תוך שלושה חודשים ואינה נמשכת יותר משישה חודשים אחרי סיום הדחק.",kw:["קריטריון a|מוות|פציעה|אלימות מינית","חודרנ","הימנע","חודש","3|שלושה","6|שישה","קריטריונים|הפרעה אחרת"]},
+{d:["adhd"],s:"כיצד תעריך/י מבוגר בן 32 שפונה בחשד ל-ADHD? מה צריך להתקיים ומה צריך לשלול?",m:"לברר הופעה של תסמינים לפני גיל 12 (תעודות, דיווח הורים), חמישה תסמינים לפחות בתחום הקשב ו/או בתחום ההיפראקטיביות, שישה חודשים לפחות, בשתי מסגרות לפחות, ופגיעה תפקודית. לשלול: דיכאון, חרדה, הפרעה דו-קוטבית, שימוש בחומרים, הפרעות שינה, מצבים רפואיים. שאלונים מובנים ומקור מידע נוסף (בן או בת זוג).",kw:["12","5|חמישה","מסגרות|שתי","ילדות|תעודות|הורים","דיכאון","חרדה","חומרים","שינה","מקור|זוג"]},
+{d:["factitious","ssd","fnd"],s:"השווה/י בין הפרעת תסמין סומטי, הפרעת קונברסיה, הפרעה בדויה והתחזות.",m:"תסמין סומטי: תסמין אמיתי (מוסבר או לא) עם תגובה רגשית והתנהגותית מופרזת. קונברסיה (תסמין נוירולוגי תפקודי): תסמין מוטורי או תחושתי שאינו תואם פתולוגיה נוירולוגית, לפי סימנים חיוביים, ואינו מזויף. הפרעה בדויה: זיוף או גרימה מכוונים של תסמינים, בלי תמריץ חיצוני ברור. התחזות: זיוף מכוון לשם תגמול חיצוני (כסף, פטור, תרופות), ואינה הפרעה נפשית.",kw:["מופרז","נוירולוגי|מוטורי","חיוביים|הובר","זיוף|מכוון","תמריץ|תגמול","לא הפרעה|מצב לתשומת לב"]},
+{d:["mdd","bp1","bp2","scz"],s:"מהי הערכת סיכון אובדני בסיסית בראיון קליני? פרט/י את המרכיבים העיקריים.",m:"שאלה ישירה על מחשבות מוות ואובדנות (פסיביות ואקטיביות), תוכנית, כוונה, אמצעים זמינים (תרופות, נשק), הכנות, ניסיונות קודמים, גורמי סיכון (הפרעה נפשית, חומרים, אובדן, בידוד, היסטוריה משפחתית, מחלה כרונית, אימפולסיביות, חוסר תקווה), גורמי הגנה (ילדים, אמונה, תמיכה, טיפול), ובניית תוכנית בטיחות ומעורבות של גורמי תמיכה לפי הצורך.",kw:["מחשבות","תוכנית","כוונה","אמצעים|נשק","ניסיונות","גורמי סיכון|חוסר תקווה","גורמי הגנה|הגנה","בטיחות"]},
+{d:["subpsy","scz","scf"],s:"כיצד תבחין/י בין פסיכוזה מושרית חומר לבין הפרעה פסיכוטית ראשונית? אילו נתונים תאסוף/י?",m:"ציר זמן: האם התסמינים הופיעו לפני השימוש או רק בזמן שכרות או גמילה. משך: האם התסמינים נמשכים בערך חודש ומעלה אחרי הפסקה מלאה. היסטוריה: אפיזודות קודמות בלי חומרים, שלב מקדים של ירידה בתפקוד, היסטוריה משפחתית של פסיכוזה. בדיקות: שתן ודם לחומרים, וסוג החומר וכמותו. בנוסף שלילת דליריום (קשב, התמצאות) ומעקב לאורך זמן אחרי הפסקת השימוש.",kw:["לפני|ציר זמן|קדמו","חודש","הפסקה|ללא חומר","אפיזודות קודמות|היסטוריה","שתן|בדיקת","משפחתי|פרודרום|ירידה בתפקוד","דליריום|קשב","מעקב"]},
+{d:["asd","rad","idd"],s:"אילו מרכיבים חשוב לכלול בהערכה של ילד בן 3 בחשד לאוטיזם?",m:"אנמנזה התפתחותית מפורטת (שפה, תקשורת לא מילולית, משחק, הדדיות), תצפית מובנית בילד, מידע מכמה מסגרות (בית וגן), בדיקת שמיעה, הערכה קוגניטיבית ושפתית לשלילה או לזיהוי של מוגבלות שכלית ולקות שפה, בירור של היסטוריית הטיפול (הזנחה או החלפת מטפלים, לשלילת הפרעת התקשרות), בדיקה רפואית ונוירולוגית ושקילת בירור גנטי, וקביעת רמת תמיכה לכל תחום.",kw:["התפתחות|אנמנזה","תצפית","מסגרות|גן","שמיעה","קוגניטיבי|שכלי","שפה","הזנחה|התקשרות","גנטי|רפואי","רמת תמיכה"]}
+
+];
+
+const CASES=[
+{id:"c1",name:"מיכל",age:34,who:"אישה בת 34, נשואה ואם לשניים, מנהלת חשבונות",set:"מרפאה לבריאות הנפש, הפניה מרופאת המשפחה",cc:"אני לא מצליחה לקום בבוקר. הכול נראה לי חסר טעם.",
+mse:"מופיעה מוזנחת מעט, יוצרת קשר עין מועט. דיבור איטי ושקט, אפקט מצומצם ודיכאוני, תואם תוכן. חשיבה מאורגנת, ללא הפרעות תפיסה. מתמצאת. תובנה חלקית.",
+qs:[
+{g:"מצב רוח",q:"ממתי את מרגישה כך?",a:"בערך חודש וחצי, מאז שהעבירו אותי לתפקיד חדש בעבודה. בהתחלה חשבתי שזה יעבור.",w:2},
+{g:"מצב רוח",q:"האם דברים שפעם שימחו אותך עדיין משמחים אותך?",a:"לא. הפסקתי ללכת לחוג הריקוד, ואפילו עם הילדים אני לא נהנית. אני עושה הכול על אוטומט.",w:2},
+{g:"מצב רוח",q:"איך את רואה את עצמך בתקופה הזו?",a:"אני אמא גרועה. הם מגיעים להם יותר ממני. בעבודה כולם רואים שאני לא שווה כלום.",w:1},
+{g:"מצב רוח",q:"היו בעבר תקופות שבהן הרגשת אנרגטית במיוחד, צריכה מעט שינה, מלאת רעיונות?",a:"לא, אף פעם. אני דווקא אדם רגוע. גם בעלי אומר שלא היו דברים כאלה.",w:2},
+{g:"שינה ותפקוד גופני",q:"איך את ישנה?",a:"נרדמת, אבל מתעוררת בארבע לפנות בוקר ולא מצליחה לחזור לישון. כמעט כל לילה.",w:2},
+{g:"שינה ותפקוד גופני",q:"שינוי בתיאבון או במשקל?",a:"אין לי תיאבון. ירדתי בערך ארבעה קילו בחודש האחרון בלי לנסות.",w:1},
+{g:"שינה ותפקוד גופני",q:"איך הריכוז והאנרגיה?",a:"בעבודה אני קוראת את אותו מייל שלוש פעמים. אני מותשת כל הזמן, גם אחרי שינה.",w:1},
+{g:"בטיחות וסיכון",q:"האם עלו מחשבות על מוות או על פגיעה בעצמך?",a:"לפעמים אני חושבת שהיה עדיף אם לא הייתי מתעוררת. אין לי תוכנית ולא עשיתי כלום, הילדים מחזיקים אותי. אין תרופות מצטברות בבית.",w:2},
+{g:"חומרים",q:"אלכוהול, תרופות או חומרים?",a:"כוס יין בארוחת שבת, לא יותר. לא לוקחת תרופות קבועות.",w:1},
+{g:"רפואי ובדיקות",q:"נעשו בדיקות דם לאחרונה, כולל תפקודי בלוטת התריס?",a:"רופאת המשפחה עשתה בדיקות לפני שבועיים, כולל TSH, ספירת דם ו-B12. הכול תקין.",w:2},
+{g:"היסטוריה",q:"היה דיכאון או טיפול נפשי במשפחה?",a:"אמא שלי טופלה בדיכאון אחרי לידה. לי לא היה אף פעם משהו כזה.",w:1},
+{g:"היסטוריה",q:"מישהו קרוב נפטר לאחרונה?",a:"לא, לא היה אובדן כזה.",w:1},
+{g:"חשיבה ותפיסה",q:"האם את שומעת קולות או חווה דברים שאחרים לא חווים?",a:"לא, ממש לא.",w:1},
+{g:"אחר",q:"מה עשית בחופשה האחרונה?",a:"היינו באילת בפסח. היה בסדר.",w:0},
+{g:"אחר",q:"איזה תחביבים היו לך בתיכון?",a:"שיחקתי כדורעף. למה זה חשוב?",w:0}],
+opts:["mdd","pdd","adj","bp2","gad","pgd"],dx:["mdd"],
+spec:"אפיזודה בודדת, בחומרה בינונית; לברר מאפיינים מלנכוליים (יקיצה מוקדמת, ירידה במשקל, אובדן הנאה מוחלט).",
+why:"מתקיימים לפחות שבעה מתוך תשעה תסמינים (מצב רוח ירוד, אנהדוניה, ירידה במשקל, יקיצה מוקדמת, עייפות, חוסר ערך ואשמה, קשיי ריכוז, מחשבות מוות פסיביות) במשך יותר משבועיים, עם פגיעה בתפקוד. נשללו היפומאניה, גורם רפואי וחומרים. אין מקום להפרעת הסתגלות כשהקריטריונים ל-MDD מתקיימים, גם אם יש גורם דחק בעבודה.",
+pearl:"מחשבות מוות פסיביות דורשות תמיד שאלה המשכית על תוכנית, כוונה ואמצעים, ותיעוד גורמי הגנה.",
+kw:["שבועיים|חודש","עניין|הנאה","שינה","משקל","אשמה|ערך","אובדנ|מוות","מאני|היפומאני","תריס|tsh"]},
+
+{id:"c2",name:"יואב",age:31,who:"גבר בן 31, מתכנת, בזוגיות",set:"קליניקה פרטית, פנה בעצמו",cc:"אמרו לי שאני צריך כדור נגד דיכאון. אני שוב בבור.",
+mse:"מסודר בלבושו, משתף. אפקט ירוד ומצומצם, דיבור בקצב תקין. חשיבה מאורגנת. ללא הפרעות תפיסה. תובנה טובה לגבי הדיכאון.",
+qs:[
+{g:"מצב רוח",q:"כמה זמן אתה מרגיש כך, והאם זה קרה בעבר?",a:"שלושה שבועות. זה הדיכאון השלישי שלי מאז האוניברסיטה.",w:2},
+{g:"מצב רוח",q:"מה עוד השתנה? הנאה, ריכוז, אנרגיה?",a:"שום דבר לא מעניין אותי, אני לא מצליח להתרכז בקוד, אני מרגיש כבד ואיטי ומאשים את עצמי על הכול.",w:2},
+{g:"מצב רוח",q:"היו תקופות שבהן הרגשת הפוך: אנרגיה רבה, מעט צורך בשינה, הרבה רעיונות?",a:"האמת שכן. בשנה שעברה היו לי בערך חמישה ימים שבהם ישנתי ארבע שעות, הייתי מלא רעיונות, התחלתי שלושה פרויקטים ודיברתי בלי הפסקה. הרגשתי מעולה.",w:2},
+{g:"מצב רוח",q:"בתקופות ה״גבוהות״ האלה, האם התפקוד נפגע, אושפזת או היו מחשבות מוזרות?",a:"לא. המשכתי לעבוד, אפילו יותר. לא אושפזתי מעולם ולא היו דברים מוזרים.",w:2},
+{g:"מידע ממקור נוסף",q:"אפשר לשוחח עם בת הזוג שלך?",a:"בת הזוג: ״בתקופות האלה הוא כמו אדם אחר. מדבר מהר, מוציא כסף על גאדג׳טים, לא עוצר. אבל הוא לא היה במצב מסוכן.״",w:2},
+{g:"שינה ותפקוד גופני",q:"איך השינה עכשיו?",a:"אני ישן עשר או אחת עשרה שעות וקם עייף.",w:1},
+{g:"בטיחות וסיכון",q:"יש מחשבות על מוות או על פגיעה בעצמך?",a:"לפעמים אני חושב שאין טעם. אין לי תוכנית ואני לא רוצה למות.",w:2},
+{g:"חומרים",q:"שימוש באלכוהול או בחומרים, גם בתקופות הגבוהות?",a:"לפעמים קנאביס במסיבות, אבל לא בתקופות האלה. קפה, הרבה.",w:1},
+{g:"היסטוריה",q:"היסטוריה משפחתית של הפרעות מצב רוח?",a:"דוד שלי אושפז כמה פעמים. במשפחה אמרו ״מאניה דיפרסיה״.",w:1},
+{g:"רפואי ובדיקות",q:"בדיקות דם ותפקודי בלוטת התריס?",a:"תקינות, מלפני חודשיים.",w:1},
+{g:"אחר",q:"איזו מוזיקה אתה אוהב?",a:"רוק בעיקר.",w:0},
+{g:"אחר",q:"באיזו שפת תכנות אתה עובד?",a:"פייתון ו-TypeScript.",w:0}],
+opts:["mdd","bp1","bp2","cyclo","bpd","pdd"],dx:["bp2"],
+spec:"אפיזודה נוכחית: דיכאונית.",
+why:"יש אפיזודה דיכאונית מז׳ורית נוכחית (ואפיזודות קודמות), ובנוסף אפיזודה היפומאנית: חמישה ימים (מעל הסף של ארבעה), יותר משלושה תסמינים (ירידה בצורך בשינה, מעוף רעיונות, דברנות, פעילות מוגברת, הוצאות), שינוי שנצפה על ידי אחרים, בלי פגיעה חמורה, אשפוז או פסיכוזה. מעולם לא הייתה מאניה, ולכן האבחנה היא דו-קוטבית II ולא MDD.",
+pearl:"השאלה על היפומאניה ושיחה עם בן או בת זוג משנות את התוכנית הטיפולית: נוגד-דיכאון לבדו עלול לעורר מאניה, ויש לשקול מייצב מצב רוח.",
+kw:["היפומאני","4|ארבעה|חמישה","שינה","אחרים|זוג|נצפה","אשפוז|פסיכוט|מאניה","דיכאון"]},
+
+{id:"c3",name:"נועה",age:26,who:"אישה בת 26, סטודנטית לעיצוב",set:"מרפאה, הפניה ממיון אחרי ביקור שלישי",cc:"הלב שלי פתאום דופק כאילו הוא יוצא החוצה. אני בטוחה שאני הולכת למות.",
+mse:"מתוחה, מתנועעת בכיסא, נושמת מהר כשמדברת על ההתקפים. אפקט חרדתי. חשיבה מאורגנת, עסוקה בבריאות הלב. תובנה חלקית: ״אולי הרופאים פספסו משהו״.",
+qs:[
+{g:"חרדה",q:"תתארי התקף טיפוסי.",a:"פתאום הלב דופק, אני מזיעה, אין לי אוויר, הידיים נרדמות, והכול נראה לא אמיתי. אני בטוחה שאני מתה. זה מגיע לשיא תוך כמה דקות ונרגע אחרי רבע שעה.",w:2},
+{g:"חרדה",q:"מה גורם להתקפים? הם קורים במצבים מסוימים?",a:"זה קורה גם כשאני רגועה מול הטלוויזיה. פעם התעוררתי מזה באמצע הלילה.",w:2},
+{g:"חרדה",q:"מאז מתי, ובאיזו תדירות?",a:"התחיל לפני ארבעה חודשים, פעמיים או שלוש בשבוע.",w:1},
+{g:"חרדה",q:"מה קורה בין ההתקפים?",a:"אני כל הזמן חושבת מתי יגיע הבא ומה אם יקרה לי משהו רציני.",w:2},
+{g:"חרדה",q:"יש מקומות או מצבים שאת נמנעת מהם?",a:"הפסקתי לנסוע באוטובוס, לא נכנסת לקניון לבד, והולכת לסופר רק עם אמא. אני מפחדת שיקרה התקף ולא אוכל לצאת או שלא יעזרו לי.",w:2},
+{g:"חרדה",q:"האם ההתקפים קשורים בעיקר לפחד ממבוכה מול אנשים?",a:"לא, זה לא קשור לאנשים. זה יכול לקרות גם כשאני לבד בבית.",w:1},
+{g:"רפואי ובדיקות",q:"אילו בדיקות רפואיות נעשו?",a:"א.ק.ג. ובדיקות דם במיון היו תקינים. גם TSH מלפני חודש תקין. אין לי בעיות רפואיות.",w:2},
+{g:"חומרים",q:"קפה, משקאות אנרגיה, תרופות או חומרים?",a:"שתי כוסות קפה ביום. לא משתמשת בחומרים ולא לוקחת תרופות.",w:2},
+{g:"מצב רוח",q:"איך מצב הרוח הכללי?",a:"קצת מבואסת מהמגבלות, אבל אני עדיין נהנית מדברים ולא בדיכאון.",w:1},
+{g:"בטיחות וסיכון",q:"מחשבות על מוות או פגיעה עצמית?",a:"לא. אני דווקא מפחדת למות.",w:1},
+{g:"היסטוריה",q:"היו אירועים טראומטיים?",a:"לא שאני יודעת.",w:1},
+{g:"אחר",q:"מה את לומדת?",a:"עיצוב גרפי, שנה שלישית.",w:0}],
+opts:["panic","agora","gad","social","iad","phobia"],dx:["panic","agora"],
+spec:"אבחנה כפולה: הפרעת פאניקה ואגורפוביה.",
+why:"התקפים חוזרים ובלתי צפויים עם יותר מארבעה תסמינים, שמגיעים לשיא תוך דקות, ואחריהם יותר מחודש של דאגה ושל הימנעות. נשללו גורמים רפואיים וחומרים. בנוסף יש פחד והימנעות מיותר משני מצבים אגורפוביים (תחבורה ציבורית, מקומות סגורים, יציאה לבד), מתוך חשש שלא תוכל להימלט או לקבל עזרה. ב-DSM-5 שתי האבחנות נפרדות, ומאבחנים את שתיהן. לגבי משך האגורפוביה (שישה חודשים) יש לעקוב, ולכן היא סבירה אך דורשת אימות.",
+pearl:"שלילה רפואית בסיסית (א.ק.ג., TSH, קפאין וסטימולנטים) חיונית לפני אבחנת פאניקה, אבל אין להמשיך לשלוח לבדיקות חוזרות. הן מחזקות את החרדה.",
+kw:["בלתי צפוי|משום מקום|לא צפוי","דקות","4|ארבעה","חודש","דאגה","הימנע","רפואי|tsh|קפה"]},
+
+{id:"c4",name:"אבי",age:52,who:"גבר בן 52, מנהל עבודה בבניין, נשוי",set:"מרפאה ראשונית, ייעוץ פסיכולוגי משולב",cc:"אני לא ישן. תנו לי משהו לשינה וזהו.",
+mse:"פנים סמוקות, רעד קל בידיים, מזיע. מתגונן ורגזן כשנשאל על הרגלים. אפקט מתוח. חשיבה מאורגנת. תובנה ירודה.",
+qs:[
+{g:"שינה ותפקוד גופני",q:"תתאר את השינה שלך.",a:"נרדם מהר, אבל מתעורר בשלוש בלילה עם דפיקות לב והזעה ולא חוזר לישון.",w:1},
+{g:"חומרים",q:"כמה אלכוהול אתה שותה בשבוע רגיל?",a:"כמה בירות... טוב, בערב בערך חצי בקבוק וודקה. בסוף שבוע יותר.",w:2},
+{g:"חומרים",q:"ניסית לצמצם או להפסיק?",a:"אחרי שאשתי צעקה ניסיתי להפסיק. החזקתי יומיים. אני כל הזמן אומר לעצמי שאוריד.",w:2},
+{g:"חומרים",q:"מה קורה בבוקר אם לא שתית?",a:"הידיים רועדות, אני מזיע ועצבני, עד שאני שותה משהו קטן. אז זה נרגע.",w:2},
+{g:"חומרים",q:"היום אתה צריך יותר כדי להרגיש את ההשפעה?",a:"פעם בירה אחת הספיקה לי. היום חצי בקבוק בקושי עושה משהו.",w:1},
+{g:"חומרים",q:"האם השתייה פגעה בעבודה או בבית?",a:"קיבלתי אזהרה על איחורים, ואשתי מאיימת לעזוב. הפסקתי ללכת לבית הכנסת עם החבר׳ה.",w:2},
+{g:"חומרים",q:"יצא לך לנהוג אחרי שתייה?",a:"כן, כמה פעמים. אני יודע שזה לא בסדר.",w:1},
+{g:"רפואי ובדיקות",q:"מה ידוע מהבדיקות הרפואיות?",a:"הרופא אמר שהכבד קצת מוגדל והאנזימים גבוהים, ואמר להפחית. אני ממשיך לשתות.",w:2},
+{g:"מצב רוח",q:"איך מצב הרוח?",a:"לא מאושר, אבל לא דיכאון. אני פשוט צריך לישון.",w:1},
+{g:"בטיחות וסיכון",q:"מחשבות על מוות או על פגיעה עצמית?",a:"לא, אין דבר כזה.",w:1},
+{g:"מידע ממקור נוסף",q:"אפשר לשמוע את אשתך?",a:"אשתו: ״כבר שנתיים הוא שותה כל ערב. מצאתי בקבוקים מוסתרים במחסן. פעם אחת נפל במדרגות.״",w:1},
+{g:"אחר",q:"איפה גדלת?",a:"בבאר שבע.",w:0},
+{g:"אחר",q:"איזו קבוצה אתה אוהד?",a:"הפועל, מה שאלה.",w:0}],
+opts:["aud","insomnia","mdd","gad","panic","bp1"],dx:["aud"],
+spec:"חמורה (שישה תסמינים ומעלה). יש סימני גמילה בוקר.",
+why:"מתקיימים לפחות שמונה מתוך 11 קריטריונים בשנה האחרונה: שתייה מעבר למתוכנן, ניסיונות כושלים להפחית, כישלון בחובות (אזהרה בעבודה), ויתור על פעילויות, שתייה במצבים מסוכנים (נהיגה), המשך למרות נזק כבדי, סבילות וגמילה (רעד בוקר, ״שתייה מרגיעה״). היקיצות הליליות עם הזעה ודפיקות לב מתאימות לגמילה לילית. לכן אין לאבחן אינסומניה נפרדת, כי השינה מוסברת על ידי החומר.",
+pearl:"סימני גמילה מאלכוהול מחייבים הערכה רפואית לגבי גמילה בטוחה (סיכון לפרכוסים ולדליריום טרמנס). לא נותנים ״כדור שינה״ בלי בירור שתייה.",
+kw:["2|שניים|6|שישה|חמורה","שליטה|להפחית","גמילה|רעד","סבילות","עבודה|חובות","כבד|נזק","נהיגה|מסוכנ","שינה"]},
+
+{id:"c5",name:"דניאל",age:20,who:"גבר בן 20, סטודנט לכלכלה, גר עם הוריו",set:"חדר מיון פסיכיאטרי, הובא על ידי הוריו",cc:"(ההורים:) הוא הפסיק לצאת מהחדר ואומר שהשכנים משדרים לו מחשבות.",
+mse:"מוזנח, לא התגלח. חשדן, מסתכל לעבר הדלת. מגיב לגירויים פנימיים, עוצר באמצע משפט ומקשיב. אפקט שטוח. דיבור משיק לעיתים. דלוזיות של רדיפה ושל שידור מחשבות. תובנה נעדרת.",
+qs:[
+{g:"מידע ממקור נוסף",q:"(להורים) מתי התחילו השינויים, ואיך תפקד לפני כן?",a:"לפני כשלושה חודשים. עד אז היה סטודנט רגיל, עם חברים, מצטיין. השינוי הגיע די מהר.",w:2},
+{g:"חשיבה ותפיסה",q:"אתה שומע קולות או רואה דברים שאחרים לא?",a:"יש קולות שמעירים על כל מה שאני עושה. ״עכשיו הוא קם, עכשיו הוא פותח מקרר״. שניים מדברים ביניהם.",w:2},
+{g:"חשיבה ותפיסה",q:"ספר לי על השכנים.",a:"הם שתלו מצלמות ומשדרים את המחשבות שלי לכל הבניין. כולם יודעים מה אני חושב.",w:2},
+{g:"חומרים",q:"שימוש בקנאביס, בסמים אחרים או באלכוהול?",a:"עישנתי גראס בתיכון. כבר שנה שלא. (בדיקת שתן לחומרים במיון: שלילית.)",w:2},
+{g:"מצב רוח",q:"היו תקופות של מצב רוח מרומם מאוד, או דיכאון ממושך?",a:"לא. אני לא עצוב ולא שמח, אני פשוט צריך להיזהר. (ההורים מאשרים: אין תקופות כאלה.)",w:2},
+{g:"שינה ותפקוד גופני",q:"איך התפקוד היומיומי?",a:"(ההורים:) הפסיק להגיע לאוניברסיטה, לא מתקלח, אוכל רק אוכל סגור באריזה.",w:1},
+{g:"רפואי ובדיקות",q:"נעשה בירור רפואי ונוירולוגי?",a:"בדיקה נוירולוגית, בדיקות דם ו-CT ראש תקינים. אין חום, אין היסטוריה של פרכוסים.",w:2},
+{g:"בטיחות וסיכון",q:"יש לך מחשבות לפגוע בשכנים או בעצמך?",a:"אמרתי שאני אגן על עצמי אם יצטרכו. אין לי נשק. לא חושב להתאבד. (ההורים: אין נשק בבית.)",w:2},
+{g:"היסטוריה",q:"מחלות נפש במשפחה?",a:"(ההורים:) סבתא אושפזה כמה פעמים, לא דיברו על זה.",w:1},
+{g:"היסטוריה",q:"היו קשיים התפתחותיים או חברתיים בילדות?",a:"(ההורים:) לא, ילד רגיל וחברותי.",w:1},
+{g:"אחר",q:"באיזו קבוצת כדורגל אתה תומך?",a:"זה לא משנה עכשיו. הם מקשיבים.",w:0}],
+opts:["scz","scf","brief","schaff","delus","bp1"],dx:["scf"],
+spec:"״זמנית״, כי המטופל עדיין לא החלים. לעקוב: אם התסמינים יימשכו מעבר לשישה חודשים, האבחנה תשתנה לסכיזופרניה.",
+why:"קריטריון A מתקיים: הזיות שמיעה מעירות, דלוזיות רדיפה ושידור מחשבות, תסמינים שליליים (אפקט שטוח, הזנחה). המשך הכולל כשלושה חודשים, כלומר בין חודש לשישה חודשים. לכן סכיזופרניפורמית ולא סכיזופרניה (שישה חודשים) ולא הפרעה פסיכוטית קצרה (פחות מחודש). נשללו חומרים, מצב רפואי ואפיזודות מצב רוח, ולכן לא סכיזואפקטיבית ולא דו-קוטבית. הפרעה דלוזיונלית אינה מתאימה, כי יש הזיות בולטות ותסמינים שליליים.",
+pearl:"בפסיכוזה ראשונה תמיד: בדיקת שתן לחומרים, בירור רפואי ונוירולוגי, הערכת סיכון לאחרים (״אגן על עצמי״) ושאלה על נשק.",
+kw:["3|שלושה","חודש","6|שישה","הזיות","דלוזי|מחשבות שווא","חומרים|שתן","מצב רוח","זמנית"]},
+
+{id:"c6",name:"רחל",age:82,who:"אישה בת 82, אלמנה, גרה לבד",set:"מחלקה פנימית, ייעוץ פסיכולוגי",cc:"(הצוות:) היא מבולבלת ורואה ילדים בחדר. אולי דמנציה? אולי פסיכוזה?",
+mse:"ישנונית לסירוגין, נרדמת באמצע שיחה. קשב ירוד מאוד. לא מתמצאת בזמן ובמקום. דיבור לא עקבי. הזיות ראייה. מצב הרוח לא ניתן להערכה.",
+qs:[
+{g:"מידע ממקור נוסף",q:"(לבת) איך תפקדה אמך לפני האשפוז?",a:"עד לפני שלושה ימים הייתה עצמאית לגמרי, נסעה באוטובוס, פתרה תשבצים וניהלה את הכסף.",w:2},
+{g:"מידע ממקור נוסף",q:"(לצוות) האם המצב משתנה במהלך היום?",a:"בבוקר היא צלולה יחסית ומזהה את הבת. בערב מבולבלת מאוד, מנסה לרדת מהמיטה ותולשת את העירוי.",w:2},
+{g:"קוגניציה",q:"בדיקת קשב: מני את ימי השבוע מהסוף להתחלה.",a:"״שבת... ראשון... לא, רגע...״ לא מצליחה, מאבדת את המשימה באמצע.",w:2},
+{g:"רפואי ובדיקות",q:"מה מראים הסימנים החיוניים ובדיקות המעבדה?",a:"חום 38.2, בדיקת שתן עם עדות לזיהום, נתרן נמוך מעט, סימנים להתייבשות.",w:2},
+{g:"רפואי ובדיקות",q:"אילו תרופות היא מקבלת, ומה השתנה לאחרונה?",a:"לפני שבוע התחילו לה תרופה אנטיכולינרגית לשלפוחית רגיזה. בנוסף, בבית קיבלה כדור שינה ״לפי הצורך״.",w:2},
+{g:"חשיבה ותפיסה",q:"מה את רואה בחדר?",a:"ילדים קטנים יושבים על המיטה. למה אף אחד לא לוקח אותם הביתה?",w:1},
+{g:"היסטוריה",q:"(לבת) היו בעבר בעיות נפשיות או טיפול?",a:"אף פעם. גם לא שכחה מיוחדת לפני כן.",w:1},
+{g:"חומרים",q:"(לבת) האם היא שותה אלכוהול?",a:"לא שותה בכלל.",w:1},
+{g:"מצב רוח",q:"(לבת) האם הייתה מדוכאת לפני כן?",a:"לא, הייתה פעילה ושמחה. בדיוק חזרה מטיול עם הגמלאים.",w:1},
+{g:"אחר",q:"כמה נכדים יש לה?",a:"שבעה, ונינה אחת.",w:0}],
+opts:["delirium","ncd","scz","brief","mdd","delus"],dx:["delirium"],
+spec:"אטיולוגיות מרובות: זיהום בדרכי השתן, התייבשות והפרעת מלחים, ותרופה אנטיכולינרגית. סוג מעורב.",
+why:"הופעה חריפה (תוך ימים) עם שינוי ברור מתפקוד בסיס תקין, הפרעה בקשב ובמודעות, תנודתיות במהלך היממה (צלולה בבוקר, מבולבלת בערב), הפרעה קוגניטיבית נוספת (התמצאות) והפרעות תפיסה. יש עדות ברורה לגורמים פיזיולוגיים. דמנציה אינה מתאימה, כי לא הייתה ירידה הדרגתית קודמת. גם פסיכוזה ראשונית אינה סבירה בגיל 82, בתמונה של קשב פגוע וגורמים רפואיים.",
+pearl:"דליריום הוא מצב חירום רפואי עם תמותה גבוהה. הטיפול הוא בגורם, בהפסקת תרופות אנטיכולינרגיות ובצעדים סביבתיים (התמצאות, שינה, משקפיים ומכשירי שמיעה), ולא בתווית ״פסיכוטית״.",
+kw:["חריף|ימים","קשב","מודעות|התמצאות","תנודתי|בוקר|ערב","זיהום|רפואי","תרופה|אנטיכולינרג","דמנציה|בסיס"]},
+
+{id:"c7",name:"עומר",age:24,who:"גבר בן 24, שליח, רווק",set:"מרפאה לטיפול בטראומה, הפניה מרופא משפחה",cc:"מאז התאונה אני לא אותו בן אדם.",
+mse:"דרוך, סורק את החדר, קופץ כשנטרקת דלת במסדרון. אפקט חרד ומכווץ. חשיבה מאורגנת, עיסוק באשמה. ללא הפרעות תפיסה. תובנה טובה.",
+qs:[
+{g:"טראומה",q:"מה קרה בתאונה?",a:"לפני חמישה חודשים משאית פגעה ברכב שלנו. החבר שלי, שישב לידי, נהרג במקום. אני נלכדתי ברכב עד שחילצו אותי.",w:2},
+{g:"טראומה",q:"האירוע חוזר אליך? בחלומות, בתמונות?",a:"כל לילה כמעט. אני רואה את הפנים שלו. לפעמים ברחוב אני שומע בלמים, ופתאום אני שם, כאילו זה קורה עכשיו.",w:2},
+{g:"טראומה",q:"יש דברים שאתה נמנע מהם?",a:"אני לא נוהג, עזבתי את העבודה כשליח, לא עובר בכביש הזה ולא מדבר על זה עם אף אחד.",w:2},
+{g:"מצב רוח",q:"איך אתה רואה את עצמך ואת העולם מאז?",a:"זה בגללי. אני הצעתי לנסוע בדרך הזו. אני מרגיש מנותק מכולם, כאילו אני לא מסוגל לשמוח.",w:2},
+{g:"שינה ותפקוד גופני",q:"איך הגוף מגיב? שינה, ריכוז, בהלה?",a:"אני קופץ מכל רעש, דרוך כל הזמן, ישן שעתיים-שלוש ולא מצליח להתרכז בכלום. אני מתפוצץ על אמא שלי.",w:2},
+{g:"טראומה",q:"מתי התחילו התסמינים, והאם הם השתנו?",a:"התחילו כמה ימים אחרי, ומאז רק החמירו. עכשיו זה חמישה חודשים.",w:2},
+{g:"טראומה",q:"יש רגעים שאתה מרגיש כאילו אתה בסרט, או מנותק מהגוף?",a:"רק לרגע, כשיש פלאשבק. לא באופן קבוע.",w:1},
+{g:"חומרים",q:"אלכוהול או חומרים?",a:"שותה יותר בירות בלילה כדי להירדם. שלוש-ארבע. קודם כמעט לא שתיתי.",w:1},
+{g:"בטיחות וסיכון",q:"מחשבות על מוות או על פגיעה בעצמך?",a:"לפעמים אני חושב שהייתי צריך למות במקומו. אין לי כוונה לעשות משהו או תוכנית.",w:2},
+{g:"רפואי ובדיקות",q:"הייתה פגיעת ראש או אובדן הכרה?",a:"לא איבדתי הכרה. עשו CT בבית החולים, תקין.",w:1},
+{g:"אחר",q:"מה התחביב שלך?",a:"פעם גלשתי. עכשיו לא.",w:0}],
+opts:["ptsd","acute","adj","mdd","gad","pgd"],dx:["ptsd"],
+spec:"ללא תסמינים דיסוציאטיביים מתמשכים (רגעי ניתוק רק בזמן פלאשבק אינם מספיקים למציין). לעקוב אחרי השתייה.",
+why:"קריטריון A: חשיפה ישירה לאיום על חייו ועדות למות חבר. חודרנות: סיוטים ופלאשבקים. הימנעות: נהיגה, הכביש ושיחות על האירוע. שינויים בקוגניציה ובמצב הרוח: האשמה עצמית מעוותת, ניתוק, חוסר יכולת לשמוח. עוררות: בהלה, דריכות, שינה, ריכוז, רגזנות. המשך חמישה חודשים, יותר מחודש. הפרעת דחק חריפה מוגבלת לחודש. הפרעת הסתגלות אינה מתאימה כשמתקיימים קריטריונים ל-PTSD.",
+pearl:"עלייה בשתייה לצורך שינה שכיחה אחרי טראומה ומהווה גורם סיכון. שאלו עליה ועל אובדנות (״הייתי צריך למות במקומו״).",
+kw:["קריטריון a|חשיפה|טראומ","חודרנ|פלאשבק|סיוט","הימנע","אשמה|ניתוק|קוגניציה","עוררות|בהלה|דריכות","חודש"]},
+
+{id:"c8",name:"שירה",age:17,who:"נערה בת 17, תלמידת י״ב",set:"מרפאת מתבגרים, הפניה מהיועצת ומהאם",cc:"אמא שלי מגזימה. אני פשוט אוכלת בריא.",
+mse:"רזה מאוד, לבושה בשכבות רחבות. משתפת פעולה במינימום, אפקט מכווץ. חשיבה עסוקה באוכל ובקלוריות. תובנה ירודה לגבי חומרת המצב.",
+qs:[
+{g:"רפואי ובדיקות",q:"מה הגובה והמשקל, והאם היה שינוי?",a:"גובה 1.65, משקל 44 ק״ג (BMI כ-16.2). ירדה תשעה ק״ג בחצי שנה.",w:2},
+{g:"אכילה",q:"תתארי יום אכילה רגיל.",a:"ארוחה אחת בערב, סלט ויוגורט. אני סופרת קלוריות ולא עוברת 600 ביום.",w:2},
+{g:"אכילה",q:"מה יקרה אם תעלי במשקל?",a:"אם אעלה קילו אני אשתגע. זה הדבר הכי מפחיד.",w:2},
+{g:"אכילה",q:"איך את רואה את הגוף שלך?",a:"הירכיים והבטן שלי עדיין שמנות. כשאני מרזה אני מרגישה שאני שווה משהו.",w:2},
+{g:"אכילה",q:"יש התקפי אכילה, הקאות, משלשלים או משתנים?",a:"לא. אף פעם לא הקאתי ולא היו לי בולמוסים.",w:2},
+{g:"אכילה",q:"פעילות גופנית?",a:"רצה כל יום שעה, גם כשאני חולה.",w:1},
+{g:"רפואי ובדיקות",q:"מה מצב הסימנים החיוניים?",a:"דופק 48 במנוחה, לחץ דם 85/55, ידיים קרות. אשלגן תקין.",w:2},
+{g:"שינה ותפקוד גופני",q:"שינויים במחזור?",a:"לא קיבלתי מחזור ארבעה חודשים.",w:1},
+{g:"מצב רוח",q:"איך מצב הרוח? מחשבות על מוות או על פגיעה עצמית?",a:"קצת עצבנית ועייפה. אין לי מחשבות כאלה.",w:2},
+{g:"אחר",q:"יש לך מחשבות מטרידות אחרות, טקסים של סדר או ניקיון?",a:"לא באמת. רק סביב אוכל.",w:1},
+{g:"אחר",q:"לאיזו מגמה את הולכת?",a:"ביולוגיה ופיזיקה.",w:0}],
+opts:["an","bn","bed","arfid","bdd","mdd"],dx:["an"],
+spec:"סוג מגביל (אין בולמוסים או טיהור בשלושת החודשים האחרונים). מתבגרת, ולכן החומרה נקבעת לפי אחוזוני BMI לגיל. סימנים חיוניים (דופק 48, לחץ דם נמוך) מחייבים הערכה רפואית דחופה.",
+why:"הגבלת צריכה קלורית שהובילה למשקל נמוך משמעותית, פחד עז מעלייה במשקל, הפרעה בחוויית הגוף והשפעה מופרזת של המשקל על הערך העצמי. שלושת הקריטריונים מתקיימים. אין בולמוסים או התנהגויות טיהור, ולכן סוג מגביל. ARFID אינה מתאימה כי יש עיסוק במשקל ובצורת הגוף. היעדר הווסת אינו קריטריון ב-DSM-5, אך הוא מעיד על חומרה רפואית.",
+pearl:"באנורקסיה יש את שיעורי התמותה הגבוהים מבין ההפרעות הנפשיות. דופק מתחת ל-50, לחץ דם נמוך והפרעות אלקטרוליטים הם קריטריונים לשקול אשפוז.",
+kw:["הגבלה|מגביל","משקל|bmi","פחד","גוף|דימוי","ערך|הערכה עצמית","בולמוס|הקאה|טיהור","דופק|סימנים חיוניים"]},
+
+{id:"c9",name:"גל",age:35,who:"גבר בן 35, איש מכירות, בזוגיות",set:"קליניקה פרטית, פנה בעצמו",cc:"אני מאבד את העבודה השלישית שלי בשנתיים. אני לא מצליח להתרכז.",
+mse:"מתנועע בכיסא, משחק בטלפון, קוטע את הבודק מספר פעמים ומתנצל. אפקט מלא ותואם, מתוסכל. חשיבה מאורגנת אך קופצת בין נושאים. תובנה טובה.",
+qs:[
+{g:"קשב",q:"ממתי אתה זוכר קשיים כאלה?",a:"תמיד. בבית הספר קראו לי ״עצלן מוכשר״. הייתי מצליח במבחנים בעל פה ונכשל בעבודות.",w:2},
+{g:"מידע ממקור נוסף",q:"יש תעודות מבית הספר או דיווח מההורים?",a:"אמא הביאה תעודות מכיתות ג׳ עד ו׳: ״מפריע, לא מרוכז, שוכח ספרים, לא מסיים משימות.״",w:2},
+{g:"קשב",q:"תתאר את קשיי הקשב היום.",a:"אני עושה טעויות של חוסר תשומת לב בהצעות מחיר, לא מסיים פרויקטים, מאבד מפתחות וארנק, נמנע מדוחות ארוכים, מוסח מכל התראה, ושוכח פגישות.",w:2},
+{g:"קשב",q:"ומה לגבי אי-שקט ואימפולסיביות?",a:"קשה לי לשבת בישיבות, אני מדבר הרבה, עונה לפני שסיימו לשאול, לא סובל תורים וקוטע אנשים. הבוס אמר שאני ״מתפרץ״.",w:2},
+{g:"מידע ממקור נוסף",q:"זה קורה גם מחוץ לעבודה?",a:"בת הזוג אומרת שאני שוכח לשלם חשבונות, משאיר דברים באמצע, ושאי אפשר לדבר איתי בלי שאקפוץ לנושא אחר.",w:2},
+{g:"מצב רוח",q:"איך מצב הרוח? אתה נהנה מדברים?",a:"מתוסכל מהפיטורין, אבל לא בדיכאון. אני נהנה מכדורסל ומהחברים. אין לי מחשבות על מוות.",w:2},
+{g:"מצב רוח",q:"היו תקופות של כמה ימים עם צורך מועט בשינה ואנרגיה חריגה?",a:"לא. אני תמיד באותה אנרגיה. זה לא בא והולך.",w:1},
+{g:"חרדה",q:"אתה דאגן? יש חרדות?",a:"לא במיוחד. אני דווקא לא מספיק דואג, לפי בת הזוג.",w:1},
+{g:"חומרים",q:"שימוש בחומרים או באלכוהול?",a:"הרבה קפה. לא מעשן קנאביס. בירה פה ושם.",w:1},
+{g:"שינה ותפקוד גופני",q:"איך השינה?",a:"ישן טוב, שש או שבע שעות.",w:1},
+{g:"אחר",q:"איזה רכב יש לך?",a:"מאזדה 3. למה?",w:0}],
+opts:["adhd","mdd","gad","bp2","asd","pdd"],dx:["adhd"],
+spec:"מצגת משולבת (קשב והיפראקטיביות-אימפולסיביות), חומרה בינונית.",
+why:"במבוגר מעל גיל 17 נדרשים חמישה תסמינים לפחות בתחום. כאן יש יותר משישה בתחום הקשב ויותר מחמישה בתחום ההיפראקטיביות-אימפולסיביות. יש עדות להופעה לפני גיל 12 (תעודות), תסמינים בשתי מסגרות לפחות (עבודה ובית), ופגיעה תפקודית (פיטורין). נשללו דיכאון (נהנה מדברים, הקשיים קדמו לתסכול), חרדה, היפומאניה (הקשיים אינם אפיזודיים), חומרים והפרעות שינה.",
+pearl:"במבוגרים, ההיסטוריה ההתפתחותית והמידע ממקור נוסף הכרחיים. קשיי ריכוז ״חדשים״ בבגרות מכוונים בדרך כלל לאבחנה אחרת.",
+kw:["12|ילדות|תעודות","5|חמישה","מסגרות|בית|עבודה","קשב","היפראקטיב|אימפולסיב","דיכאון","תפקוד|פיטורין"]},
+
+{id:"c10",name:"ליאת",age:23,who:"אישה בת 23, סטודנטית (החליפה תחום לימודים שלוש פעמים)",set:"חדר מיון, אחרי פגיעה עצמית",cc:"הוא לא ענה לי בטלפון. לא יכולתי לסבול את זה.",
+mse:"חתכים שטחיים טריים באמה, צלקות ישנות רבות. בוכה ואז כועסת על הצוות. אפקט לאביל ועז. חשיבה מאורגנת. ללא תסמינים פסיכוטיים. תובנה חלקית.",
+qs:[
+{g:"בטיחות וסיכון",q:"מה רצית שיקרה כשפגעת בעצמך? יש לך עכשיו מחשבות למות?",a:"לא רציתי למות. רציתי ״להרגיש משהו״, שהלחץ ייצא. עכשיו אין לי כוונה. אבל ניסיתי פעם לבלוע כדורים לפני שלוש שנים.",w:2},
+{g:"בטיחות וסיכון",q:"ממתי את פוגעת בעצמך?",a:"מגיל 15. בעיקר אחרי ריבים או כשמרגישה שעוזבים אותי.",w:2},
+{g:"יחסים",q:"איך נראות מערכות היחסים שלך?",a:"בהתחלה הוא האדם המושלם. אחרי כמה שבועות אני מגלה כמה הוא אכזרי. עם חברות זה אותו דבר.",w:2},
+{g:"יחסים",q:"מה קורה כשמישהו קרוב מתרחק?",a:"אני מתקשרת שלושים פעמים, מאיימת שאפגע בעצמי. אני לא מסוגלת להיות לבד.",w:2},
+{g:"מצב רוח",q:"כמה זמן נמשכים שינויי מצב הרוח?",a:"שעות. יכול להיות טוב בבוקר, הרס בצהריים בגלל הודעה, ובערב שוב בסדר.",w:2},
+{g:"מצב רוח",q:"היו תקופות של כמה ימים רצופים עם צורך מועט בשינה ואנרגיה גבוהה?",a:"לא כמה ימים. יש לילות שאני לא ישנה כי אני בוכה, אבל לא אנרגיה.",w:2},
+{g:"מצב רוח",q:"איך את מרגישה בתוכך רוב הזמן?",a:"ריקה. כאילו יש חור.",w:1},
+{g:"אחר",q:"מי את? מה את רוצה מהחיים?",a:"אין לי מושג. כל שנה אני מישהי אחרת. החלפתי שלושה תחומי לימוד וסגנון לבוש.",w:1},
+{g:"אחר",q:"יש התנהגויות אימפולסיביות נוספות?",a:"התקפי אכילה, קניות שאני לא יכולה להרשות לעצמי, ונהיגה מהירה כשאני עצבנית.",w:1},
+{g:"אחר",q:"איך את מתמודדת עם כעס?",a:"אני מתפוצצת. שברתי פעם טלפון על הקיר.",w:1},
+{g:"טראומה",q:"איך הייתה הילדות?",a:"אבא עזב כשהייתי בת 6, אמא הייתה עסוקה בעצמה. הייתה הזנחה.",w:1},
+{g:"חשיבה ותפיסה",q:"קורה שאת מרגישה מנותקת או חושדת באנשים בזמן לחץ?",a:"כשמאוד לחוץ אני מרגישה כאילו אני לא בגוף, ושכולם מדברים עליי. זה עובר.",w:1},
+{g:"חומרים",q:"שימוש בחומרים או באלכוהול?",a:"שותה במסיבות, לפעמים הרבה. לא כל יום.",w:1},
+{g:"אחר",q:"מה התוכנית שלך לסוף השבוע?",a:"לא יודעת.",w:0}],
+opts:["bpd","bp2","mdd","ptsd","npd","adhd"],dx:["bpd"],
+spec:"נדרש להשלים הערכת סיכון מלאה ותוכנית בטיחות. לבחון טיפול מותאם (כמו DBT).",
+why:"מתקיימים יותר מחמישה מתוך תשעה קריטריונים, בדפוס יציב מגיל ההתבגרות: מאמצים נואשים להימנע מנטישה, יחסים לא יציבים עם אידיאליזציה ודה-ולואציה, הפרעת זהות, אימפולסיביות בכמה תחומים, פגיעה עצמית חוזרת, חוסר יציבות רגשית תגובתית (שעות), ריקנות, כעס עז, ודיסוציאציה ופרנויה חולפות בלחץ. דו-קוטבית II נשללה, כי אין אפיזודות מובחנות של ארבעה ימים עם אנרגיה מוגברת.",
+pearl:"פגיעה עצמית ללא כוונה אובדנית אינה שוללת סיכון אובדני: יש ניסיון קודם. תמיד הבחינו בין פגיעה עצמית לא-אובדנית לבין התנהגות אובדנית, ותעדו את שתיהן.",
+kw:["5|חמישה","נטישה","יחסים|אידיאליזציה","זהות","אימפולסיב","פגיעה עצמית","שעות|תגובתי","ריקנות","דו קוטבית|היפומאני"]},
+{id:"c11",name:"אורי",age:29,who:"גבר בן 29, מהנדס תוכנה, נשוי ואב לתינוקת",set:"מרפאה לבריאות הנפש, הפניה מרופא עור",cc:"אני לא יכול להפסיק לשטוף ידיים. אני יודע שזה מטורף.",
+mse:"ידיים אדומות וסדוקות. מתנצל ונבוך. אפקט חרד. חשיבה מאורגנת, עיסוק בזיהום ובחיידקים. ללא הפרעות תפיסה. תובנה טובה.",
+qs:[
+{g:"חרדה",q:"מה עובר לך בראש לפני השטיפה?",a:"מחשבה שיש לי חיידקים על הידיים ושאדביק את התינוקת ומשהו נורא יקרה לה בגללי. זה קופץ לי לראש בלי שאני רוצה.",w:2},
+{g:"חרדה",q:"מה קורה אם אתה לא שוטף?",a:"החרדה עולה עד שאני לא יכול לנשום. אחרי השטיפה יש הקלה לכמה דקות, ואז זה מתחיל מחדש.",w:2},
+{g:"חרדה",q:"כמה זמן ביום זה לוקח?",a:"שלוש או ארבע שעות. מקלחת של שעה, שטיפת ידיים עשרות פעמים, לפי סדר קבוע, עד שזה ״מרגיש נכון״.",w:2},
+{g:"חרדה",q:"יש דברים נוספים שאתה בודק או עושה בראש?",a:"אני בודק שהגז סגור שוב ושוב, וסופר עד שבע בראש כשעולה מחשבה רעה.",w:1},
+{g:"חשיבה ותפיסה",q:"אתה חושב שהחשש הגיוני?",a:"לא. אני יודע שזה מוגזם, אבל ברגע עצמו זה מרגיש אמיתי לגמרי.",w:2},
+{g:"היסטוריה",q:"ממתי זה קורה?",a:"תמיד הייתי מסודר, אבל זה התפרץ לפני שמונה חודשים, אחרי הלידה.",w:1},
+{g:"שינה ותפקוד גופני",q:"איך זה משפיע על החיים שלך?",a:"אני מאחר לעבודה, כמעט לא מחזיק את הבת שלי, ואשתי מותשת.",w:1},
+{g:"היסטוריה",q:"היו לך טיקים בעבר?",a:"בילדות היה לי מצמוץ חזק כמה חודשים, ואז זה עבר.",w:1},
+{g:"מצב רוח",q:"איך מצב הרוח? אתה עדיין נהנה מדברים?",a:"מתוסכל ומבואס מהמצב, אבל אני עדיין נהנה מכדורגל ומחברים.",w:1},
+{g:"בטיחות וסיכון",q:"יש מחשבות לפגוע בעצמך או במישהו אחר?",a:"חס וחלילה. לפעמים קופצת לי תמונה שאני מפיל אותה, וזה מזעזע אותי. אין לי שום רצון לפגוע בה, ואני נמנע מלהחזיק אותה ליד המדרגות.",w:2},
+{g:"חרדה",q:"אתה דואג גם מכסף, מהעבודה ומהבריאות?",a:"לא במיוחד. רק העניין הזה.",w:1},
+{g:"חשיבה ותפיסה",q:"אתה שומע קולות או רואה דברים שאחרים לא?",a:"לא.",w:1},
+{g:"אחר",q:"באיזו חברה אתה עובד?",a:"סטארט-אפ קטן בתל אביב.",w:0}],
+opts:["ocd","gad","ocpd","iad","mdd","delus"],dx:["ocd"],
+spec:"עם תובנה טובה או סבירה. כדאי לברר אם היה בעבר אבחנה של הפרעת טיקים, לצורך המציין ״קשור לטיקים״. הופעה אחרי לידה שכיחה גם אצל אבות.",
+why:"יש אובססיות (זיהום, ותמונות חודרניות של פגיעה בתינוקת) שנחוות כחודרניות ולא רצויות, וקומפולסיות (שטיפה, בדיקה, ספירה) שנועדו להפחית חרדה, אף שאינן קשורות באופן מציאותי לסכנה. הן גוזלות שלוש עד ארבע שעות ביום ופוגעות בתפקוד. זו לא חרדה מוכללת, כי הדאגה ממוקדת ולא בנושאים יומיומיים רבים. זו לא הפרעת אישיות אובססיבית-כפייתית, כי התסמינים זרים לו וגורמים מצוקה. גם אין דלוזיה, כי התובנה טובה.",
+pearl:"מחשבות חודרניות על פגיעה בתינוק שכיחות ב-OCD אחרי לידה. הן זרות לאדם ומעוררות בו זעזוע, ואינן מעלות סיכון לפגיעה. חשוב לזהות אותן נכון ולא להבהיל את ההורה, וגם לתעד הערכת סיכון זהירה.",
+kw:["אובססי|חודרני","קומפולסי|טקס|שטיפה","חרדה|להפחית","שעה|שעות","תובנה","לא רוצה|זר|אגו"]},
+
+{id:"c12",name:"מרים",age:51,who:"אישה בת 51, מורה להיסטוריה, נשואה",set:"מרפאת כאב, הפניה מאורתופד",cc:"אף אחד לא מבין כמה הכאב הזה נורא. בטח פספסו משהו.",
+mse:"יושבת בזהירות ומשנה תנוחה. הביאה תיק עבה של בדיקות. אפקט חרד ומתוסכל. חשיבה מאורגנת, עסוקה בכאב ובחשש ממחלה. ללא הפרעות תפיסה. תובנה ירודה.",
+qs:[
+{g:"תסמינים גופניים",q:"ספרי לי על הכאב.",a:"כאב בגב התחתון כבר שלוש שנים, לפעמים קורן לרגל. אף רופא לא מוצא סיבה רצינית.",w:1},
+{g:"רפואי ובדיקות",q:"מה הראו הבדיקות?",a:"ב-MRI יש בלט דיסק קטן. האורתופד והנוירולוג אמרו שזה לא מסביר כאב כזה. אין ממצאים נוירולוגיים.",w:2},
+{g:"תסמינים גופניים",q:"מה לדעתך קורה בגוף שלך?",a:"אני בטוחה שזה משהו חמור, אולי גידול בעמוד השדרה שלא ראו. אני לא ישנה מהמחשבה הזו.",w:2},
+{g:"תסמינים גופניים",q:"כמה זמן ביום את מקדישה לכאב?",a:"רוב היום. אני מחפשת באינטרנט, מתעדת את הכאב ביומן והולכת לרופאים כמה פעמים בחודש.",w:2},
+{g:"שינה ותפקוד גופני",q:"איך זה משפיע על התפקוד?",a:"יצאתי לחופשת מחלה, הפסקתי לפגוש חברות, ובעלי עושה הכול בבית.",w:2},
+{g:"תסמינים גופניים",q:"מה קורה כשרופא מרגיע אותך?",a:"אני נרגעת ליום, ואז חושבת שהוא לא בדק מספיק.",w:1},
+{g:"מצב רוח",q:"איך מצב הרוח? את עדיין נהנית מדברים?",a:"עצובה מהמצב, אבל לא כל יום. אני עדיין נהנית מהנכדים.",w:2},
+{g:"בטיחות וסיכון",q:"יש מחשבות על מוות או על פגיעה בעצמך?",a:"לא. אני רוצה שיטפלו בי.",w:1},
+{g:"חרדה",q:"יש התקפים פתאומיים של דפיקות לב ופחד?",a:"לא.",w:1},
+{g:"תסמינים גופניים",q:"יש חולשה, שיתוק או אובדן תחושה?",a:"לא, רק כאב.",w:1},
+{g:"אחר",q:"ביקשת הכרה בנכות או פיצוי מביטוח?",a:"לא. אני רוצה לחזור ללמד, לא כסף.",w:1},
+{g:"חומרים",q:"כמה משככי כאבים את לוקחת?",a:"אופטלגין, ולפעמים פרקוסט לפי מרשם. לא יותר מהמותר.",w:1},
+{g:"אחר",q:"מה את מלמדת?",a:"היסטוריה בחטיבת ביניים.",w:0}],
+opts:["ssd","iad","fnd","factitious","mdd","gad"],dx:["ssd"],
+spec:"עם כאב בולט; מתמשך (יותר מחצי שנה); חומרה בינונית עד חמורה.",
+why:"יש תסמין גופני מטריד (כאב גב) ותגובה מופרזת לו: מחשבות לא פרופורציונליות על החומרה, חרדה גבוהה ומתמשכת, וזמן ואנרגיה מופרזים. זה נמשך שלוש שנים. העובדה שיש בלט דיסק אינה שוללת את האבחנה, כי ב-DSM-5 התסמין לא חייב להיות ״בלתי מוסבר רפואית״. זו לא חרדת מחלה, כי במוקד יש תסמין גופני בולט. זו לא הפרעת תסמין נוירולוגי תפקודי, כי אין תסמין נוירולוגי. אין זיוף (לא הפרעה בדויה) ואין תמריץ חיצוני (לא התחזות). אין תמונה מלאה של דיכאון.",
+pearl:"מטופלים עם הפרעת תסמין סומטי שומעים לעיתים קרובות בהפניה לפסיכולוג ״זה בראש שלך״. מתחילים בהכרה בכאב ובמטרות תפקודיות, ומתאמים עם הרופא המטפל כדי לצמצם בדיקות חוזרות.",
+kw:["כאב|תסמין","מופרז|לא פרופורציונ","חרדה","זמן|אנרגיה","6|שישה|שנים","רפואי|בדיקות"]},
+
+{id:"c13",name:"תמר",age:8,who:"ילדה בת 8, כיתה ג׳, מגיעה עם אמה",set:"שירות פסיכולוגי חינוכי, הפניה מבית הספר",cc:"(האם:) היא לא מסכימה ללכת לבית הספר. כל בוקר זה מלחמה.",
+mse:"נצמדת לאם ומסרבת להיכנס לחדר לבד. נרגעת כשהאם נשארת. דיבור תקין ושוטף. אפקט חרד. משחק תואם גיל.",
+qs:[
+{g:"מידע ממקור נוסף",q:"(לאם) ממתי זה התחיל?",a:"לפני כשלושה חודשים, אחרי שאבא שלה אושפז בגלל התקף לב. הוא כבר בסדר.",w:2},
+{g:"חרדה",q:"(לתמר) מה מפחיד אותך כשאת הולכת לבית הספר?",a:"שיקרה משהו לאמא או לאבא כשאני לא שם. שאבא ימות.",w:2},
+{g:"מידע ממקור נוסף",q:"(לאם) מה קורה בבקרים?",a:"כאבי בטן וכאבי ראש, בכי, היא נאחזת בי. בסופי שבוע אין כאבים.",w:2},
+{g:"שינה ותפקוד גופני",q:"(לאם) איך השינה?",a:"היא לא מסכימה לישון בחדר שלה ובאה למיטה שלנו. גם לא מסכימה לישון אצל סבתא, כמו שהייתה עושה.",w:2},
+{g:"שינה ותפקוד גופני",q:"(לתמר) את חולמת חלומות רעים?",a:"שאני הולכת לאיבוד ולא מוצאת את אמא.",w:1},
+{g:"חרדה",q:"(לאם) היא דואגת גם מדברים אחרים, כמו ציונים, חברים או אסונות?",a:"לא, בדרך כלל היא ילדה רגועה. רק סביב הפרידה.",w:2},
+{g:"מידע ממקור נוסף",q:"(למחנכת) איך היא בכיתה כשהיא כן מגיעה?",a:"היא מבקשת להתקשר לאמא מהמזכירות, אבל משחקת עם חברות ומדברת בחופשיות בכיתה.",w:2},
+{g:"היסטוריה",q:"(לאם) היו קשיים התפתחותיים או חברתיים בעבר?",a:"לא. התפתחות רגילה והרבה חברות.",w:1},
+{g:"טראומה",q:"(לאם) היא הייתה עדה לאירוע עצמו?",a:"כן, היא ראתה את אבא נופל בבית ואת האמבולנס.",w:1},
+{g:"טראומה",q:"(לתמר) כשאת נזכרת ביום שאבא נפל, מה קורה?",a:"אני עצובה, אבל אני לא חושבת על זה כל הזמן ולא חולמת על זה.",w:1},
+{g:"מצב רוח",q:"(לאם) היא עצובה רוב הזמן?",a:"לא. בבית, כשכולם יחד, היא שמחה ומשחקת.",w:1},
+{g:"רפואי ובדיקות",q:"(לאם) רופאה בדקה את כאבי הבטן?",a:"כן, רופאת הילדים בדקה. הכול תקין.",w:1},
+{g:"אחר",q:"(לתמר) מה הצבע האהוב עלייך?",a:"סגול!",w:0}],
+opts:["sep","gad","social","mutism","ptsd","adj"],dx:["sep"],
+spec:"משך של יותר מארבעה שבועות (שלושה חודשים). גורם משקע: אשפוז האב.",
+why:"יש פחד מופרז ולא תואם גיל מפרידה מדמויות ההתקשרות, עם יותר משלושה מתוך שמונה תסמינים: מצוקה בציפייה לפרידה, דאגה שיקרה משהו להורים, סירוב ללכת לבית הספר, סירוב לישון בלי ההורים, סיוטים על פרידה ותלונות גופניות בבקרים. זה נמשך יותר מארבעה שבועות ופוגע בתפקוד. זו לא חרדה מוכללת, כי הדאגה ממוקדת בפרידה בלבד. זו לא חרדה חברתית או אילמות סלקטיבית, כי בכיתה היא מדברת ומשחקת בחופשיות. זה לא PTSD, כי אין חודרנות או הימנעות מתזכורות לאירוע. הפרעת הסתגלות אינה מתאימה כשמתקיימים הקריטריונים להפרעה אחרת.",
+pearl:"ככל שההימנעות מבית הספר נמשכת, החזרה קשה יותר. חשובה התערבות מהירה וחזרה הדרגתית לבית הספר, בשיתוף ההורים והצוות. בדקו גם את החרדה של ההורים עצמם.",
+kw:["פרידה|נטישה","התקשרות|הורים","3|שלושה","4|ארבעה|שבועות","בית ספר","גופני|בטן","סיוט|חלום","לישון"]},
+
+{id:"c14",name:"איתי",age:4,who:"ילד בן 4, בגן חובה, מגיע עם שני הוריו",set:"מכון להתפתחות הילד, הפניה מהגננת",cc:"(הגננת:) הוא משחק רק לבד, ומתפרץ כשמשנים משהו.",
+mse:"תצפית: כמעט אינו יוצר קשר עין, לא מגיב לשמו בפעם הראשונה, מסדר קוביות בשורה וחוזר על משפט מסרט מצויר. אינו מצביע כדי להראות דברים. נסער מאוד כשמזיזים את הקוביות.",
+qs:[
+{g:"תקשורת חברתית",q:"(להורים) איך הוא מתקשר עם ילדים ועם מבוגרים?",a:"הוא לא פונה לילדים. כשאנחנו משחקים איתו הוא לוקח לנו את היד כדי שנפתח משהו, אבל לא מביא דברים כדי להראות לנו.",w:2},
+{g:"תקשורת חברתית",q:"(להורים) איך קשר העין, המחוות והבעות הפנים?",a:"קשר עין מועט. הוא לא מנופף ״ביי״ ולא מצביע. קשה לדעת מה הוא מרגיש.",w:2},
+{g:"תקשורת חברתית",q:"(להורים) הוא משתף אתכם בהנאה? מגיב כשאתם עצובים?",a:"כשאני בוכה הוא ממשיך לשחק. הוא שמח כשמסובבים אותו, אבל לא מסתכל עלינו כדי לשתף.",w:2},
+{g:"התנהגות",q:"(להורים) יש תנועות או משחק שחוזרים על עצמם?",a:"הוא מנופף בידיים כשהוא מתרגש, ומסובב גלגלים של מכוניות דקות ארוכות.",w:2},
+{g:"התנהגות",q:"(להורים) איך הוא מגיב לשינויים?",a:"אם הולכים לגן בדרך אחרת יש התקף בכי של חצי שעה. הוא אוכל רק פסטה לבנה וסוג אחד של עוגיות.",w:2},
+{g:"התנהגות",q:"(להורים) מה תחומי העניין שלו?",a:"מכונות כביסה. הוא מכיר כל דגם ויכול לצפות בהן שעה.",w:1},
+{g:"התנהגות",q:"(להורים) יש רגישות לרעשים, למגע או לבגדים?",a:"מכסה אוזניים כשמפעילים שואב אבק, ומוריד גרביים כל הזמן.",w:1},
+{g:"התפתחות",q:"(להורים) איך התפתחו השפה והמוטוריקה?",a:"מילים ראשונות בגיל שנתיים וחצי. היום משפטים קצרים והרבה חזרות מסרטים. הלך בגיל שנה.",w:2},
+{g:"התפתחות",q:"(להורים) מתי שמתם לב לראשונה?",a:"בגיל שנה וחצי הוא לא הגיב לשם שלו. חשבנו שאולי הוא לא שומע.",w:1},
+{g:"רפואי ובדיקות",q:"נעשתה בדיקת שמיעה?",a:"כן, תקינה.",w:2},
+{g:"רפואי ובדיקות",q:"נעשתה הערכה קוגניטיבית או התפתחותית?",a:"בהערכה התפתחותית ראשונית: מיומנויות לא מילוליות תואמות גיל, שפה מעוכבת.",w:1},
+{g:"היסטוריה",q:"(להורים) היו הזנחה, אשפוזים ממושכים או החלפות תכופות של מטפלים?",a:"לא. הוא גדל איתנו, וסבתא שומרת עליו בבקרים.",w:1},
+{g:"אחר",q:"(להורים) איפה אתם גרים?",a:"בפתח תקווה.",w:0}],
+opts:["asd","idd","rad","adhd","mutism","social"],dx:["asd"],
+spec:"עם לקות שפה נלווית, ללא לקות שכלית (לפי ההערכה הראשונית). רמת תמיכה משוערת: 2 בתקשורת החברתית ו-2 בהתנהגויות החזרתיות.",
+why:"מתקיימים שלושת התחומים של קריטריון A: הדדיות רגשית-חברתית (אינו משתף בהנאה ואינו מגיב למצוקה), תקשורת לא מילולית (קשר עין מועט, אינו מצביע ואינו מנופף) וקשרים (אין עניין בבני גילו). בקריטריון B מתקיימים יותר משניים: תנועות ודיבור חזרתיים (נפנופי ידיים, חזרה על משפטים), עמידה על אחידות, עניין מצומצם ועז, ותגובתיות חושית. התסמינים הופיעו בהתפתחות המוקדמת. השמיעה תקינה. המיומנויות הלא מילוליות תואמות גיל, ולכן אין מוגבלות שכלית. אין היסטוריה של הזנחה, ולכן זו לא הפרעת התקשרות. מיעוט הדיבור קיים בכל מקום ולא רק במצבים מסוימים, ולכן זו לא אילמות סלקטיבית.",
+pearl:"בדיקת שמיעה היא חלק בסיסי מכל בירור של עיכוב שפה. אבחון מוקדם והתערבות מוקדמת משפרים משמעותית את התוצאות. מציינים רמת תמיכה לכל תחום בנפרד.",
+kw:["תקשורת|חברתי","הדדיות","קשר עין|הצבעה|מחוות","חזרתי|סטריאוטיפ","שגרה|שינויים|אחידות","עניין","חושי|רעש","שמיעה","מוקדמת"]},
+
+{id:"c15",name:"נדב",age:10,who:"ילד בן 10, כיתה ה׳, מגיע עם הוריו",set:"מרפאת ילדים ונוער, הפניה מרופא שחשד בהפרעה דו-קוטבית",cc:"(האב:) הוא מתפוצץ על כל דבר קטן. אמרו לנו שאולי זה מאניה דיפרסיה.",
+mse:"ילד רגזן, עונה בקצרה ומגלגל עיניים. אפקט רגזני. חשיבה תקינה. ללא הפרעות תפיסה. קשב סביר במהלך השיחה.",
+qs:[
+{g:"מידע ממקור נוסף",q:"(להורים) באיזו תדירות יש התפרצויות?",a:"ארבע או חמש פעמים בשבוע. הוא צועק, זורק כיסאות, ופעם שבר דלת. על דברים כמו לכבות את המחשב.",w:2},
+{g:"מצב רוח",q:"(להורים) ובין ההתפרצויות, איך מצב הרוח?",a:"עצבני כמעט כל הזמן. קשה למצוא יום שבו הוא סתם רגוע.",w:2},
+{g:"היסטוריה",q:"(להורים) ממתי זה קורה?",a:"מגיל 7 בערך. אף פעם לא היו שלושה חודשים ברצף בלי זה.",w:2},
+{g:"מידע ממקור נוסף",q:"(למורה) איך הוא בבית הספר?",a:"מתפרץ על ילדים ועל מורים, והוצא מהכיתה כמה פעמים החודש.",w:2},
+{g:"מצב רוח",q:"(להורים) היו תקופות של כמה ימים שבהן היה שמח במיוחד, עם הרבה אנרגיה ומעט שינה?",a:"לא. הוא אף פעם לא ״למעלה״. רק עצבני.",w:2},
+{g:"קשב",q:"(להורים) איך הקשב והריכוז? יש אי-שקט?",a:"המורה אומרת שבשיעורים הוא מרוכז כשהוא לא כועס.",w:1},
+{g:"התנהגות",q:"(להורים) יש תוקפנות מתוכננת, גניבות או אכזריות לבעלי חיים?",a:"לא. ההתפרצויות קורות מתוך כעס, ואחר כך הוא מתחרט.",w:1},
+{g:"מצב רוח",q:"(לנדב) איך אתה מרגיש רוב הזמן?",a:"עצבני. כולם מעצבנים אותי.",w:1},
+{g:"בטיחות וסיכון",q:"(לנדב) יש לך מחשבות שאתה לא רוצה לחיות?",a:"לפעמים כשאני כועס אני אומר את זה, אבל אני לא באמת רוצה.",w:2},
+{g:"היסטוריה",q:"(להורים) היו אירועים קשים במשפחה?",a:"לא משהו מיוחד. נולד לו אח כשהיה בן 6.",w:1},
+{g:"היסטוריה",q:"(להורים) יש היסטוריה של הפרעות נפשיות במשפחה?",a:"לדוד שלו יש דיכאון.",w:1},
+{g:"אחר",q:"(לנדב) מה המשחק האהוב עליך?",a:"מיינקראפט.",w:0}],
+opts:["dmdd","bp1","odd","adhd","cd","mdd"],dx:["dmdd"],
+spec:"לא מאבחנים ODD בנוסף. בהמשך: ילדים עם DMDD נמצאים בסיכון לדיכאון ולחרדה בבגרות, ולא להפרעה דו-קוטבית.",
+why:"התפרצויות זעם חמורות ולא פרופורציונליות, ארבע עד חמש פעמים בשבוע, ומצב רוח רגזני בין ההתפרצויות כמעט כל יום. ההופעה הייתה בגיל 7 (לפני גיל 10), והאבחנה ניתנת בגיל 10 (בטווח 6 עד 18). זה נמשך יותר משנה בלי הפוגה של שלושה חודשים, בבית ובבית הספר. אין אפיזודות מובחנות של מאניה, ולכן זו לא הפרעה דו-קוטבית. גם אם מתקיימים קריטריונים ל-ODD, מאבחנים רק DMDD. אין התנהגויות של הפרעת התנהגות, ואין תמונה של ADHD.",
+pearl:"DMDD נוספה כדי לצמצם אבחון-יתר של הפרעה דו-קוטבית בילדים. רגזנות כרונית בלי אפיזודות מובחנות אינה דו-קוטביות. אמירות על מוות בזמן כעס עדיין דורשות הערכת סיכון.",
+kw:["התפרצויות|זעם","3|שלוש|שבוע","רגזנ|עצבני","12|שנה","10","מסגרות|בית ספר","דו קוטבי|מאני","odd|מרדנית"]},
+
+{id:"c16",name:"רועי",age:25,who:"גבר בן 25, טבח במסעדה, בזוגיות",set:"מיון פסיכיאטרי, הובא על ידי חברים אחרי מסיבה",cc:"(החברים:) מאז אתמול בלילה הוא בטוח שעוקבים אחריו דרך הטלפון.",
+mse:"אי-שקט, מזיע, אישונים מורחבים. חשדן ומפוחד. מתאר קולות מאיימים. מתמצא בזמן ובמקום. קשב סביר. אפקט מפוחד.",
+qs:[
+{g:"חומרים",q:"במה השתמשת בימים האחרונים?",a:"עישנתי הרבה קנאביס סינתטי בשבוע האחרון, כמעט כל היום. אתמול גם לקחתי במסיבה משהו שנתנו לי.",w:2},
+{g:"רפואי ובדיקות",q:"מה הראתה בדיקת השתן לחומרים?",a:"חיובית לקנאבינואידים ולאמפטמינים.",w:2},
+{g:"חשיבה ותפיסה",q:"אתה שומע קולות או רואה דברים?",a:"קולות אומרים שבאים לקחת אותי. ראיתי צללים זזים.",w:1},
+{g:"חשיבה ותפיסה",q:"מה לדעתך קורה?",a:"עוקבים אחרי דרך הטלפון. הם יודעים הכול.",w:1},
+{g:"מידע ממקור נוסף",q:"(לבת הזוג) קרה משהו כזה בעבר, גם בתקופות בלי סמים?",a:"אף פעם. הוא תמיד היה בחור רגיל.",w:2},
+{g:"מידע ממקור נוסף",q:"(לבת הזוג) איך הוא תפקד בחודשים האחרונים?",a:"טוב. עבד במשרה מלאה ויצא עם חברים. לא הסתגר.",w:2},
+{g:"קוגניציה",q:"בדיקת התמצאות וקשב",a:"מתמצא בזמן ובמקום, מצליח למנות את החודשים מהסוף להתחלה. אין תנודות במודעות.",w:2},
+{g:"רפואי ובדיקות",q:"מה הסימנים החיוניים והבדיקה הגופנית?",a:"דופק 118, לחץ דם 150/95, אישונים מורחבים, ללא חום. בדיקה נוירולוגית תקינה.",w:1},
+{g:"חומרים",q:"מה דפוס השימוש שלו בקנאביס בשנים האחרונות?",a:"מעשן כמעט כל יום כבר שלוש שנים. ניסה כמה פעמים להפסיק ולא הצליח, צריך יותר כדי להרגיש משהו, ובלי זה הוא עצבני ולא ישן. ממשיך למרות התקפי חרדה אחרי עישון.",w:2},
+{g:"מצב רוח",q:"היו תקופות של מצב רוח מרומם או של דיכאון?",a:"לא. בימים האחרונים לא ישן בגלל המסיבות, אבל אין היסטוריה של מאניה או דיכאון.",w:1},
+{g:"בטיחות וסיכון",q:"יש לך מחשבות לפגוע במישהו או בעצמך?",a:"אני מפחד. אני לא רוצה לפגוע באף אחד, רק לברוח.",w:2},
+{g:"מעקב",q:"מעקב: מה מצבו אחרי עשרה ימים במחלקה בלי חומרים?",a:"התסמינים חלפו לגמרי ביום השישי. הוא מתאר את הקולות כ״משהו שהסמים עשו לי״.",w:2},
+{g:"אחר",q:"(לחברים) איפה הייתה המסיבה?",a:"בדירה של חבר בדרום העיר.",w:0}],
+opts:["subpsy","cud","scz","brief","delirium","bp1"],dx:["subpsy","cud"],
+spec:"פסיכוזה מושרית קנאבינואידים סינתטיים (ואולי גם אמפטמינים), עם הופעה בזמן שכרות. בנוסף, הפרעת שימוש בקנאביס בחומרה בינונית (ניסיונות כושלים להפסיק, סבילות, גמילה, המשך שימוש למרות נזק נפשי).",
+why:"דלוזיות והזיות הופיעו בזמן שימוש כבד בחומרים שיכולים לגרום לפסיכוזה, ובדיקת השתן חיובית. התסמינים חלפו תוך שישה ימים בלי חומרים, הרבה לפני חודש. לא היו אפיזודות קודמות ולא שלב מקדים של ירידה בתפקוד. לכן זו פסיכוזה מושרית חומר, ולא הפרעה פסיכוטית קצרה (שאינה מאבחנת כשיש חומר שמסביר) ולא סכיזופרניה. הוא מתמצא וקשבו תקין, ולכן זה לא דליריום. דפוס השימוש לאורך שלוש שנים עומד גם בקריטריונים להפרעת שימוש בקנאביס.",
+pearl:"לעיתים ההבחנה בין פסיכוזה מושרית חומר לפסיכוזה ראשונית מתבררת רק במעקב. פסיכוזה מקנאביס מעלה את הסיכון להתפתחות סכיזופרניה, ולכן חשובים מעקב וטיפול בהתמכרות.",
+kw:["חומר|קנאביס|סמים","שתן","חלפו|ימים|חודש","עצמאית|ראשונית|קודמות","דליריום|התמצאות","גמילה|סבילות|להפסיק"]}
+
+];
+
+/* ---------- helpers ---------- */
+const byId=Object.fromEntries(D.map(d=>[d.id,d]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s||"").toLowerCase().replace(/[\u0591-\u05C7]/g,"").replace(/[׳'"״`’]/g,"").replace(/[-–—־_.,:;()\/!?]/g," ").replace(/\s+/g," ").trim();
+const kwHit=(text,k)=>{const t=norm(text);return k.split("|").some(p=>t.includes(norm(p)))};
+const nameHit=(text,d)=>{const t=" "+norm(text)+" ";return [d.he,d.en,...(d.al||[])].some(a=>{const n=norm(a);return n&&t.includes(" "+n+" ")||(n.length>5&&t.includes(n))})};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+
+const KEY="dsm5trainer:v1";
+let ST={quiz:{t:0,c:0,cat:{}},sims:{},learned:{},hist:[]};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==="object")ST=Object.assign(ST,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+
+const TABS=["learn","quiz","sim","progress"];
+let S=null;
+
+/* ---------- question generation ---------- */
+function scopeDs(scope){
+  if(scope==="c"||scope==="r")return D.filter(d=>d.f===scope);
+  if(scope.startsWith("cat:"))return D.filter(d=>d.cat===scope.slice(4));
+  if(scope.startsWith("id:"))return D.filter(d=>d.id===scope.slice(3));
+  return D;
+}
+function distract(d,n){
+  const pref=shuf([...(d.dd||[]).filter(x=>byId[x]),...D.filter(x=>x.cat===d.cat).map(x=>x.id)]).filter(x=>x!==d.id);
+  const out=[];for(const x of [...pref,...shuf(D.map(x=>x.id))]){if(x!==d.id&&!out.includes(x))out.push(x);if(out.length>=n)break}
+  return out.map(x=>byId[x]);
+}
+function mcq(stem,correct,wrongs,exp,cat,id){const o=shuf([correct,...wrongs]);return{k:"mcq",stem,opts:o,c:o.indexOf(correct),exp,cat,id}}
+function makeQs(cfg){
+  const ds=scopeDs(cfg.scope),ids=new Set(ds.map(d=>d.id)),M=[],O=[];
+  for(const d of ds){
+    const w=distract(d,3);
+    M.push(mcq(d.vig+" מהי האבחנה הסבירה ביותר?",d.he,w.map(x=>x.he),d.he+": "+d.sum,d.cat,d.id));
+    if(d.n){const vals=[...new Set(D.filter(x=>x.n&&x.n!==d.n).map(x=>x.n))];if(vals.length>=3)M.push(mcq("מהו סף התסמינים הנדרש לאבחנת "+d.he+"?",d.n,shuf(vals).slice(0,3),"הסף ל"+d.he+" הוא "+d.n+". "+d.cr[0],d.cat,d.id))}
+    if(d.dur){const vals=[...new Set(D.filter(x=>x.dur&&x.dur!==d.dur).map(x=>x.dur))];M.push(mcq("מהו המשך או התזמון הנדרש לאבחנת "+d.he+"?",d.dur,shuf(vals).slice(0,3),"ל"+d.he+": "+d.dur+".",d.cat,d.id))}
+    if(d.kw)O.push({k:"open",stem:"פרט/י את הקריטריונים העיקריים לאבחנת "+d.he+", כולל משך וסף תסמינים.",model:d.cr,kw:d.kw,cat:d.cat,id:d.id});
+    O.push({k:"open",stem:d.vig+" מהי האבחנה הסבירה ביותר? נמק/י בקצרה.",model:[d.he+": "+d.sum],kw:(d.kw||[]).slice(0,5),dx:d.id,cat:d.cat,id:d.id});
+  }
+  for(const h of HQ)if(h.d.some(x=>ids.has(x)))M.push({k:"mcq",stem:h.s,opts:h.o,c:h.c,exp:h.e,cat:byId[h.d[0]].cat,id:h.d[0]});
+  for(const h of HO)if(h.d.some(x=>ids.has(x)))O.push({k:"open",stem:h.s,model:[h.m],kw:h.kw,cat:byId[h.d[0]].cat,id:h.d[0]});
+  let pool=cfg.type==="mcq"?shuf(M):cfg.type==="open"?shuf(O):shuf([...shuf(M).slice(0,Math.ceil(cfg.n*0.65)),...shuf(O).slice(0,Math.ceil(cfg.n*0.35))]);
+  if(cfg.type==="mix"&&pool.length<cfg.n)pool=shuf([...M,...O]);
+  const seen=new Set();pool=pool.filter(q=>!seen.has(q.stem)&&seen.add(q.stem));
+  return pool.slice(0,cfg.n);
+}
+function record(q,score){
+  ST.quiz.t++;ST.quiz.c+=score;
+  const c=ST.quiz.cat[q.cat]||(ST.quiz.cat[q.cat]={t:0,c:0});c.t++;c.c+=score;save();
+}
+
+/* ---------- views ---------- */
+function vLearn(){
+  const d=byId[S.lid]||D[0];
+  return `<div class="learn ${S.mdet?"md":""}">
+  <aside class="side">
+    <input id="lq" type="search" placeholder="חיפוש אבחנה, בעברית או באנגלית" value="${esc(S.f.q)}" aria-label="חיפוש אבחנה">
+    <div class="seg" role="group" aria-label="סינון לפי שכיחות">${[["all","הכול"],["c","שכיחות"],["r","פחות שכיחות, חשוב להכיר"]].map(([v,l])=>`<button data-act="fr:${v}" class="${S.f.fr===v?"on":""}">${l}</button>`).join("")}</div>
+    <div id="list" class="list">${listHTML()}</div>
+    <p class="mut" style="margin:0;font-size:14px">${D.length} אבחנות · ${Object.keys(ST.learned).length} סומנו כנלמדו</p>
+  </aside>
+  <article class="card det"><button class="back" data-act="mback">→ כל האבחנות</button>${detHTML(d)}</article></div>`;
+}
+function listHTML(){
+  const q=norm(S.f.q);
+  const ds=D.filter(d=>(S.f.fr==="all"||d.f===S.f.fr)&&(!q||norm([d.he,d.en,...(d.al||[]),d.cat].join(" ")).includes(q)));
+  const h=CATS.map(c=>{const g=ds.filter(d=>d.cat===c);if(!g.length)return"";return`<h3>${c}</h3>`+g.map(d=>`<button class="li ${d.id===S.lid?"on":""}" data-act="pick:${d.id}"><span>${d.he}</span>${d.f==="r"?"<em>חשוב להכיר</em>":""}${ST.learned[d.id]?'<i class="dot" title="נלמד"></i>':""}</button>`).join("")}).join("");
+  return h||'<p class="mut" style="padding:8px">לא נמצאו אבחנות.</p>';
+}
+function detHTML(d){
+  const cs=CASES.find(c=>c.dx.includes(d.id));
+  return `<div class="dh"><div><p class="cat">${d.cat} · ${d.f==="c"?"שכיחה בקליניקה":"פחות שכיחה, חשוב להכיר"}</p><h2>${d.he}</h2><p class="en" dir="ltr">${d.en}</p></div>
+  <button class="btn ghost" data-act="learned:${d.id}">${ST.learned[d.id]?"נלמד ✓":"סמן כנלמד"}</button></div>
+  <p class="sum">${d.sum}</p>
+  ${d.dur||d.n?`<div class="figs">${d.dur?`<div><b>${d.dur}</b><span>משך או תזמון</span></div>`:""}${d.n?`<div><b>${d.n}</b><span>סף תסמינים</span></div>`:""}</div>`:""}
+  <h4>קריטריונים (ניסוח מקוצר)</h4><ol class="cr">${d.cr.map(c=>`<li>${c}</li>`).join("")}</ol>
+  ${d.sp?`<h4>מציינים (Specifiers)</h4><p style="margin:0">${d.sp}</p>`:""}
+  <h4>אבחנה מבדלת</h4><div class="chips">${d.dd.map(x=>byId[x]?`<button class="chip" data-act="pick:${x}">${byId[x].he}</button>`:`<span class="chip">${x}</span>`).join("")}</div>
+  <div class="tip"><b>פנינה קלינית</b><p>${d.tip}</p></div>
+  <div class="row"><button class="btn" data-act="quizme:${d.id}">בחן אותי על האבחנה הזו</button>${cs?`<button class="btn ghost" data-act="sopen:${cs.id}">סימולציה: ${cs.name}, ${cs.age}</button>`:""}</div>`;
+}
+
+function vQuiz(){
+  const Q=S.quiz;
+  if(!Q)return vSetup();
+  if(Q.done)return vSummary();
+  const q=Q.qs[Q.i],a=Q.ans[Q.i],tot=Q.qs.length;
+  let body="";
+  if(q.k==="mcq"){
+    body=`<div class="opts">${q.opts.map((o,i)=>{let cl="";if(a){if(i===q.c)cl="ok";else if(i===a.pick)cl="bad"}return`<button class="opt ${cl}" data-act="qans:${i}" ${a?"disabled":""}>${esc(o)}</button>`}).join("")}</div>`;
+    if(a)body+=`<div class="fb ${a.pick===q.c?"ok":"bad"}"><b class="r">${a.pick===q.c?"נכון":"לא מדויק"}</b><p style="margin:6px 0 0">${esc(q.exp)}</p></div>`;
+  }else{
+    body=`<label for="oa" class="mut" style="display:block;margin-bottom:6px">התשובה שלך</label><textarea id="oa" ${a&&a.checked?"readonly":""} placeholder="כתוב/כתבי כאן בחופשיות…">${esc(a?a.text:(Q.draft||""))}</textarea>`;
+    if(!a||!a.checked)body+=`<div class="row"><button class="btn" data-act="qcheck">בדיקה</button><span class="mut">אחרי הבדיקה תראה/י תשובה לדוגמה ותדרג/י את עצמך.</span></div>`;
+    else{
+      const hits=q.kw.map(k=>[k,kwHit(a.text,k)]),nh=hits.filter(x=>x[1]).length;
+      const dxOk=q.dx?nameHit(a.text,byId[q.dx]):null;
+      const sug=q.dx?(dxOk?(nh>=2?"נכון":"חלקי"):"שגוי"):(hits.length?(nh/hits.length>=.6?"נכון":nh/hits.length>=.3?"חלקי":"שגוי"):"");
+      body+=`<div class="fb">
+        ${q.dx?`<p style="margin:0 0 6px"><b>זיהוי האבחנה:</b> ${dxOk?'<span style="color:var(--ok);font-weight:700">זוהתה האבחנה הנכונה</span>':'<span style="color:var(--bad);font-weight:700">לא זוהתה האבחנה הנכונה בתשובה</span>'}</p>`:""}
+        ${hits.length?`<b>מושגי מפתח בתשובה שלך (${nh}/${hits.length}):</b><div class="kws">${hits.map(([k,h])=>`<span class="kw ${h?"y":"n"}">${esc(k.split("|")[0])}</span>`).join("")}</div>`:""}
+        <div class="model"><b>תשובה לדוגמה</b>${q.model.length>1?`<ol>${q.model.map(m=>`<li>${esc(m)}</li>`).join("")}</ol>`:`<p style="margin:6px 0">${esc(q.model[0])}</p>`}</div>
+        <p style="margin:12px 0 6px"><b>דרג/י את עצמך</b>${sug?` <span class="mut">(הצעת המערכת: ${sug})</span>`:""}</p>
+        <div class="seg">${[[1,"נכון"],[.5,"חלקי"],[0,"שגוי"]].map(([v,l])=>`<button data-act="qgrade:${v}" class="${a.grade===v?"on":""}" ${a.grade!=null?"disabled":""}>${l}</button>`).join("")}</div></div>`;
+    }
+  }
+  const ready=a&&(q.k==="mcq"||a.grade!=null);
+  return `<div class="qwrap"><section class="card qcard">
+    <div class="qmeta"><span>שאלה ${Q.i+1} מתוך ${tot}</span><span>${q.k==="mcq"?"רב-ברירה":"שאלה פתוחה"} · <span class="tag">${esc(q.cat)}</span></span></div>
+    <div class="bar"><i style="width:${Math.round(Q.i/tot*100)}%"></i></div>
+    <p class="stem">${esc(q.stem)}</p>${body}
+    <div class="row">${ready?`<button class="btn hot" data-act="qnext">${Q.i+1<tot?"לשאלה הבאה":"לסיכום המבחן"}</button>`:""}<button class="btn ghost" data-act="qquit">יציאה מהמבחן</button>${q.id?`<button class="btn ghost" data-act="pick:${q.id}">קרא/י על ${esc(byId[q.id].he)}</button>`:""}</div>
+  </section>${statSide()}</div>`;
+}
+function scopeLabel(s){if(s==="all")return"כל האבחנות";if(s==="c")return"אבחנות שכיחות";if(s==="r")return"פחות שכיחות, חשוב להכיר";if(s.startsWith("cat:"))return s.slice(4);if(s.startsWith("id:"))return byId[s.slice(3)]?.he||"";return s}
+function vSetup(){
+  const c=S.qcfg;
+  const scopes=["all","c","r",...CATS.map(x=>"cat:"+x)];if(c.scope.startsWith("id:"))scopes.unshift(c.scope);
+  const avail=makeQs({...c,n:999}).length;
+  return `<div class="qwrap"><section class="card setup">
+  <h2>מבחן חדש</h2><p class="mut" style="margin:6px 0 0">שאלות רב-ברירה נבדקות אוטומטית. בשאלות פתוחות תקבל/י תשובה לדוגמה, סימון של מושגי המפתח שכתבת, ודירוג עצמי.</p>
+  <label>סוג שאלות</label><div class="seg">${[["mcq","רב-ברירה"],["open","פתוחות"],["mix","משולב"]].map(([v,l])=>`<button data-act="qtype:${v}" class="${c.type===v?"on":""}">${l}</button>`).join("")}</div>
+  <label for="qscope">נושא</label><select id="qscope">${scopes.map(s=>`<option value="${esc(s)}" ${s===c.scope?"selected":""}>${esc(scopeLabel(s))}</option>`).join("")}</select>
+  <label>מספר שאלות</label><div class="seg">${[5,10,20,30].map(n=>`<button data-act="qn:${n}" class="${c.n===n?"on":""}">${n}</button>`).join("")}</div>
+  <p class="mut" style="margin:14px 0 0">זמינות ${avail} שאלות בהגדרה הזו${avail<c.n?`, ולכן המבחן יכלול ${avail}`:""}.</p>
+  <div class="row"><button class="btn hot" data-act="qstart" ${avail?"":"disabled"}>התחל מבחן</button></div>
+  </section>${statSide()}</div>`;
+}
+function statSide(){
+  const p=ST.quiz.t?Math.round(ST.quiz.c/ST.quiz.t*100):0;
+  const weak=Object.entries(ST.quiz.cat).filter(([,v])=>v.t>=3).map(([k,v])=>[k,v.c/v.t]).sort((a,b)=>a[1]-b[1]).slice(0,3);
+  return `<aside class="statbox"><div class="card"><h3>הדיוק שלך</h3><div class="big">${ST.quiz.t?p+"%":"—"}</div><p class="mut" style="margin:6px 0 0">${ST.quiz.t} שאלות נענו עד כה</p></div>
+  <div class="card"><h3>לחזק</h3>${weak.length?weak.map(([k,v])=>`<button class="chip" style="margin:0 0 6px 6px" data-act="qcat:${esc(k)}">${esc(k)} · ${Math.round(v*100)}%</button>`).join(""):'<p class="mut" style="margin:0">אחרי כמה מבחנים יופיעו כאן הנושאים שכדאי לחזק.</p>'}</div></aside>`;
+}
+function vSummary(){
+  const Q=S.quiz,sc=Q.ans.reduce((s,a,i)=>s+(Q.qs[i].k==="mcq"?(a.pick===Q.qs[i].c?1:0):(a.grade||0)),0),p=Math.round(sc/Q.qs.length*100);
+  return `<div class="qwrap"><section class="card qcard"><h2>סיכום המבחן</h2>
+  <div class="row" style="align-items:flex-end"><div class="big">${p}%</div><p class="mut" style="margin:0 0 6px">${sc} מתוך ${Q.qs.length} · ${esc(scopeLabel(Q.cfg.scope))}</p></div>
+  <ul class="rev">${Q.qs.map((q,i)=>{const a=Q.ans[i],ok=q.k==="mcq"?a.pick===q.c:a.grade===1,part=q.k==="open"&&a.grade===.5;
+   return`<li><span class="${ok?"ok":"bad"}">${ok?"נכון":part?"חלקי":"שגוי"}</span> · ${esc(q.stem)}${!ok&&q.k==="mcq"?`<p style="margin:6px 0 0"><b>התשובה:</b> ${esc(q.opts[q.c])}. ${esc(q.exp)}</p>`:""}</li>`}).join("")}</ul>
+  <div class="row"><button class="btn hot" data-act="qagain">מבחן נוסף באותן הגדרות</button><button class="btn ghost" data-act="qquit">הגדרות חדשות</button></div></section>${statSide()}</div>`;
+}
+
+const STEPS=["הצגת המקרה","ראיון ובדיקות","השערות","אבחנה","משוב"];
+function vSim(){
+  const M=S.sim;
+  if(!M||!M.id){
+    return `<h2 style="font-size:clamp(28px,3.6vw,40px);font-weight:700">סימולציית מטופל</h2>
+    <p class="mut" style="max-width:68ch">בחר/י מטופל. תקבל/י את התלונה ואת הרושם מבדיקת המצב הנפשי, תבחר/י אילו שאלות לשאול ואילו בדיקות לבקש, תנסח/י השערות ובסוף תיתן/י אבחנה ונימוק. המשוב יראה אילו שאלות חיוניות פספסת ואילו לא היו נחוצות. המקרים בדויים.</p>
+    <div class="cases">${CASES.map(c=>{const b=ST.sims[c.id];return`<button class="case" data-act="sopen:${c.id}"><div class="pt"><span class="av" style="background:${["#ff5d47","#2630a0","#0d7347","#b0306a","#c26a00"][CASES.indexOf(c)%5]}">${c.name[0]}</span><div><h3>${c.name}, ${c.age}</h3><span class="mut" style="font-size:14px">${c.set}</span></div></div><q>${c.cc}</q>${b?`<span class="sc">ציון הכי טוב: ${b.best}</span>`:'<span class="mut" style="font-size:14px">טרם תורגל</span>'}</button>`}).join("")}</div>`;
+  }
+  const c=CASES.find(x=>x.id===M.id);
+  const steps=`<ol class="steps">${STEPS.map((s,i)=>`<li class="${i===M.step?"on":i<M.step?"dn":""}">${s}</li>`).join("")}</ol>`;
+  const head=`<div class="pt"><span class="av">${c.name[0]}</span><div><h2 style="font-size:clamp(26px,3.2vw,36px);font-weight:700">${c.name}, ${c.age}</h2><p class="mut" style="margin:2px 0 0">${c.who} · ${c.set}</p></div></div>`;
+  let body="";
+  if(M.step===0){
+    body=`<div class="card">${head}<p class="quote">״${c.cc}״</p><div class="mse"><b>רושם ראשוני (בדיקת מצב נפשי)</b><p style="margin:6px 0 0">${c.mse}</p></div>
+    <div class="row"><button class="btn hot" data-act="sstep:1">התחל ראיון</button><button class="btn ghost" data-act="sexit">חזרה לרשימה</button></div></div>`;
+  }else if(M.step===1){
+    const groups=[...new Set(c.qs.map(q=>q.g))];
+    body=`<div class="iv"><section class="card">${head}<p class="mut" style="margin:12px 0 0">בחר/י שאלות ובדיקות. כל שאלה נרשמת בתיק המטופל. שאל/י את מה שנחוץ, לא הכול.</p>
+    ${groups.map(g=>`<div class="grp"><h4>${g}</h4>${c.qs.map((q,i)=>q.g===g?`<button class="qb" data-act="sask:${i}" ${M.asked.includes(i)?"disabled":""}>${q.q}</button>${M.asked.includes(i)?`<div class="ans">${q.a}</div>`:""}`:"").join("")}</div>`).join("")}
+    <div class="row act"><button class="btn hot" data-act="sstep:2" ${M.asked.length?"":"disabled"}>סיימתי לאסוף מידע (${M.asked.length})</button><button class="btn ghost" data-act="sexit">יציאה</button></div></section>
+    <aside class="card file f1"><h3>תיק המטופל</h3><p class="mut" style="margin:0 0 10px;font-size:15px">${M.asked.length} שאלות נשאלו</p>
+    ${M.asked.length?`<ul class="log">${M.asked.slice().reverse().map(i=>`<li><div class="q">${c.qs[i].q}</div>${c.qs[i].a}</li>`).join("")}</ul>`:`<p class="quote" style="font-size:19px">״${c.cc}״</p><p class="mut">התשובות יופיעו כאן.</p>`}</aside></div>`;
+  }else if(M.step===2){
+    body=`<div class="card">${head}<h3 style="margin-top:20px;font-size:22px">אילו אבחנות את/ה שוקל/ת?</h3><p class="mut" style="margin:4px 0 0">סמן/י שתיים עד ארבע השערות לאבחנה מבדלת.</p>
+    <div class="chks">${c.opts.map(id=>`<label class="chk"><input type="checkbox" id="h-${id}" data-act="shyp:${id}" ${M.hyp.includes(id)?"checked":""}>${byId[id].he}</label>`).join("")}</div>
+    <div class="row act"><button class="btn hot" data-act="sstep:3" ${M.hyp.length?"":"disabled"}>להחלטה על האבחנה</button><button class="btn ghost" data-act="sstep:1">חזרה לראיון</button></div></div>`;
+  }else if(M.step===3){
+    body=`<div class="iv"><section class="card">${head}<h3 style="margin-top:20px;font-size:22px">האבחנה שלך</h3><p class="mut" style="margin:4px 0 0">סמן/י את האבחנה או האבחנות הנכונות (אם יש תחלואה נלווית, סמן/י את כולן).</p>
+    <div class="chks">${c.opts.map(id=>`<label class="chk"><input type="checkbox" id="f-${id}" data-act="sfin:${id}" ${M.fin.includes(id)?"checked":""}>${byId[id].he}</label>`).join("")}</div>
+    <label for="sjust" style="font-weight:700;display:block;margin:14px 0 6px">נימוק קליני, כולל מציינים (רשות, ומומלץ)</label>
+    <textarea id="sjust" placeholder="אילו קריטריונים מתקיימים, משך, מה נשלל ולמה…">${esc(M.just||"")}</textarea>
+    <div class="row act"><button class="btn hot" data-act="ssubmit" ${M.fin.length?"":"disabled"}>הגש אבחנה</button><button class="btn ghost" data-act="sstep:1">חזרה לראיון</button></div></section>
+    <aside class="card file"><h3>תיק המטופל</h3><ul class="log">${M.asked.map(i=>`<li><div class="q">${c.qs[i].q}</div>${c.qs[i].a}</li>`).join("")}</ul></aside></div>`;
+  }else{
+    const r=M.res;
+    const keys=c.qs.map((q,i)=>[q,i]).filter(([q])=>q.w===2),missed=keys.filter(([,i])=>!M.asked.includes(i)),extra=M.asked.filter(i=>c.qs[i].w===0);
+    const hits=(c.kw||[]).map(k=>[k,kwHit(M.just||"",k)]);
+    body=`<div class="card">${head}
+    <div class="row" style="align-items:flex-end"><div class="big">${r.total}</div><p class="mut" style="margin:0 0 8px">נקודות מתוך 100</p></div>
+    <div class="scores"><div><b>${r.dx}/50</b><span>דיוק האבחנה</span></div><div><b>${r.key}/35</b><span>שאלות חיוניות (${keys.length-missed.length}/${keys.length})</span></div><div><b>${r.eff}/15</b><span>יעילות הראיון</span></div></div>
+    <h3 style="font-size:22px;margin-top:8px">האבחנה הנכונה: ${c.dx.map(x=>byId[x].he).join(" + ")}</h3>
+    <p style="margin:6px 0"><b>מציינים והערות:</b> ${c.spec}</p>
+    <div class="chks">${c.opts.map(id=>{const sel=M.fin.includes(id),cor=c.dx.includes(id);if(!sel&&!cor)return"";return`<div class="chk ${cor?"ok":"bad"}">${byId[id].he} · ${cor&&sel?"סימנת, נכון":cor?"לא סימנת, חסר":"סימנת, לא נכון"}</div>`}).join("")}</div>
+    <p class="mut" style="margin:0">${c.dx.every(x=>M.hyp.includes(x))?"האבחנה הנכונה הייתה ברשימת ההשערות שלך.":"האבחנה הנכונה לא הייתה ברשימת ההשערות שלך. כדאי להרחיב את האבחנה המבדלת מוקדם."}</p>
+    <h4 style="font-size:19px;margin:20px 0 6px">למה זו האבחנה</h4><p style="margin:0">${c.why}</p>
+    <div class="tip"><b>פנינה קלינית</b><p>${c.pearl}</p></div>
+    ${missed.length?`<h4 style="font-size:19px;margin:20px 0 6px">שאלות חיוניות שלא נשאלו</h4><ul class="miss">${missed.map(([q])=>`<li><b>${q.q}</b><br><span class="mut">${q.a}</span></li>`).join("")}</ul>`:`<p style="color:var(--ok);font-weight:700;margin-top:18px">שאלת את כל השאלות החיוניות.</p>`}
+    ${extra.length?`<p class="mut">${extra.length} שאלות לא תרמו לאבחנה: ${extra.map(i=>c.qs[i].q).join(" · ")}</p>`:""}
+    ${M.just?`<h4 style="font-size:19px;margin:20px 0 6px">הנימוק שלך</h4><p style="margin:0;white-space:pre-wrap">${esc(M.just)}</p><div class="kws">${hits.map(([k,h])=>`<span class="kw ${h?"y":"n"}">${esc(k.split("|")[0])}</span>`).join("")}</div>`:""}
+    <div class="row"><button class="btn hot" data-act="snext">למקרה הבא</button><button class="btn ghost" data-act="sopen:${c.id}">נסה שוב</button>${c.dx.map(x=>`<button class="btn ghost" data-act="pick:${x}">קרא/י על ${byId[x].he}</button>`).join("")}<button class="btn ghost" data-act="sexit">כל המקרים</button></div></div>`;
+  }
+  return steps+body;
+}
+function scoreSim(){
+  const M=S.sim,c=CASES.find(x=>x.id===M.id);
+  const right=M.fin.filter(x=>c.dx.includes(x)).length,wrong=M.fin.length-right;
+  const dx=Math.max(0,Math.round(50*right/c.dx.length-20*wrong));
+  const keys=c.qs.filter(q=>q.w===2).length,ka=M.asked.filter(i=>c.qs[i].w===2).length;
+  const key=Math.round(35*ka/keys);
+  const eff=Math.max(0,15-5*M.asked.filter(i=>c.qs[i].w===0).length);
+  M.res={dx,key,eff,total:dx+key+eff};
+  const b=ST.sims[c.id]||{best:0,n:0};b.best=Math.max(b.best,M.res.total);b.n++;b.last=M.res.total;ST.sims[c.id]=b;
+  ST.hist.unshift({d:today(),t:"סימולציה: "+c.name,s:M.res.total});ST.hist=ST.hist.slice(0,30);save();
+}
+
+function vProg(){
+  const qp=ST.quiz.t?Math.round(ST.quiz.c/ST.quiz.t*100):0;
+  const sims=Object.values(ST.sims),avg=sims.length?Math.round(sims.reduce((s,x)=>s+x.best,0)/sims.length):0;
+  const rows=CATS.map(c=>{const v=ST.quiz.cat[c],l=D.filter(d=>d.cat===c),ln=l.filter(d=>ST.learned[d.id]).length;return{c,p:v&&v.t?Math.round(v.c/v.t*100):null,t:v?v.t:0,ln,lt:l.length}});
+  return `<h2 style="font-size:clamp(28px,3.6vw,40px);font-weight:700;margin-bottom:16px">ההתקדמות שלי</h2>
+  <div class="kpis"><div><b>${Object.keys(ST.learned).length}/${D.length}</b><span>אבחנות סומנו כנלמדו</span></div><div><b>${ST.quiz.t?qp+"%":"—"}</b><span>דיוק במבחנים (${ST.quiz.t} שאלות)</span></div><div><b>${sims.length}/${CASES.length}</b><span>מקרים תורגלו</span></div><div><b>${sims.length?avg:"—"}</b><span>ציון ממוצע בסימולציות</span></div></div>
+  <section class="card" style="margin-top:20px"><h3 style="font-size:22px">דיוק לפי נושא</h3><p class="mut" style="margin:4px 0 0">צבע כתום: פחות מ-60%. לחיצה על נושא פותחת מבחן ממוקד.</p>
+  <div class="bars">${rows.map(r=>`<div class="br"><button class="chip" style="justify-content:flex-start" data-act="qcat:${esc(r.c)}">${r.c}</button><div class="bar"><i class="${r.p!=null&&r.p<60?"lo":""}" style="width:${r.p??0}%"></i></div><span class="mut">${r.p!=null?r.p+"%":"—"}</span></div>`).join("")}</div></section>
+  <section class="card" style="margin-top:20px"><h3 style="font-size:22px">סימולציות</h3>
+  <div class="bars">${CASES.map(c=>{const b=ST.sims[c.id];return`<div class="br"><button class="chip" style="justify-content:flex-start" data-act="sopen:${c.id}">${c.name}, ${c.age} · ${c.dx.map(x=>b?byId[x].he:"?").join(" + ")}</button><div class="bar"><i class="${b&&b.best<60?"lo":""}" style="width:${b?b.best:0}%"></i></div><span class="mut">${b?b.best:"—"}</span></div>`}).join("")}</div></section>
+  <section class="card" style="margin-top:20px"><h3 style="font-size:22px">פעילות אחרונה</h3>
+  ${ST.hist.length?`<ul class="rev">${ST.hist.slice(0,10).map(h=>`<li>${esc(h.d)} · ${esc(h.t)} · <b>${esc(h.s)}</b></li>`).join("")}</ul>`:'<p class="mut">עוד אין פעילות. התחל/י במבחן קצר או בסימולציה.</p>'}
+  <div class="row"><button class="btn ghost" data-act="reset">${S.rst?"לחיצה נוספת תמחק הכול":"איפוס ההתקדמות"}</button></div></section>`;
+}
+
+/* ---------- render & events ---------- */
+function render(){
+  for(const b of document.querySelectorAll("#tabs button"))b.setAttribute("aria-current",String(b.dataset.act==="tab:"+S.tab));
+  const v={learn:vLearn,quiz:vQuiz,sim:vSim,progress:vProg}[S.tab];
+  $("#app").innerHTML=v();
+}
+function go(tab){S.tab=tab;S.rst=false;if(location.hash.slice(1)!==tab)history.replaceState(null,"","#"+tab);render();window.scrollTo(0,0)}
+
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-act]");if(!el||el.disabled)return;
+  const act=el.dataset.act,i=act.indexOf(":"),k=i<0?act:act.slice(0,i),v=i<0?"":act.slice(i+1);
+  if(el.tagName==="INPUT")return;
+  const Q=S.quiz;
+  switch(k){
+    case"tab":go(v);return;
+    case"fr":S.f.fr=v;break;
+    case"mback":S.mdet=false;render();window.scrollTo(0,0);return;
+    case"pick":S.lid=v;S.mdet=true;S.tab="learn";history.replaceState(null,"","#learn");render();window.scrollTo(0,0);return;
+    case"learned":if(ST.learned[v])delete ST.learned[v];else ST.learned[v]=1;save();break;
+    case"quizme":S.qcfg={type:"mix",scope:"id:"+v,n:10};S.quiz=null;go("quiz");return;
+    case"qcat":S.qcfg={...S.qcfg,scope:"cat:"+v};S.quiz=null;go("quiz");return;
+    case"qtype":S.qcfg.type=v;break;
+    case"qn":S.qcfg.n=+v;break;
+    case"qstart":case"qagain":{const cfg=Q&&k==="qagain"?Q.cfg:S.qcfg;S.quiz={cfg:{...cfg},qs:makeQs(cfg),i:0,ans:[],draft:""};break}
+    case"qans":{const q=Q.qs[Q.i];if(Q.ans[Q.i])return;Q.ans[Q.i]={pick:+v};record(q,+v===q.c?1:0);break}
+    case"qcheck":{const t=$("#oa").value.trim();if(!t){$("#oa").focus();return}Q.ans[Q.i]={text:t,checked:true,grade:null};break}
+    case"qgrade":{const a=Q.ans[Q.i];if(a.grade!=null)return;a.grade=+v;record(Q.qs[Q.i],+v);break}
+    case"qnext":if(Q.i+1<Q.qs.length){Q.i++;Q.draft=""}else{Q.done=true;const sc=Q.ans.reduce((s,a,j)=>s+(Q.qs[j].k==="mcq"?(a.pick===Q.qs[j].c?1:0):(a.grade||0)),0);ST.hist.unshift({d:today(),t:"מבחן: "+scopeLabel(Q.cfg.scope),s:Math.round(sc/Q.qs.length*100)+"%"});ST.hist=ST.hist.slice(0,30);save()}render();window.scrollTo(0,0);return;
+    case"qquit":S.quiz=null;break;
+    case"sopen":S.sim={id:v,step:0,asked:[],hyp:[],fin:[],just:""};go("sim");return;
+    case"sexit":S.sim=null;break;
+    case"snext":{const j=CASES.findIndex(c=>c.id===S.sim.id);S.sim={id:CASES[(j+1)%CASES.length].id,step:0,asked:[],hyp:[],fin:[],just:""};render();window.scrollTo(0,0);return}
+    case"sstep":S.sim.step=+v;render();window.scrollTo(0,0);return;
+    case"sask":if(!S.sim.asked.includes(+v))S.sim.asked.push(+v);break;
+    case"ssubmit":scoreSim();S.sim.step=4;render();window.scrollTo(0,0);return;
+    case"reset":if(!S.rst){S.rst=true;break}ST={quiz:{t:0,c:0,cat:{}},sims:{},learned:{},hist:[]};save();S.rst=false;break;
+    default:return;
+  }
+  render();
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.id==="qscope"){S.qcfg.scope=t.value;render();return}
+  const act=t.dataset&&t.dataset.act;if(!act)return;
+  const [k,v]=act.split(":");
+  const arr=k==="shyp"?S.sim.hyp:k==="sfin"?S.sim.fin:null;if(!arr)return;
+  const j=arr.indexOf(v);if(t.checked&&j<0)arr.push(v);if(!t.checked&&j>=0)arr.splice(j,1);
+  render();
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="lq"){S.f.q=t.value;$("#list").innerHTML=listHTML()}
+  else if(t.id==="oa"&&S.quiz)S.quiz.draft=t.value;
+  else if(t.id==="sjust"&&S.sim)S.sim.just=t.value;
+});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.includes(h)&&h!==S.tab){S.tab=h;render()}});
+addEventListener("claude:export",e=>e.detail?.setRows?.("#list",D.map(d=>({"אבחנה":d.he,"English":d.en,"קטגוריה":d.cat,"שכיחות":d.f==="c"?"שכיחה":"פחות שכיחה, חשוב להכיר","משך":d.dur,"סף":d.n,"קריטריונים":d.cr.join(" | "),"אבחנה מבדלת":d.dd.map(x=>byId[x]?byId[x].he:x).join(", ")}))));
+
+function start(d){
+  S=Object.assign({tab:"learn",lid:"mdd",f:{q:"",fr:"all"},qcfg:{type:"mix",scope:"all",n:10},quiz:null,sim:null},d&&typeof d==="object"?d:{});
+  const h=location.hash.slice(1);if(TABS.includes(h))S.tab=h;
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
